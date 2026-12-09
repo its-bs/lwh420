@@ -33,10 +33,12 @@ td{border:1px solid var(--b);padding:0}td textarea{border:0;border-radius:0;min-
 .yn label{display:inline-flex;gap:6px;margin-right:18px;align-items:center;min-height:44px}
 .bk{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:2}
 canvas{max-width:100%;display:block;margin:0 auto;background:#fff;border:1px solid var(--b)}
+.dd summary{padding:12px 10px;min-height:52px;min-width:150px;font-size:.92rem;list-style:none}.dd summary::-webkit-details-marker{display:none}
+.dd .pop{padding:6px 10px 10px;border-top:1px solid var(--b);background:#faf9f5}.dd label{display:flex;gap:8px;align-items:center;min-height:40px}.dd input[type=text]{margin-top:6px}
 </style></head><body>
 <div id="lock" hidden><h1>Life with Hope</h1><div class="m">Enter your passcode</div><input id="pin" type="password" inputmode="numeric" autocomplete="off" style="max-width:240px;text-align:center"><div id="lm" class="m"></div><button class="pri" data-act="unlock">Unlock</button></div>
 <main id="app"></main>
-<nav id="tabs"><button data-tab="steps">📋<span>Steps</span></button><button data-tab="daily">🗓<span>Daily</span></button><button data-tab="book">📖<span>Book</span></button><button data-tab="more">💾<span>Backup</span></button></nav>
+<nav id="tabs"><button data-tab="steps">📋<span>Steps</span></button><button data-tab="daily">🗓<span>Inventory</span></button><button data-tab="jft">☀️<span>Today</span></button><button data-tab="book">📖<span>Book</span></button><button data-tab="more">💾<span>Backup</span></button></nav>
 <div id="toast"></div>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -47,10 +49,10 @@ const P=['Honesty','Hope','Faith','Courage','Integrity','Willingness','Humility'
 const PG=[3,7,11,15,21,25,29,35,41,47,51,57];
 const RD=[['Preamble',18],['The Twelve Questions',20],['A Doctor’s Opinion',24],['The Twelve Traditions',96],['Our Stories',120],['How It Works',224],['Serenity Prayer',230]];
 const WH='Look up the dictionary definition and write what the word means to you.';
-const T={res:{r:20,c:['I’m resentful at (person, principle or institution)','The cause (why I’m angry)','Affects my… (self-esteem, security, ambition, personal or sex relations)','My part (selfish, dishonest, self-seeking, frightened)']},
+const T={res:{r:20,c:['I’m resentful at (person, principle or institution)','The cause (why I’m angry)',['Affects my… (self-esteem, security, ambition, personal or sex relations)',['Self-esteem','Security','Ambition','Personal relationships','Sex relationships']],['My part (selfish, dishonest, self-seeking, frightened)',['Selfish','Dishonest','Self-seeking','Frightened']]]},
 fear:{r:24,c:['I’m fearful of','Cause of my fear','How the fear affects my life today','My part, if any']},
-sex:{r:26,c:['Sexual partner','Whom had we harmed?','Where were we selfish, dishonest, inconsiderate, jealous, suspicious or bitter?','Where were we at fault?','What could I have done instead?']},
-amd:{r:15,c:['Person, institution or myself','Harm done: spiritual, social, mental, physical, financial','Precisely how I harmed them','Readiness: now, soon, later, not yet','How I might set things straight, and what may stop me']}};
+sex:{r:26,c:['Sexual partner','Whom had we harmed?',['Where were we selfish, dishonest, inconsiderate, jealous, suspicious or bitter?',['Selfish','Dishonest','Inconsiderate','Jealousy','Suspicion','Bitterness']],'Where were we at fault?','What could I have done instead?']},
+amd:{r:15,c:['Person, institution or myself',['Harm done: spiritual, social, mental, physical, financial',['Spiritual','Social','Mental','Physical','Financial']],'Precisely how I harmed them',['Readiness: now, soon, later, not yet',['Now','Soon','Later','Not yet']],'How I might set things straight, and what may stop me']}};
 /* S: [step, quote, [[section title, printed LWH page, [items]]]]. Item: string = question; ['w',word]; ['c',checkbox]; ['n',note]; ['t',tableKey] */
 const S=[
 [1,'We admitted we were powerless over marijuana, that our lives had become unmanageable.',[
@@ -117,13 +119,63 @@ const D=[['Did I stay sober today?',0],['Did I pray or meditate?',0],['Did I pra
 const db=new Promise((ok,no)=>{const r=indexedDB.open('lwh',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>ok(r.result);r.onerror=no});
 const get=async k=>{const d=await db;return new Promise(ok=>{const q=d.transaction('k').objectStore('k').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok()})};
 const put=async(k,v)=>{const d=await db;return new Promise(ok=>{const t=d.transaction('k','readwrite');t.objectStore('k').put(v,k);t.oncomplete=ok;t.onerror=ok})};
-const def=()=>({done:{},ans:{},tbl:{},daily:{},notes:{},last:null,lastBackup:0,nudge:0,pin:null,salt:null});
+const def=()=>({done:{},ans:{},tbl:{},daily:{},jft:{},stats:{},cq:{daily:[],jft:[]},hid:{},sober:'',notes:{},last:null,lastBackup:0,nudge:0,pin:null,salt:null});
 let st=def(),A=st.ans,tab='steps',cs=null,from=null,pdf=null,pg=1,loading=0,tried=0,task=null,tm,hiddenAt=0;const sc={};
 const ymd=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');let day=ymd(new Date());
 const flush=()=>{clearTimeout(tm);return put('st',st)};
 const save=()=>{clearTimeout(tm);tm=setTimeout(flush,300)};
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
 
+
+let ts=0,tsn=0;
+function tOff(){if(!ts)return;const k=ymd(new Date(ts)),s=st.stats[k]||(st.stats[k]={sec:0,w:0}),e=(Date.now()-ts)/1000;s.sec+=e;s.n=s.n||{};s.n[tsn]=(s.n[tsn]||0)+e;ts=0;save()}
+const wc=s=>(String(s||'').trim().match(/\S+/g)||[]).length;
+const tk=(o,n)=>{const k=ymd(new Date()),s=st.stats[k]||(st.stats[k]={sec:0,w:0});s.w+=Math.max(0,wc(n)-wc(o))};
+const lb=c=>Array.isArray(c)?c[0]:c,mk=d=>d.c.map(c=>Array.isArray(c)?{s:[],o:''}:''),fmt=x=>x&&typeof x=='object'?[...x.s,x.o].filter(Boolean).join(', '):(x||'');
+const gc=(id,r,c)=>{let x=st.tbl[id][r][c];if(typeof x!='object')x=st.tbl[id][r][c]={s:[],o:x||''};return x};
+const hasT=s=>s[2].some(c=>c[2].some(it=>Array.isArray(it)&&it[0]=='t'));
+function cell(id,i,j,x,c){if(!Array.isArray(c))return `<td><textarea data-t="${id}" data-r="${i}" data-c="${j}" aria-label="Row ${i+1}, ${esc(c)}">${esc(x)}</textarea></td>`;
+ const v=typeof x=='object'?x:{s:[],o:x||''},at=`data-r="${i}" data-c="${j}"`;
+ return `<td><details class="dd"><summary>${esc(fmt(v))||'Select…'}</summary><div class="pop">${c[1].map(o=>`<label><input type="checkbox" data-ms="${id}" ${at} data-o="${esc(o)}" ${v.s.includes(o)?'checked':''}> ${esc(o)}</label>`).join('')}<input type="text" placeholder="Other (type your own)" data-mo="${id}" ${at} value="${esc(v.o)}"></div></details></td>`}
+function tablesOut(n){const s=S[n-1];let h=`<meta charset="utf-8"><title>Step ${n} tables</title><style>body{font:14px Georgia,serif;margin:24px}table{border-collapse:collapse;width:100%;margin:8px 0 28px}th,td{border:1px solid #888;padding:6px 8px;text-align:left;vertical-align:top}th{background:#eee}</style><h1>Step ${n}: ${P[n-1]}</h1>`;
+ s[2].forEach((c,si)=>c[2].forEach((it,ii)=>{if(Array.isArray(it)&&it[0]=='t'){const d=T[it[1]],R=(st.tbl[n+'.'+si+'.'+ii]||[]).filter(r=>r.some(x=>fmt(x).trim()));
+  h+=`<h2>${esc(c[0])}</h2><table><tr><th>#</th>${d.c.map(x=>`<th>${esc(lb(x))}</th>`).join('')}</tr>${R.map((r,i)=>`<tr><td>${i+1}</td>${r.map(x=>`<td>${esc(fmt(x)).replace(/\n/g,'<br>')}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${d.c.length+1}">No rows filled in yet</td></tr>`}</table>`}}));
+ out(`Step-${n}-Tables.html`,'text/html',h)}
+/* quick-fire lists: Daily inventory and Just for Today */
+const JF=[['jp1','Morning: pray for a clean day and say the Serenity Prayer'],['jp2','Evening: give thanks for a clean day'],['jm','Meditate for 10 to 15 minutes before you start your day'],['jl1','Read at least one page of the AA Basic Text, from “A Doctor’s Opinion” up to page 63'],['jl2','Read the Just For Today card'],['jl3','Read Life with Hope'],['jph','Phone two people from the fellowship: a newcomer and an experienced member'],['jg','Gratitude list: write ten things you’re grateful for tonight, and each morning review them and add two more'],['jsp','Call your sponsor'],['jmt','Meetings: aim for three a week (ideally 90 in 90) and take a service commitment such as greeter or timekeeper']].map(([id,q])=>({id,q,m:0}));
+const vis=l=>[...(l=='daily'?D.map(([q,m],i)=>({id:String(i),q,m})):JF),...st.cq[l]].filter(x=>!st.hid[x.id]);
+const sa=(l,id)=>{const o=st[l][day]||(st[l][day]={});return o[id]||(o[id]={})};
+const det=l=>vis(l).filter(x=>(st[l][day]||{})[x.id]&&st[l][day][x.id].more);
+const sp=l=>{const a=st[l][day]||{},i=vis(l).findIndex(x=>!(a[x.id]&&a[x.id].v));return i<0?{i:0,di:0,ph:'e'}:{i,di:0,ph:'q'}};
+let es={daily:{i:0,di:0,ph:'q'},jft:{i:0,di:0,ph:'q'}};
+function adv(l){const e=es[l],it=vis(l);if(e.ph=='q'){if(e.i<it.length-1)e.i++;else{e.ph=det(l).length?'d':'e';e.di=0}}else if(e.ph=='d'){if(e.di<det(l).length-1)e.di++;else e.ph='e'}}
+function ring(d,n){const c=251.3,p=n?d/n:0;return `<svg width="84" height="84" viewBox="0 0 100 100" role="img" aria-label="${d} of ${n}"><circle cx="50" cy="50" r="40" fill="none" stroke="#e1ded3" stroke-width="11"/><circle cx="50" cy="50" r="40" fill="none" stroke="${n&&d==n?'#d9a521':'#2f6b4f'}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-size="22" font-weight="700" fill="#1d2521">${d}/${n}</text></svg>`}
+function qv(l){const e=es[l],J=l=='jft',it=vis(l),a=st[l][day]||{},ok=x=>a[x.id]&&(J?a[x.id].v=='y':a[x.id].v),dn=it.filter(ok).length,Y=J?'Done':'Yes',N=J?'Not today':'No';
+ let h=`<div class="row sp"><h1>${J?'Just for Today':'Daily Check-in'}</h1><button data-act="manage" data-l="${l}">Edit list</button></div><p class="m">${J?'Your daily recovery actions. Do what you can; every one counts.':'Step Ten’s daily inventory. Not part of your Step progress. Progress, not perfection.'}</p><div class="row"><button data-act="dprev" aria-label="Previous day">←</button><input type="date" id="dt" value="${day}" style="flex:1"><button data-act="dnext" aria-label="Next day">→</button></div>`;
+ if(e.ph=='m')return h+`<div class="card" style="margin-top:12px"><h2>Show or hide questions</h2>`+[...(J?JF:D.map(([q,m],i)=>({id:String(i),q,m}))),...st.cq[l]].map(x=>`<div class="row sp"><label class="row" style="min-height:44px;flex:1"><input type="checkbox" data-hid="${x.id}" ${st.hid[x.id]?'':'checked'}> ${esc(x.q)}</label>${String(x.id)[0]=='c'?`<button class="dng" data-act="mdel" data-l="${l}" data-id="${x.id}">Delete</button>`:''}</div>`).join('')+`<label class="q" for="cq">Add your own</label><input type="text" id="cq" placeholder="Type a question"><div class="row" style="margin-top:8px"><button data-act="madd" data-l="${l}">Add</button><button class="pri" data-act="mdone" data-l="${l}">Done</button></div></div>`;
+ h+=`<div class="row" style="margin:12px 0;gap:14px">${ring(dn,it.length)}<div class="m">${dn} of ${it.length} ${J?'done':'answered'}${J&&it.length&&dn==it.length?'. All done, well done! 🎉':''}</div></div>`;
+ if(!it.length)return h+`<div class="card">No questions are showing. Tap Edit list to turn some on.</div>`;
+ const B=(t,act,c)=>`<button class="${c||''}" data-act="${act}" data-l="${l}">${t}</button>`;
+ if(e.i>=it.length)e.i=it.length-1;
+ if(e.ph=='q'){const q=it[e.i],x=a[q.id]||{},bt=(v,t)=>`<button class="${x.v==v?'pri':''}" style="flex:1;justify-content:center" data-act="qa" data-l="${l}" data-v="${v}">${t}</button>`;
+  return h+`<div class="card"><div class="m">Question ${e.i+1} of ${it.length}</div><div class="bar" style="margin:6px 0 12px"><i style="width:${(e.i+1)/it.length*100}%"></i></div><div style="font-size:1.15rem;font-weight:600;margin-bottom:14px">${esc(q.q)}</div><div class="row">${bt('y',Y)}${bt('n',N)}</div><label class="row" style="min-height:44px;margin-top:8px"><input type="checkbox" data-more="${q.id}" data-l="${l}" ${x.more?'checked':''}> I want to add more detail</label><div class="row sp">${B('← Back','qb')}${B('Skip →','qs')}</div></div>`}
+ if(e.ph=='d'){const L=det(l),q=L[e.di];if(!q){e.ph='e';return qv(l)}
+  return h+`<div class="card"><div class="m">Extra detail ${e.di+1} of ${L.length}</div><div style="font-weight:600;margin:8px 0">${esc(q.q)}</div><textarea data-dt="${q.id}" data-l="${l}" placeholder="Write here">${esc((a[q.id]||{}).t||'')}</textarea><div class="row sp" style="margin-top:8px">${B('← Back','qb')}${B('Skip','qs')}${B('Next →','qs','pri')}</div></div>`}
+ return h+`<div class="card"><h2>${dn==it.length?'All answered':'Summary'}</h2>${it.map(x=>{const v=(a[x.id]||{}).v;return `<div class="row" style="min-height:36px"><span>${v=='y'?'✅':v=='n'?'⬜':'➖'}</span><span>${esc(x.q)}</span></div>`}).join('')}<div class="row" style="margin-top:10px">${B('Go back through','qre')}${det(l).length?B('Edit details','qd'):''}</div></div>`}
+let hd='';
+function histV(){const all=l=>[...(l=='daily'?D.map(([q,m],i)=>({id:String(i),q,m})):JF),...st.cq[l]];
+ const days=Array.from({length:35},(_,i)=>{const x=new Date();x.setDate(x.getDate()-34+i);return ymd(x)}),cnt=d=>(act.step(d)?1:0)+(act.inv(d)?1:0)+(act.jft(d)?1:0),col=['#e1ded3','#cfe5d6','#8cc3a2','#2f6b4f'];
+ const w=days.slice(-7),wm=Math.round(w.reduce((a,d)=>a+((st.stats[d]||{}).sec||0),0)/60),ww=w.reduce((a,d)=>a+((st.stats[d]||{}).w||0),0);
+ const s=st.stats[hd]||{sec:0,w:0},sn=Object.entries(s.n||{}).map(([n,t])=>`Step ${n} (${Math.max(1,Math.round(t/60))} min)`).join(', ');
+ const rows=l=>all(l).filter(x=>((st[l][hd]||{})[x.id]||{}).v).map(x=>{const a=st[l][hd][x.id];return `<div style="margin:6px 0"><div>${a.v=='y'?'✅':'⬜'} ${esc(x.q)}</div>${a.t?`<div class="m" style="margin-left:26px;white-space:pre-wrap">${esc(a.t)}</div>`:''}</div>`}).join('')||'<div class="m">Nothing recorded.</div>';
+ const jd=all('jft').filter(x=>((st.jft[hd]||{})[x.id]||{}).v=='y').length;
+ return `<div class="row sp"><button data-act="home">← Dashboard</button></div><h1>History</h1><div class="card"><div class="m">Last 5 weeks. Darker means more of: Step work, Inventory, Just for Today.</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0">${days.map(d=>`<button data-act="hday" data-d="${d}" aria-label="${d}" style="min-height:44px;padding:0;justify-content:center;background:${col[cnt(d)]};color:${cnt(d)>2?'#fff':'#1d2521'};border:${d==hd?'3px solid #1d2521':'1px solid #cfcdc2'}">${+d.slice(8)}</button>`).join('')}</div><div class="m">Last 7 days: ${wm} min of Step work, ${ww} words, ${w.filter(d=>cnt(d)>0).length} active days.</div></div>
+ <div class="card"><h2>${new Date(hd+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</h2><p><b>Step work:</b> ${Math.round((s.sec||0)/60)} min, ${s.w||0} words${sn?'. '+sn:''}</p><h2>Daily inventory</h2>${rows('daily')}<button data-act="hgo" data-l="daily" style="margin-top:6px">Open in Inventory</button><h2 style="margin-top:14px">Just for Today (${jd} done)</h2>${rows('jft')}<button data-act="hgo" data-l="jft" style="margin-top:6px">Open in Just for Today</button></div>`}
+/* today, streaks, time clean */
+const act={step:d=>{const s=st.stats[d]||{};return s.w>0||s.sec>=60},inv:d=>Object.values(st.daily[d]||{}).some(x=>x.v),jft:d=>Object.values(st.jft[d]||{}).some(x=>x.v=='y')};
+const streak=f=>{const x=new Date();let n=0;if(!f(ymd(x)))x.setDate(x.getDate()-1);while(f(ymd(x))){n++;x.setDate(x.getDate()-1)}return n};
+function todayCard(){const k=ymd(new Date()),s=st.stats[k]||{sec:0,w:0},it=vis('jft'),a=st.jft[k]||{},dn=it.filter(x=>a[x.id]&&a[x.id].v=='y').length,n=st.sober?Math.round((new Date(k+'T00:00')-new Date(st.sober+'T00:00'))/864e5):null;
+ return `<div class="card"><h2>Today</h2><div class="row" style="gap:16px">${ring(dn,it.length)}<div><div><b>${Math.round(s.sec/60)} min</b> of Step work</div><div><b>${s.w}</b> words written</div><div class="m">Just for Today: ${dn} of ${it.length}</div></div></div><div class="row" style="margin-top:10px"><span class="badge">🔥 Step work ${streak(act.step)}</span><span class="badge">🔥 Inventory ${streak(act.inv)}</span><span class="badge">🔥 Just for Today ${streak(act.jft)}</span></div><div class="row" style="margin-top:10px"><button data-tab="jft">Open Just for Today</button><button data-act="hist">History</button></div></div><div class="card"><h2>Time clean</h2>${n!=null?`<div style="font-size:2.4rem;font-weight:700;font-family:Georgia,serif">${n} <span style="font-size:1rem">${n==1?'day':'days'}</span></div>`:'<div class="m">Add your clean date to start your counter.</div>'}<label class="q" for="sd">${n!=null?'Clean date':'My clean date'}</label><input type="date" id="sd" value="${st.sober||''}"></div>`}
 /* progress (the daily inventory is never counted) */
 const pr=s=>{const t=s[2].length;return Math.round(s[2].filter((_,i)=>st.done[s[0]+'.'+i]).length/t*100)};
 const cls=p=>p>=100?2:p>0?1:0;
@@ -136,27 +188,23 @@ function item(id,it){
  if(k=='w')return `<div class="q">Dictionary: ${v}</div><div class="m">${WH}</div>`+ta(id+'d','Dictionary definition')+ta(id+'m','What “'+v+'” means to me');
  if(k=='c')return `<label class="row" style="min-height:44px"><input type="checkbox" data-k="${id}" ${A[id]?'checked':''}> ${esc(v)}</label>`;
  if(k=='n')return `<p class="m">${esc(v)}</p>`;
- if(k=='t'){const d=T[v],R=st.tbl[id]||(st.tbl[id]=Array.from({length:d.r},()=>d.c.map(()=>'')));
-  return `<div class="tw"><table><tr><th>#</th>${d.c.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${R.map((r,i)=>`<tr><td class="n">${i+1}</td>${r.map((x,j)=>`<td><textarea data-t="${id}" data-r="${i}" data-c="${j}" aria-label="Row ${i+1}, ${esc(d.c[j])}">${esc(x)}</textarea></td>`).join('')}</tr>`).join('')}</table></div><button data-act="row" data-id="${id}" data-v="${v}" style="margin-top:8px">Add a row</button>`}
+ if(k=='t'){const d=T[v],R=st.tbl[id]||(st.tbl[id]=Array.from({length:d.r},()=>mk(d)));
+  return `<div class="tw"><table><tr><th>#</th>${d.c.map(c=>`<th>${esc(lb(c))}</th>`).join('')}</tr>${R.map((r,i)=>`<tr><td class="n">${i+1}</td>${r.map((x,j)=>cell(id,i,j,x,d.c[j])).join('')}</tr>`).join('')}</table></div><button data-act="row" data-id="${id}" data-v="${v}" style="margin-top:8px">Add a row</button>`}
  return ''}
 function banner(){let h='';
  if(!(navigator.standalone||matchMedia('(display-mode: standalone)').matches))h+=`<div class="card c1"><b>Install first.</b> In Safari tap Share, then Add to Home Screen, and open the app from your Home Screen. The installed app keeps its own saved answers, separate from Safari.</div>`;
  if(st.nudge||(Object.keys(A).length&&Date.now()-st.lastBackup>6048e5))h+=`<div class="card c1">Time for a backup. <button data-act="backup" style="margin-left:6px">Back up now</button></div>`;return h}
 function home(){const ps=S.map(pr),done=ps.filter(p=>p==100).length,all=Math.round(ps.reduce((a,b)=>a+b,0)/12);
  const cur=S.find((s,i)=>ps[i]>0&&ps[i]<100)||S.find((s,i)=>ps[i]<100);
- let h=banner()+`<h1>Life with Hope</h1><div class="m">12 Step Workbook. Saves automatically on this phone.</div>`;
+ let h=banner()+`<h1>Life with Hope</h1><div class="m">12 Step Workbook. Saves automatically on this phone.</div><div class="card" style="margin-top:12px"><div class="row sp"><b>Overall progress</b><span>${all}%, ${done} of 12 Steps complete</span></div><div class="bar" style="height:14px;margin-top:6px"><i style="width:${all}%"></i></div></div>`+todayCard();
  if(st.last){const[n,i]=st.last.split('.');h+=`<button class="pri" style="width:100%;margin:12px 0;justify-content:center" data-act="cont">Continue: Step ${n}, ${esc(S[n-1][2][i][0])}</button>`}
  if(cur){const i=cur[0]-1;h+=`<div class="card big c${cls(ps[i])}" data-act="step" data-n="${cur[0]}"><div class="m">Your current Step</div><h2>Step ${cur[0]}: ${P[i]}</h2><div class="bar"><i style="width:${ps[i]}%"></i></div><div class="m">${ps[i]}% of sections done</div></div>`}
- h+=`<div class="m" style="margin:8px 0 4px">Overall: ${all}% done, ${done} of 12 Steps complete</div><div class="bar" style="height:5px;margin-bottom:14px"><i style="width:${all}%"></i></div>`;
  return h+S.map((s,i)=>`<div class="card c${cls(ps[i])}" data-act="step" data-n="${s[0]}"><div class="row sp"><h2>Step ${s[0]}</h2><span class="badge">${P[i]}</span></div><div class="m" style="margin:4px 0 8px">${esc(s[1])}</div><div class="bar"><i style="width:${ps[i]}%"></i></div><div class="row" style="margin-top:10px"><button data-act="read" data-n="${s[0]}">📖 Read about it</button><button class="pri" data-act="step" data-n="${s[0]}">✏️ Do it</button></div></div>`).join('')}
 function stepV(n){const s=S[n-1],p=pr(s);
  let h=`<div class="row sp"><button data-act="home">← All Steps</button><button data-act="read" data-n="${n}">📖 Read Step ${n}</button></div><h1>Step ${n} <span class="badge">${P[n-1]}</span></h1><p class="m"><i>${esc(s[1])}</i></p><div class="bar"><i style="width:${p}%"></i></div>`;
- if(n==10)h+=`<div class="card" style="margin-top:12px">Your daily inventory is in the <b>Daily</b> tab. It isn’t counted in your progress, and you can start it any time.<br><button class="pri" data-tab="daily" style="margin-top:8px">Open Daily Check-in</button></div>`;
+ if(n==10)h+=`<div class="card" style="margin-top:12px">Your daily inventory is in the <b>Inventory</b> tab. It isn’t counted in your progress, and you can start it any time.<br><button class="pri" data-tab="daily" style="margin-top:8px">Open Daily Check-in</button></div>`;
  h+=s[2].map((c,i)=>`<section class="card" style="margin-top:12px" data-s="${n}.${i}" id="sec${n}-${i}"><div class="row sp"><h2>${esc(c[0])}</h2><button data-act="read" data-n="${n}" data-pg="${c[1]+OFF}">📖 p. ${c[1]}</button></div>${c[2].map((it,j)=>item(n+'.'+i+'.'+j,it)).join('')}<div class="row sp" style="margin-top:14px"><label class="row" style="min-height:44px"><input type="checkbox" data-sec="${n}.${i}" ${st.done[n+'.'+i]?'checked':''}> Section done</label><button data-act="reset" data-s="${n}.${i}">Reset section</button></div></section>`).join('');
- return h+`<div class="card"><label class="q" for="nt">My notes for this Step (optional, not part of the workbook, not counted)</label><textarea id="nt" data-notes="${n}">${esc(st.notes[n]||'')}</textarea></div><div class="row"><label class="row" style="min-height:44px"><input type="checkbox" data-stepdone="${n}" ${p==100?'checked':''}> Mark whole Step done</label><button data-act="share" data-n="${n}">Share Step as text</button></div>`}
-function dailyV(){const d=st.daily[day]||{};
- return `<h1>Daily Check-in</h1><p class="m">Step Ten’s daily inventory. It isn’t part of your progress. Progress, not perfection.</p><div class="row"><button data-act="dprev" aria-label="Previous day">←</button><input type="date" id="dt" value="${day}" style="flex:1"><button data-act="dnext" aria-label="Next day">→</button></div>`+
- D.map(([q,m],i)=>{const x=d[i]||{};return `<div class="card" style="margin-top:10px"><div style="font-weight:600">${i+1}. ${esc(q)}</div>${m<2?`<div class="yn">${['y','n'].map(v=>`<label><input type="radio" name="d${i}" data-d="${i}" value="${v}" ${x.v==v?'checked':''}> ${v=='y'?'Yes':'No'}</label>`).join('')}</div>`:''}${m?`<textarea class="sm" data-dt="${i}" placeholder="${m==1?'If so, how or what?':'Write here'}">${esc(x.t||'')}</textarea>`:''}</div>`}).join('')}
+ return h+`<div class="card"><label class="q" for="nt">My notes for this Step (optional, not part of the workbook, not counted)</label><textarea id="nt" data-notes="${n}">${esc(st.notes[n]||'')}</textarea></div><div class="row"><label class="row" style="min-height:44px"><input type="checkbox" data-stepdone="${n}" ${p==100?'checked':''}> Mark whole Step done</label><button data-act="share" data-n="${n}">Share Step as text</button>${hasT(s)?`<button data-act="tables" data-n="${n}">Share tables (.html)</button>`:''}</div>`}
 function bookV(){let h=`<div class="row sp"><h1>Life with Hope</h1>${from?`<button data-act="back">← Back to Step ${from}</button>`:''}</div>`;
  if(pdf)h+=`<div class="row bk"><button data-act="pp">‹ Prev</button><input id="pgn" type="number" inputmode="numeric" style="width:84px" value="${pg}" aria-label="PDF page"><button data-act="pn">Next ›</button><span class="m">of ${pdf.numPages}</span></div><div id="cw"><canvas id="cv"></canvas></div>`;
  else h+=`<div class="card">${loading?'Loading the book…':`To read the book here, add the official PDF once. It’s kept on this phone and works offline.<div class="row" style="margin-top:10px"><a class="btn" href="${URL_PDF}" target="_blank" rel="noopener">1. Open MA’s official PDF</a><label class="btn pri">2. Choose the PDF from Files<input type="file" id="pdfin" accept="application/pdf" hidden></label></div>`}</div>`;
@@ -166,9 +214,9 @@ function moreV(){const lb=st.lastBackup?new Date(st.lastBackup).toLocaleDateStri
  <div class="card"><h2>Passcode</h2><p class="m">${st.pin?'A passcode is on. It asks again after the app has been away for a minute.':'Add a passcode to keep your writing private if someone picks up your phone.'} It stops casual snooping but isn’t encryption, and there is no recovery if you forget it (reinstalling and restoring a backup is the only way back in).</p><div class="row"><button data-act="setpin">${st.pin?'Change passcode':'Set a passcode'}</button>${st.pin?'<button data-act="rmpin">Remove passcode</button>':''}</div></div>
  <div class="card"><h2>About</h2><p class="m">Workbook questions are from the Life with Hope 12 Step Workbook, © 2009 Marijuana Anonymous World Services. Page links point to Life with Hope, 3rd Edition, © Marijuana Anonymous World Services. Your answers never leave this phone unless you share a file.</p><button class="dng" data-act="resetall">Erase all my answers</button></div>`}
 const key=()=>tab=='steps'?'s'+(cs||''):tab;
-function render(keep){const y=scrollY;$('app').innerHTML=tab=='steps'?(cs?stepV(cs):home()):tab=='daily'?dailyV():tab=='book'?bookV():moreV();
+function render(keep){const y=scrollY;$('app').innerHTML=tab=='steps'?(cs?stepV(cs):home()):tab=='daily'||tab=='jft'?qv(tab):tab=='hist'?histV():tab=='book'?bookV():moreV();
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab==tab));
- scrollTo(0,keep?y:(sc[key()]||0));if(tab=='book'&&pdf)showPg(pg)}
+ scrollTo(0,keep?y:(sc[key()]||0));if(tab=='book'&&pdf)showPg(pg);if(tab=='steps'&&cs){if(!ts&&!document.hidden){ts=Date.now();tsn=cs}}else tOff()}
 const nav=f=>{sc[key()]=scrollY;f();render()};
 
 /* book reader */
@@ -197,35 +245,42 @@ function txt(n){const o=[];for(const s of S){if(n&&s[0]!=n)continue;o.push(`STEP
   if(typeof it=='string')o.push(`\n${it}\n${A[id]||'(no answer yet)'}`);
   else if(it[0]=='w')o.push(`\n${it[1]}\nDefinition: ${A[id+'d']||''}\nMeans to me: ${A[id+'m']||''}`);
   else if(it[0]=='c')o.push(`[${A[id]?'x':' '}] ${it[1]}`);
-  else if(it[0]=='t')(st.tbl[id]||[]).forEach(r=>{if(r.some(x=>x.trim()))o.push('- '+r.join(' | '))})});});
+  else if(it[0]=='t'){const d=T[it[1]],f=x=>fmt(x).replace(/\n/g,' ');o.push('\n| # | '+d.c.map(lb).join(' | ')+' |');o.push('|'+'---|'.repeat(d.c.length+1));(st.tbl[id]||[]).forEach((r,i)=>{if(r.some(x=>fmt(x).trim()))o.push(`| ${i+1} | `+r.map(f).join(' | ')+' |')})}});});
  if(st.notes[s[0]])o.push('\nMy notes:\n'+st.notes[s[0]]);o.push('\n')}return o.join('\n')}
 const hash=async(p,salt)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+p)))].map(x=>x.toString(16).padStart(2,'0')).join('');
 const lock=()=>{if(st.pin){$('lock').hidden=false;$('pin').value=''}};
 const dd=i=>{const o=st.daily[day]||(st.daily[day]={});return o[i]||(o[i]={})};
-const shift=k=>{const x=new Date(day+'T12:00');x.setDate(x.getDate()+k);day=ymd(x);render(1)};
+const shift=k=>{const x=new Date(day+'T12:00');x.setDate(x.getDate()+k);day=ymd(x);es.daily=sp('daily');es.jft=sp('jft');render(1)};
 
 /* events */
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
- if(d.k)A[d.k]=t.type=='checkbox'?t.checked:t.value;
- else if(d.t)st.tbl[d.t][+d.r][+d.c]=t.value;
- else if(d.dt!=null)dd(d.dt).t=t.value;
- else if(d.notes)st.notes[d.notes]=t.value;
+ if(d.k){const o=String(A[d.k]||'');A[d.k]=t.type=='checkbox'?t.checked:t.value;if(t.type!='checkbox')tk(o,t.value)}
+ else if(d.t){const o=st.tbl[d.t][+d.r][+d.c];st.tbl[d.t][+d.r][+d.c]=t.value;tk(o,t.value)}
+ else if(d.mo!=null){const c=gc(d.mo,+d.r,+d.c),o=c.o;c.o=t.value;tk(o,t.value);t.closest('details').querySelector('summary').textContent=fmt(c)||'Select…'}
+ else if(d.dt!=null)sa(d.l,d.dt).t=t.value;
+ else if(d.notes){const o=st.notes[d.notes]||'';st.notes[d.notes]=t.value;tk(o,t.value)}
  else return;save()});
 document.addEventListener('focusin',e=>{const s=e.target.closest&&e.target.closest('section[data-s]');if(s&&st.last!=s.dataset.s){st.last=s.dataset.s;save()}});
 document.addEventListener('change',async e=>{const t=e.target,d=t.dataset;
  if(d.sec){st.done[d.sec]=t.checked;const n=+d.sec.split('.')[0];if(pr(S[n-1])==100)st.nudge=1;save();render(1)}
  else if(d.stepdone){const n=+d.stepdone;S[n-1][2].forEach((_,i)=>st.done[n+'.'+i]=t.checked);if(t.checked)st.nudge=1;save();render(1)}
- else if(d.d!=null){dd(d.d).v=t.value;save()}
- else if(t.id=='dt'){if(t.value){day=t.value;render(1)}}
+ else if(d.ms!=null){const c=gc(d.ms,+d.r,+d.c),i=c.s.indexOf(d.o);if(i<0)c.s.push(d.o);else c.s.splice(i,1);t.closest('details').querySelector('summary').textContent=fmt(c)||'Select…';save()}
+ else if(d.more!=null){sa(d.l,d.more).more=t.checked;save()}
+ else if(d.hid!=null){if(t.checked)delete st.hid[d.hid];else st.hid[d.hid]=1;save()}
+ else if(t.id=='sd'){st.sober=t.value;save();render(1)}
+ else if(t.id=='dt'){if(t.value){day=t.value;es.daily=sp('daily');es.jft=sp('jft');render(1)}}
  else if(t.id=='pgn')showPg(+t.value);
  else if(t.id=='pdfin'){try{const ab=await t.files[0].arrayBuffer();await openPdf(ab);await put('book',ab);render(1);toast('Book added')}catch{toast('That doesn’t look like a PDF')}}
  else if(t.id=='rs'){try{const o=JSON.parse(await t.files[0].text());if(o.app!='lwh-workbook')throw 0;if(!confirm('Replace everything in the app with this backup?'))return;
   const keep={pin:st.pin,salt:st.salt};st=Object.assign(def(),o.data,keep);A=st.ans;await flush();render(1);toast('Backup restored')}catch{toast('That isn’t a valid backup file')}t.value=''}});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='pin')document.querySelector('[data-act=unlock]').click()});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act],[data-tab]');if(!b)return;const d=b.dataset;
- if(d.tab){if(d.tab==tab&&d.tab!='steps')return;if(d.tab=='book'){sc[key()]=scrollY;from=null;return openBook()}return nav(()=>{tab=d.tab;if(tab=='steps')cs=null})}
+ if(d.tab){if(d.tab==tab&&d.tab!='steps')return;if(d.tab=='book'){sc[key()]=scrollY;from=null;return openBook()}return nav(()=>{tab=d.tab;if(tab=='steps')cs=null;if(tab=='daily'||tab=='jft')es[tab]=sp(tab)})}
  switch(d.act){
- case'home':nav(()=>cs=null);break;
+ case'home':nav(()=>{tab='steps';cs=null});break;
+ case'hist':nav(()=>{tab='hist';hd=ymd(new Date())});break;
+ case'hday':hd=d.d;render(1);break;
+ case'hgo':day=hd;es.daily=sp('daily');es.jft=sp('jft');nav(()=>{tab=d.l});break;
  case'step':nav(()=>{tab='steps';cs=+d.n});break;
  case'read':sc[key()]=scrollY;from=(tab=='steps'&&cs)?cs:null;openBook(d.pg?+d.pg:PG[d.n-1]+OFF);break;
  case'back':nav(()=>{tab='steps';cs=from;from=null});break;
@@ -233,6 +288,16 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'reset':{if(!confirm('Clear everything you wrote in this section?'))break;const pre=d.s+'.';for(const k in A)if(k.startsWith(pre))delete A[k];for(const k in st.tbl)if(k.startsWith(pre))delete st.tbl[k];delete st.done[d.s];save();render(1);break}
  case'row':st.tbl[d.id].push(Array(T[d.v].c.length).fill(''));save();render(1);break;
  case'dprev':shift(-1);break;case'dnext':shift(1);break;
+ case'qa':{const e=es[d.l],q=vis(d.l)[e.i],x=sa(d.l,q.id);x.v=d.v;if(d.v=='y'&&d.l=='daily'&&q.m&&x.more==null)x.more=true;if(q.m==2)x.more=true;adv(d.l);save();render(1);break}
+ case'qs':adv(d.l);render(1);break;
+ case'qb':{const e=es[d.l];if(e.ph=='q')e.i=Math.max(0,e.i-1);else if(e.ph=='d'&&e.di>0)e.di--;else{e.ph='q';e.i=vis(d.l).length-1}render(1);break}
+ case'manage':es[d.l].ph='m';render(1);break;
+ case'mdone':es[d.l]=sp(d.l);render(1);break;
+ case'madd':{const v=$('cq').value.trim();if(!v)break;st.cq[d.l].push({id:'c'+Date.now(),q:v,m:0});save();render(1);break}
+ case'mdel':st.cq[d.l]=st.cq[d.l].filter(x=>x.id!=d.id);save();render(1);break;
+ case'qre':es[d.l]={i:0,di:0,ph:'q'};render(1);break;
+ case'qd':es[d.l]={i:0,di:0,ph:'d'};render(1);break;
+ case'tables':tablesOut(+d.n);toast('Open the file, then print or save it as PDF if you like');break;
  case'pp':showPg(pg-1);break;case'pn':showPg(pg+1);break;
  case'share':await out(d.n?`Step-${d.n}-Workbook.txt`:'LWH-Workbook.txt','text/plain',txt(d.n?+d.n:0));break;
  case'backup':{const{pin,salt,...data}=st;if(await out('LWH-Workbook-Backup.json','application/json',JSON.stringify({app:'lwh-workbook',v:1,date:new Date().toISOString(),data}))){st.lastBackup=Date.now();st.nudge=0;save();render(1);toast('Backed up')}break}
@@ -242,8 +307,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'resetall':if(confirm('Erase ALL answers, tables and progress? This can’t be undone.')&&confirm('Really erase everything? Back up first if you might want it.')){const keep={pin:st.pin,salt:st.salt};st=Object.assign(def(),keep);A=st.ans;await flush();cs=null;render();toast('Erased')}break}});
 let tx;document.addEventListener('touchstart',e=>{tx=e.target.closest('#cw')?e.touches[0].clientX:null},{passive:true});
 document.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70)showPg(pg+(dx<0?1:-1))},{passive:true});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();flush()}else if(st.pin&&Date.now()-hiddenAt>6e4)lock()});
-addEventListener('pagehide',flush);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();tOff();flush()}else{if(tab=='steps'&&cs&&!ts){ts=Date.now();tsn=cs}if(st.pin&&Date.now()-hiddenAt>6e4)lock()}});
+addEventListener('pagehide',()=>{tOff();flush()});
 (async()=>{st=Object.assign(def(),await get('st')||{});A=st.ans;if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
- if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');lock();render()})();
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');es.daily=sp('daily');es.jft=sp('jft');lock();render()})();
 </script></body></html>
