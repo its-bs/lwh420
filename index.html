@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Life with Hope">
 <meta name="theme-color" content="#f7f5ef">
@@ -168,9 +169,9 @@ function histV(){const all=l=>[...(l=='daily'?D.map(([q,m],i)=>({id:String(i),q,
  const w=days.slice(-7),wm=Math.round(w.reduce((a,d)=>a+((st.stats[d]||{}).sec||0),0)/60),ww=w.reduce((a,d)=>a+((st.stats[d]||{}).w||0),0);
  const s=st.stats[hd]||{sec:0,w:0},sn=Object.entries(s.n||{}).map(([n,t])=>`Step ${n} (${Math.max(1,Math.round(t/60))} min)`).join(', ');
  const rows=l=>all(l).filter(x=>((st[l][hd]||{})[x.id]||{}).v).map(x=>{const a=st[l][hd][x.id];return `<div style="margin:6px 0"><div>${a.v=='y'?'✅':'⬜'} ${esc(x.q)}</div>${a.t?`<div class="m" style="margin-left:26px;white-space:pre-wrap">${esc(a.t)}</div>`:''}</div>`}).join('')||'<div class="m">Nothing recorded.</div>';
- const jd=all('jft').filter(x=>((st.jft[hd]||{})[x.id]||{}).v=='y').length;
+ const ans=l=>all(l).filter(x=>((st[l][hd]||{})[x.id]||{}).v).length,jd=all('jft').filter(x=>((st.jft[hd]||{})[x.id]||{}).v=='y').length;
  return `<div class="row sp"><button data-act="home">← Dashboard</button></div><h1>History</h1><div class="card"><div class="m">Last 5 weeks. Darker means more of: Step work, Inventory, Just for Today.</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0">${days.map(d=>`<button data-act="hday" data-d="${d}" aria-label="${d}" style="min-height:44px;padding:0;justify-content:center;background:${col[cnt(d)]};color:${cnt(d)>2?'#fff':'#1d2521'};border:${d==hd?'3px solid #1d2521':'1px solid #cfcdc2'}">${+d.slice(8)}</button>`).join('')}</div><div class="m">Last 7 days: ${wm} min of Step work, ${ww} words, ${w.filter(d=>cnt(d)>0).length} active days.</div></div>
- <div class="card"><h2>${new Date(hd+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</h2><p><b>Step work:</b> ${Math.round((s.sec||0)/60)} min, ${s.w||0} words${sn?'. '+sn:''}</p><h2>Daily inventory</h2>${rows('daily')}<button data-act="hgo" data-l="daily" style="margin-top:6px">Open in Inventory</button><h2 style="margin-top:14px">Just for Today (${jd} done)</h2>${rows('jft')}<button data-act="hgo" data-l="jft" style="margin-top:6px">Open in Just for Today</button></div>`}
+ <div class="card"><h2>${new Date(hd+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</h2><p><b>Step work:</b> ${Math.round((s.sec||0)/60)} min, ${s.w||0} words${sn?'. '+sn:''}</p><h2>Daily inventory (${ans('daily')} of ${vis('daily').length} answered)</h2>${rows('daily')}<button data-act="hgo" data-l="daily" style="margin-top:6px">Open in Inventory</button><h2 style="margin-top:14px">Just for Today (${jd} done, ${ans('jft')} of ${vis('jft').length} answered)</h2>${rows('jft')}<button data-act="hgo" data-l="jft" style="margin-top:6px">Open in Just for Today</button></div>`}
 /* today, streaks, time clean */
 const act={step:d=>{const s=st.stats[d]||{};return s.w>0||s.sec>=60},inv:d=>Object.values(st.daily[d]||{}).some(x=>x.v),jft:d=>Object.values(st.jft[d]||{}).some(x=>x.v=='y')};
 const streak=f=>{const x=new Date();let n=0;if(!f(ymd(x)))x.setDate(x.getDate()-1);while(f(ymd(x))){n++;x.setDate(x.getDate()-1)}return n};
@@ -212,7 +213,7 @@ function bookV(){let h=`<div class="row sp"><h1>Life with Hope</h1>${from?`<butt
 function moreV(){const lb=st.lastBackup?new Date(st.lastBackup).toLocaleDateString():'never';
  return `<h1>Backup</h1><div class="card"><h2>Your work is saved automatically</h2><p class="m">Everything you write is kept on this phone as you type. A backup protects you if you delete the app or change phones. It saves one file to Files or iCloud. If iOS asks, tap Replace so you keep a single file. Last backup: ${lb}.</p><div class="row"><button class="pri" data-act="backup">Back up now</button><label class="btn">Restore a backup<input type="file" id="rs" accept="application/json,.json" hidden></label><button data-act="share">Share everything as text</button></div></div>
  <div class="card"><h2>Passcode</h2><p class="m">${st.pin?'A passcode is on. It asks again after the app has been away for a minute.':'Add a passcode to keep your writing private if someone picks up your phone.'} It stops casual snooping but isn’t encryption, and there is no recovery if you forget it (reinstalling and restoring a backup is the only way back in).</p><div class="row"><button data-act="setpin">${st.pin?'Change passcode':'Set a passcode'}</button>${st.pin?'<button data-act="rmpin">Remove passcode</button>':''}</div></div>
- <div class="card"><h2>About</h2><p class="m">Workbook questions are from the Life with Hope 12 Step Workbook, © 2009 Marijuana Anonymous World Services. Page links point to Life with Hope, 3rd Edition, © Marijuana Anonymous World Services. Your answers never leave this phone unless you share a file.</p><button class="dng" data-act="resetall">Erase all my answers</button></div>`}
+ <div class="card"><h2>About</h2><p class="m">Workbook questions are from the Life with Hope 12 Step Workbook, © 2009 Marijuana Anonymous World Services. Page links point to Life with Hope, 3rd Edition, © Marijuana Anonymous World Services. Your answers never leave this phone unless you share a file. Test version 6.</p><button class="dng" data-act="resetall">Erase all my answers</button></div>`}
 const key=()=>tab=='steps'?'s'+(cs||''):tab;
 function render(keep){const y=scrollY;$('app').innerHTML=tab=='steps'?(cs?stepV(cs):home()):tab=='daily'||tab=='jft'?qv(tab):tab=='hist'?histV():tab=='book'?bookV():moreV();
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab==tab));
@@ -278,6 +279,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  if(d.tab){if(d.tab==tab&&d.tab!='steps')return;if(d.tab=='book'){sc[key()]=scrollY;from=null;return openBook()}return nav(()=>{tab=d.tab;if(tab=='steps')cs=null;if(tab=='daily'||tab=='jft')es[tab]=sp(tab)})}
  switch(d.act){
  case'home':nav(()=>{tab='steps';cs=null});break;
+ case'reload':location.reload();break;
  case'hist':nav(()=>{tab='hist';hd=ymd(new Date())});break;
  case'hday':hd=d.d;render(1);break;
  case'hgo':day=hd;es.daily=sp('daily');es.jft=sp('jft');nav(()=>{tab=d.l});break;
@@ -307,8 +309,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'resetall':if(confirm('Erase ALL answers, tables and progress? This can’t be undone.')&&confirm('Really erase everything? Back up first if you might want it.')){const keep={pin:st.pin,salt:st.salt};st=Object.assign(def(),keep);A=st.ans;await flush();cs=null;render();toast('Erased')}break}});
 let tx;document.addEventListener('touchstart',e=>{tx=e.target.closest('#cw')?e.touches[0].clientX:null},{passive:true});
 document.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70)showPg(pg+(dx<0?1:-1))},{passive:true});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();tOff();flush()}else{if(tab=='steps'&&cs&&!ts){ts=Date.now();tsn=cs}if(st.pin&&Date.now()-hiddenAt>6e4)lock()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();tOff();flush()}else{if(ymd(new Date(hiddenAt))!=ymd(new Date())){day=ymd(new Date());es.daily=sp('daily');es.jft=sp('jft');render(1)}if(tab=='steps'&&cs&&!ts){ts=Date.now();tsn=cs}if(st.pin&&Date.now()-hiddenAt>6e4)lock()}});
 addEventListener('pagehide',()=>{tOff();flush()});
+const _r=render;render=function(k){try{_r(k)}catch(e){$('app').innerHTML='<div class="card"><b>Something went wrong showing this page.</b><div class="m">'+esc(e.message)+'</div><button data-act="reload" style="margin-top:8px">Reload</button></div>'}};
 (async()=>{st=Object.assign(def(),await get('st')||{});A=st.ans;if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');es.daily=sp('daily');es.jft=sp('jft');lock();render()})();
 </script></body></html>
