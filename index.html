@@ -7,19 +7,22 @@
 <meta name="theme-color" content="#f7f5ef">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
 <title>Life with Hope Workbook</title>
+<script>try{var t=localStorage.getItem("lwh-theme")||"auto";if(t=="dark"||(t=="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <style>
-:root{--g:#2f6b4f;--gl:#dcefe3;--y:#fbf0c9;--yb:#d9a521;--s:#eeece4;--t:#1d2521;--m:#66706a;--b:#cfcdc2;--p:#4a4a9c;--bg:#f7f5ef}
+:root{--g:#2f6b4f;--gb:#2f6b4f;--gl:#dcefe3;--y:#fbf0c9;--yb:#d9a521;--s:#eeece4;--t:#1d2521;--m:#66706a;--b:#cfcdc2;--p:#4a4a9c;--pb:#e4e4f6;--bg:#f7f5ef;--card:#fff;--c0:#f0eee7;--pop:#faf9f5;--tr:#e1ded3;--dg:#a32525;--tb:#1d2521;--tt:#fff;--h0:#e1ded3;--h1:#cfe5d6;--h2:#8cc3a2;--h3:#2f6b4f;--h3t:#fff;color-scheme:light}
+:root[data-theme=dark]{--g:#6cbf94;--gb:#2f6b4f;--gl:#1d3a2b;--y:#3a3219;--yb:#8a6a1a;--s:#2a332e;--t:#e6ebe7;--m:#9fa9a3;--b:#3a443f;--p:#c3c3f5;--pb:#2d2d52;--bg:#121815;--card:#1b2320;--c0:#222b27;--pop:#222b27;--tr:#2f3934;--dg:#ff8f8f;--tb:#e6ebe7;--tt:#121815;--h0:#2a332e;--h1:#24402f;--h2:#2f6b4f;--h3:#7cc49e;--h3t:#10201a;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0}
 body{font:16px/1.55 -apple-system,system-ui,sans-serif;background:var(--bg);color:var(--t);padding:env(safe-area-inset-top) 0 calc(66px + env(safe-area-inset-bottom))}
 #app{max-width:720px;margin:0 auto;padding:12px}
 h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:700;margin:.25em 0}h1{font-size:1.55rem}h2{font-size:1.15rem}
-.card{background:#fff;border:1px solid var(--b);border-radius:12px;padding:14px;margin:0 0 12px}
-.c0{background:#f0eee7}.c1{background:var(--y);border-color:var(--yb)}.c2{background:var(--gl);border-color:var(--g)}
-.bar{height:8px;background:#e1ded3;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}.big .bar{height:16px}
+.card{background:var(--card);border:1px solid var(--b);border-radius:12px;padding:14px;margin:0 0 12px}
+.c0{background:var(--c0)}.c1{background:var(--y);border-color:var(--yb)}.c2{background:var(--gl);border-color:var(--g)}
+.bar{height:8px;background:var(--tr);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}.big .bar{height:16px}
 button,.btn{font:inherit;font-weight:600;padding:10px 14px;border-radius:10px;border:1px solid var(--b);background:#fff;color:var(--t);min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
-.pri{background:var(--g);color:#fff;border-color:var(--g)}.dng{color:#a32525}
-.badge{background:#e4e4f6;color:var(--p);border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:600}
-textarea,input[type=text],input[type=date],input[type=number],input[type=password]{width:100%;font:inherit;padding:10px;border:1.5px solid var(--b);border-radius:10px;background:#fff;color:var(--t)}
+button:not(.pri),.btn:not(.pri){background:var(--card)}
+.pri{background:var(--gb);color:#fff;border-color:var(--gb)}.dng{color:var(--dg)}
+.badge{background:var(--pb);color:var(--p);border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:600}
+textarea,input[type=text],input[type=date],input[type=number],input[type=password]{width:100%;font:inherit;padding:10px;border:1.5px solid var(--b);border-radius:10px;background:var(--card);color:var(--t)}
 textarea{min-height:84px;resize:vertical}textarea.sm{min-height:56px}
 .q{display:block;font-weight:600;margin:14px 0 6px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
@@ -27,16 +30,16 @@ textarea{min-height:84px;resize:vertical}textarea.sm{min-height:56px}
 .tw{overflow-x:auto;border:1px solid var(--b);border-radius:10px}
 table{border-collapse:collapse;min-width:100%}th{background:var(--s);font-size:.78rem;text-align:left;padding:8px;min-width:150px;vertical-align:top}
 td{border:1px solid var(--b);padding:0}td textarea{border:0;border-radius:0;min-height:52px;min-width:150px}td.n{padding:6px;text-align:center;color:var(--m);min-width:34px}
-#tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+#tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom);z-index:5}
 #tabs button{flex:1;border:0;border-radius:0;background:none;font-size:.78rem;color:var(--m);flex-direction:column;justify-content:center;gap:0}#tabs button.on{color:var(--g)}
-#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#1d2521;color:#fff;padding:8px 14px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none;z-index:8}#toast.show{opacity:1}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--tb);color:var(--tt);padding:8px 14px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none;z-index:8}#toast.show{opacity:1}
 #lock,#cover{position:fixed;inset:0;background:var(--bg);z-index:9;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:24px}#cover{z-index:10}#lock[hidden],#cover[hidden]{display:none}
-dialog{border:1px solid var(--b);border-radius:12px;width:min(420px,92vw);padding:16px;background:#fff;color:var(--t)}dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog{border:1px solid var(--b);border-radius:12px;width:min(420px,92vw);padding:16px;background:var(--card);color:var(--t)}dialog::backdrop{background:rgba(0,0,0,.35)}
 .yn label{display:inline-flex;gap:6px;margin-right:18px;align-items:center;min-height:44px}
 .bk{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:2}
 canvas{max-width:100%;display:block;margin:0 auto;background:#fff;border:1px solid var(--b)}
 .dd summary{padding:12px 10px;min-height:52px;min-width:150px;font-size:.92rem;list-style:none}.dd summary::-webkit-details-marker{display:none}
-.dd .pop{padding:6px 10px 10px;border-top:1px solid var(--b);background:#faf9f5}.dd label{display:flex;gap:8px;align-items:center;min-height:40px}.dd input[type=text]{margin-top:6px}
+.dd .pop{padding:6px 10px 10px;border-top:1px solid var(--b);background:var(--pop)}.dd label{display:flex;gap:8px;align-items:center;min-height:40px}.dd input[type=text]{margin-top:6px}
 </style></head><body>
 <div id="lock" hidden><h1>Life with Hope</h1><div class="m">Enter your passcode</div><input id="pin" type="password" inputmode="numeric" autocomplete="off" style="max-width:240px;text-align:center"><div id="lm" class="m"></div><button class="pri" data-act="unlock">Unlock</button></div>
 <div id="cover" hidden><h1>Life with Hope</h1></div>
@@ -123,11 +126,15 @@ const D=[['Did I stay sober today?',0],['Did I pray or meditate?',0],['Did I pra
 const db=new Promise((ok,no)=>{const r=indexedDB.open('lwh',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>ok(r.result);r.onerror=no});
 const get=async k=>{const d=await db;return new Promise(ok=>{const q=d.transaction('k').objectStore('k').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok()})};
 const put=async(k,v)=>{const d=await db;return new Promise(ok=>{const t=d.transaction('k','readwrite');t.objectStore('k').put(v,k);t.oncomplete=ok;t.onerror=ok})};
-const def=()=>({done:{},ans:{},tbl:{},daily:{},jft:{},stats:{},cq:{daily:[],jft:[]},hid:{},sober:'',notes:{},last:null,lastBackup:0,nudge:0,pin:null,salt:null});
+const def=()=>({done:{},ans:{},tbl:{},daily:{},jft:{},stats:{},cq:{daily:[],jft:[]},hid:{},sober:'',notes:{},last:null,lastBackup:0,nudge:0,pin:null,salt:null,theme:'auto'});
 let st=def(),A=st.ans,tab='steps',cs=null,from=null,pdf=null,pg=1,loading=0,tried=0,task=null,tm,hiddenAt=0;const sc={};
 const ymd=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');let day=ymd(new Date());
 const flush=()=>{clearTimeout(tm);return put('st',st)};
 const save=()=>{clearTimeout(tm);tm=setTimeout(flush,300)};
+const MQ=matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(){const t=st.theme||'auto',dk=t=='dark'||(t=='auto'&&MQ.matches);document.documentElement.dataset.theme=dk?'dark':'light';
+ document.querySelector('meta[name=theme-color]').content=dk?'#121815':'#f7f5ef';try{localStorage.setItem('lwh-theme',t)}catch{}}
+MQ.addEventListener&&MQ.addEventListener('change',applyTheme);
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
 
 /* platform and install */
@@ -174,7 +181,7 @@ const det=l=>vis(l).filter(x=>(st[l][day]||{})[x.id]&&st[l][day][x.id].more);
 const sp=l=>{const a=st[l][day]||{},i=vis(l).findIndex(x=>!(a[x.id]&&a[x.id].v));return i<0?{i:0,di:0,ph:'e'}:{i,di:0,ph:'q'}};
 let es={daily:{i:0,di:0,ph:'q'},jft:{i:0,di:0,ph:'q'}};
 function adv(l){const e=es[l],it=vis(l);if(e.ph=='q'){if(e.i<it.length-1)e.i++;else{e.ph=det(l).length?'d':'e';e.di=0}}else if(e.ph=='d'){if(e.di<det(l).length-1)e.di++;else e.ph='e'}}
-function ring(d,n){const c=251.3,p=n?d/n:0;return `<svg width="84" height="84" viewBox="0 0 100 100" role="img" aria-label="${d} of ${n}"><circle cx="50" cy="50" r="40" fill="none" stroke="#e1ded3" stroke-width="11"/><circle cx="50" cy="50" r="40" fill="none" stroke="${n&&d==n?'#d9a521':'#2f6b4f'}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-size="22" font-weight="700" fill="#1d2521">${d}/${n}</text></svg>`}
+function ring(d,n){const c=251.3,p=n?d/n:0;return `<svg width="84" height="84" viewBox="0 0 100 100" role="img" aria-label="${d} of ${n}"><circle cx="50" cy="50" r="40" fill="none" style="stroke:var(--tr)" stroke-width="11"/><circle cx="50" cy="50" r="40" fill="none" style="stroke:var(${n&&d==n?'--yb':'--g'})" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-size="22" font-weight="700" style="fill:var(--t)">${d}/${n}</text></svg>`}
 function qv(l){const e=es[l],J=l=='jft',it=vis(l),a=st[l][day]||{},ok=x=>a[x.id]&&(J?a[x.id].v=='y':a[x.id].v),dn=it.filter(ok).length,Y=J?'Done':'Yes',N=J?'Not today':'No';
  let h=`<div class="row sp"><h1>${J?'Just for Today':'Daily Check-in'}</h1><button data-act="manage" data-l="${l}">Edit list</button></div><p class="m">${J?'Your daily recovery actions. Do what you can; every one counts.':'Step Ten’s daily inventory. Not part of your Step progress. Progress, not perfection.'}</p><div class="row"><button data-act="dprev" aria-label="Previous day">←</button><input type="date" id="dt" value="${day}" style="flex:1"><button data-act="dnext" aria-label="Next day">→</button></div>`;
  if(e.ph=='m')return h+`<div class="card" style="margin-top:12px"><h2>Show or hide questions</h2>`+[...(J?JF:D.map(([q,m],i)=>({id:String(i),q,m}))),...st.cq[l]].map(x=>`<div class="row sp"><label class="row" style="min-height:44px;flex:1"><input type="checkbox" data-hid="${x.id}" ${st.hid[x.id]?'':'checked'}> ${esc(x.q)}</label>${String(x.id)[0]=='c'?`<button class="dng" data-act="mdel" data-l="${l}" data-id="${x.id}">Delete</button>`:''}</div>`).join('')+`<label class="q" for="cq">Add your own</label><input type="text" id="cq" placeholder="Type a question"><div class="row" style="margin-top:8px"><button data-act="madd" data-l="${l}">Add</button><button class="pri" data-act="mdone" data-l="${l}">Done</button></div></div>`;
@@ -189,12 +196,12 @@ function qv(l){const e=es[l],J=l=='jft',it=vis(l),a=st[l][day]||{},ok=x=>a[x.id]
  return h+`<div class="card"><h2>${dn==it.length?'All answered':'Summary'}</h2>${it.map(x=>{const v=(a[x.id]||{}).v;return `<div class="row" style="min-height:36px"><span>${v=='y'?'✅':v=='n'?'⬜':'➖'}</span><span>${esc(x.q)}</span></div>`}).join('')}<div class="row" style="margin-top:10px">${B('Go back through','qre')}${det(l).length?B('Edit details','qd'):''}</div></div>`}
 let hd='';
 function histV(){const all=l=>[...(l=='daily'?D.map(([q,m],i)=>({id:String(i),q,m})):JF),...st.cq[l]];
- const days=Array.from({length:35},(_,i)=>{const x=new Date();x.setDate(x.getDate()-34+i);return ymd(x)}),cnt=d=>(act.step(d)?1:0)+(act.inv(d)?1:0)+(act.jft(d)?1:0),col=['#e1ded3','#cfe5d6','#8cc3a2','#2f6b4f'];
+ const days=Array.from({length:35},(_,i)=>{const x=new Date();x.setDate(x.getDate()-34+i);return ymd(x)}),cnt=d=>(act.step(d)?1:0)+(act.inv(d)?1:0)+(act.jft(d)?1:0),col=['var(--h0)','var(--h1)','var(--h2)','var(--h3)'];
  const w=days.slice(-7),wm=Math.round(w.reduce((a,d)=>a+((st.stats[d]||{}).sec||0),0)/60),ww=w.reduce((a,d)=>a+((st.stats[d]||{}).w||0),0);
  const s=st.stats[hd]||{sec:0,w:0},sn=Object.entries(s.n||{}).map(([n,t])=>`Step ${n} (${Math.max(1,Math.round(t/60))} min)`).join(', ');
  const rows=l=>all(l).filter(x=>((st[l][hd]||{})[x.id]||{}).v).map(x=>{const a=st[l][hd][x.id];return `<div style="margin:6px 0"><div>${a.v=='y'?'✅':'⬜'} ${esc(x.q)}</div>${a.t?`<div class="m" style="margin-left:26px;white-space:pre-wrap">${esc(a.t)}</div>`:''}</div>`}).join('')||'<div class="m">Nothing recorded.</div>';
  const ans=l=>all(l).filter(x=>((st[l][hd]||{})[x.id]||{}).v).length,jd=all('jft').filter(x=>((st.jft[hd]||{})[x.id]||{}).v=='y').length;
- return `<div class="row sp"><button data-act="home">← Dashboard</button></div><h1>History</h1><div class="card"><div class="m">Last 5 weeks. Darker means more of: Step work, Inventory, Just for Today.</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0">${days.map(d=>`<button data-act="hday" data-d="${d}" aria-label="${d}" style="min-height:44px;padding:0;justify-content:center;background:${col[cnt(d)]};color:${cnt(d)>2?'#fff':'#1d2521'};border:${d==hd?'3px solid #1d2521':'1px solid #cfcdc2'}">${+d.slice(8)}</button>`).join('')}</div><div class="m">Last 7 days: ${wm} min of Step work, ${ww} words, ${w.filter(d=>cnt(d)>0).length} active days.</div></div>
+ return `<div class="row sp"><button data-act="home">← Dashboard</button></div><h1>History</h1><div class="card"><div class="m">Last 5 weeks. Darker means more of: Step work, Inventory, Just for Today.</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0">${days.map(d=>`<button data-act="hday" data-d="${d}" aria-label="${d}" style="min-height:44px;padding:0;justify-content:center;background:${col[cnt(d)]};color:${cnt(d)>2?'var(--h3t)':'var(--t)'};border:${d==hd?'3px solid var(--t)':'1px solid var(--b)'}">${+d.slice(8)}</button>`).join('')}</div><div class="m">Last 7 days: ${wm} min of Step work, ${ww} words, ${w.filter(d=>cnt(d)>0).length} active days.</div></div>
  <div class="card"><h2>${new Date(hd+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</h2><p><b>Step work:</b> ${Math.round((s.sec||0)/60)} min, ${s.w||0} words${sn?'. '+sn:''}</p><h2>Daily inventory (${ans('daily')} of ${vis('daily').length} answered)</h2>${rows('daily')}<button data-act="hgo" data-l="daily" style="margin-top:6px">Open in Inventory</button><h2 style="margin-top:14px">Just for Today (${jd} done, ${ans('jft')} of ${vis('jft').length} answered)</h2>${rows('jft')}<button data-act="hgo" data-l="jft" style="margin-top:6px">Open in Just for Today</button></div>`}
 /* today, streaks, time clean. A Step-work day needs some writing, or 5 minutes of active time */
 const act={step:d=>{const s=st.stats[d]||{};return s.w>0||s.sec>=300},inv:d=>Object.values(st.daily[d]||{}).some(x=>x.v),jft:d=>Object.values(st.jft[d]||{}).some(x=>x.v=='y')};
@@ -236,8 +243,9 @@ function bookV(){let h=`<div class="row sp"><h1>Life with Hope</h1>${from?`<butt
  return h+`<div class="card" style="margin-top:12px"><h2>Useful readings</h2><p class="m">The Preamble describes who Marijuana Anonymous is for, and the Twelve Questions help you decide whether marijuana is a problem in your life. Both are good places to start.</p>${RD.map(([t,p])=>`<button data-act="read" data-pg="${p}" style="margin:4px 4px 0 0">${t}</button>`).join('')}</div>`}
 function moreV(){const lb=st.lastBackup?new Date(st.lastBackup).toLocaleDateString():'never';
  return `<h1>Backup</h1><div class="card"><h2>Your work is saved automatically</h2><p class="m">Everything you write is kept on this phone as you type. A backup protects you if you delete the app or change phones. It saves one file to Files or iCloud. You can protect it with a password so nobody else can read it. If iOS asks, tap Replace so you keep a single file. Last backup: ${lb}.</p><div class="row"><button class="pri" data-act="backup">Back up now</button><label class="btn">Restore a backup<input type="file" id="rs" accept="application/json,.json" hidden></label><button data-act="share">Share everything as text</button></div></div>
+ <div class="card"><h2>Appearance</h2><p class="m">Dark mode is easier on the eyes at night. Automatic follows your phone’s setting.</p><div class="row">${[['auto','Automatic'],['light','Light'],['dark','Dark']].map(([v,t])=>`<button class="${(st.theme||'auto')==v?'pri':''}" data-act="theme" data-v="${v}" aria-pressed="${(st.theme||'auto')==v}">${t}</button>`).join('')}</div></div>
  <div class="card"><h2>Passcode</h2><p class="m">${st.pin?'A passcode is on. The screen is hidden whenever you leave the app, and it asks for the passcode again after a minute away.':'Add a passcode to keep your writing private if someone picks up your phone. It also hides the screen when you switch apps.'} It stops casual snooping but isn’t encryption, and there is no recovery if you forget it (reinstalling and restoring a backup is the only way back in).</p><div class="row"><button data-act="setpin">${st.pin?'Change passcode':'Set a passcode'}</button>${st.pin?'<button data-act="rmpin">Remove passcode</button>':''}</div></div>
- <div class="card"><h2>About</h2><p class="m">Workbook questions are from the Life with Hope 12 Step Workbook, © 2009 Marijuana Anonymous World Services. Page links point to Life with Hope, 3rd Edition, © Marijuana Anonymous World Services. Your answers never leave this phone unless you share a file. Test version 8.</p><button class="dng" data-act="resetall">Erase all my answers</button></div>`}
+ <div class="card"><h2>About</h2><p class="m">Workbook questions are from the Life with Hope 12 Step Workbook, © 2009 Marijuana Anonymous World Services. Page links point to Life with Hope, 3rd Edition, © Marijuana Anonymous World Services. Your answers never leave this phone unless you share a file. Test version 9.</p><button class="dng" data-act="resetall">Erase all my answers</button></div>`}
 const key=()=>tab=='steps'?'s'+(cs||''):tab;
 function render(keep){const y=scrollY;$('app').innerHTML=tab=='steps'?(cs?stepV(cs):home()):tab=='daily'||tab=='jft'?qv(tab):tab=='hist'?histV():tab=='book'?bookV():moreV();
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab==tab));
@@ -302,13 +310,14 @@ document.addEventListener('change',async e=>{const t=e.target,d=t.dataset;
   if(o.enc){const v=await dlg('Backup password','This backup is protected. Enter its password to open it.',[['Password']],'Open');if(!v)return;
    try{data=JSON.parse(await dec(v[0],o.enc))}catch{throw 'pw'}}
   if(!data||!confirm('Replace everything in the app with this backup?'))return;
-  const keep={pin:st.pin,salt:st.salt};st=Object.assign(def(),data,keep);A=st.ans;await flush();render(1);toast('Backup restored')}
+  const keep={pin:st.pin,salt:st.salt};st=Object.assign(def(),data,keep);A=st.ans;applyTheme();await flush();render(1);toast('Backup restored')}
  catch(x){toast(x=='pw'?'Wrong password':'That isn’t a valid backup file')}finally{t.value=''}}});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='pin')document.querySelector('[data-act=unlock]').click()});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act],[data-tab]');if(!b)return;const d=b.dataset;
  if(d.tab){if(d.tab==tab&&d.tab!='steps')return;if(d.tab=='book'){sc[key()]=scrollY;from=null;return openBook()}return nav(()=>{tab=d.tab;if(tab=='steps')cs=null;if(tab=='daily'||tab=='jft')es[tab]=sp(tab)})}
  switch(d.act){
  case'home':nav(()=>{tab='steps';cs=null});break;
+ case'theme':st.theme=d.v;applyTheme();save();render(1);break;
  case'reload':location.reload();break;
  case'install':if(bip){bip.prompt();bip=null;render(1)}break;
  case'hist':nav(()=>{tab='hist';hd=ymd(new Date())});break;
@@ -345,7 +354,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   if(!/^\d{4,6}$/.test(p)){toast('Use 4 to 6 digits');break}if(p2!=p){toast('Passcodes didn’t match');break}st.salt=crypto.randomUUID();st.pin=await hash(p,st.salt);await flush();render(1);toast('Passcode set');break}
  case'rmpin':if(confirm('Remove the passcode?')){st.pin=st.salt=null;cover(0);save();render(1)}break;
  case'unlock':if(await hash($('pin').value,st.salt)==st.pin){$('lock').hidden=true;$('pin').value='';$('lm').textContent=''}else{$('lm').textContent='Incorrect passcode';$('pin').value=''}break;
- case'resetall':if(confirm('Erase ALL answers, tables and progress? This can’t be undone.')&&confirm('Really erase everything? Back up first if you might want it.')){const keep={pin:st.pin,salt:st.salt};st=Object.assign(def(),keep);A=st.ans;await flush();cs=null;render();toast('Erased')}break}});
+ case'resetall':if(confirm('Erase ALL answers, tables and progress? This can’t be undone.')&&confirm('Really erase everything? Back up first if you might want it.')){const keep={pin:st.pin,salt:st.salt,theme:st.theme};st=Object.assign(def(),keep);A=st.ans;await flush();cs=null;render();toast('Erased')}break}});
 let tx;document.addEventListener('touchstart',e=>{tx=e.target.closest('#cw')?e.touches[0].clientX:null},{passive:true});
 document.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70)showPg(pg+(dx<0?1:-1))},{passive:true});
 addEventListener('blur',()=>cover(1));
@@ -353,6 +362,6 @@ addEventListener('focus',()=>{if(!document.hidden)cover(0)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cover(1);hiddenAt=Date.now();tOff();flush()}else{if(ymd(new Date(hiddenAt))!=ymd(new Date())){day=ymd(new Date());es.daily=sp('daily');es.jft=sp('jft');render(1)}poke();if(st.pin&&Date.now()-hiddenAt>6e4)lock();cover(0)}});
 addEventListener('pagehide',()=>{cover(1);tOff();flush()});
 const _r=render;render=function(k){try{_r(k)}catch(e){$('app').innerHTML='<div class="card"><b>Something went wrong showing this page.</b><div class="m">'+esc(e.message)+'</div><button data-act="reload" style="margin-top:8px">Reload</button></div>'}};
-(async()=>{st=Object.assign(def(),await get('st')||{});A=st.ans;if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+(async()=>{st=Object.assign(def(),await get('st')||{});A=st.ans;applyTheme();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');es.daily=sp('daily');es.jft=sp('jft');lock();render()})();
 </script></body></html>
