@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Clean Steps">
+<meta name="theme-color" content="#11161b">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<title>Clean Steps Workbook</title>
+<script>try{var t=localStorage.getItem("cleansteps-theme")||"dark";if(t=="dark"||(t=="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="stylesheet" href="../app/app.css"><style>:root{--g:#2b5c8a;--gb:#2b5c8a;--gl:#dde9f5;--bg:#f5f7f9;--s:#e9edf1;--c0:#eef1f4;--pop:#f9fafb;--tr:#dde3e9;--h0:#dde3e9;--h1:#cfe0f0;--h2:#8db4d9;--h3:#2b5c8a}:root[data-theme=dark]{--g:#7fb2e0;--gb:#2b5c8a;--gl:#1c2f42;--bg:#11161b;--card:#1a2128;--c0:#212932;--pop:#212932;--s:#28313a;--b:#38434e;--tr:#2e3842;--h0:#28313a;--h1:#22364a;--h2:#2b5c8a;--h3:#86b8e3;--h3t:#0f1a24;--t:#e6eaee;--m:#9ea8b2}</style></head><body>
+<div id="lock" hidden><h1>Clean Steps</h1><div class="m">Enter your passcode</div><input id="pin" type="password" inputmode="numeric" autocomplete="off" style="max-width:240px;text-align:center"><div id="lm" class="m"></div><button class="pri" data-act="unlock">Unlock</button></div>
+<div id="cover" hidden><h1>Clean Steps</h1></div>
+<dialog id="dlg"><form method="dialog"><h2 id="dlgt"></h2><p class="m" id="dlgm"></p><div id="dlgx"></div><div class="row" style="margin-top:14px;flex-direction:row-reverse;justify-content:flex-start"><button class="pri" value="ok" id="dlgok">OK</button><button value="no" id="dlgno">Cancel</button></div></form></dialog>
+<main id="app"></main>
+<nav id="tabs"><button data-tab="steps">📋<span>Steps</span></button><button data-tab="daily">🗓<span>Inventory</span></button><button data-tab="jft">☀️<span>Today</span></button><button data-tab="book">📖<span>Book</span></button><button data-tab="more">💾<span>Backup</span></button></nav>
+<div id="toast"></div>
+<script src="../content/na.js"></script>
+<script src="../app/app.js"></script></body></html>

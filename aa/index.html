@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Sober Steps">
+<meta name="theme-color" content="#14131b">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<title>Sober Steps Workbook</title>
+<script>try{var t=localStorage.getItem("sobersteps-theme")||"dark";if(t=="dark"||(t=="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="stylesheet" href="../app/app.css"><style>:root{--g:#4b4aa0;--gb:#4b4aa0;--gl:#e3e2f5;--bg:#f7f6fa;--s:#ecebf2;--c0:#f0eff5;--pop:#faf9fc;--tr:#e0dfea;--h0:#e0dfea;--h1:#d6d5f0;--h2:#9c9be0;--h3:#4b4aa0;--p:#2f6b4f;--pb:#dcefe3}:root[data-theme=dark]{--g:#aeadf2;--gb:#4b4aa0;--gl:#25243f;--bg:#14131b;--card:#1d1c27;--c0:#24232f;--pop:#24232f;--s:#2b2a38;--b:#3c3a4c;--tr:#312f40;--h0:#2b2a38;--h1:#2e2c4f;--h2:#4b4aa0;--h3:#aeadf2;--h3t:#16152a;--t:#e8e7ef;--m:#a4a2b4;--p:#9fdcbc;--pb:#1d3a2b}</style></head><body>
+<div id="lock" hidden><h1>Sober Steps</h1><div class="m">Enter your passcode</div><input id="pin" type="password" inputmode="numeric" autocomplete="off" style="max-width:240px;text-align:center"><div id="lm" class="m"></div><button class="pri" data-act="unlock">Unlock</button></div>
+<div id="cover" hidden><h1>Sober Steps</h1></div>
+<dialog id="dlg"><form method="dialog"><h2 id="dlgt"></h2><p class="m" id="dlgm"></p><div id="dlgx"></div><div class="row" style="margin-top:14px;flex-direction:row-reverse;justify-content:flex-start"><button class="pri" value="ok" id="dlgok">OK</button><button value="no" id="dlgno">Cancel</button></div></form></dialog>
+<main id="app"></main>
+<nav id="tabs"><button data-tab="steps">📋<span>Steps</span></button><button data-tab="daily">🗓<span>Inventory</span></button><button data-tab="jft">☀️<span>Today</span></button><button data-tab="book">📖<span>Book</span></button><button data-tab="more">💾<span>Backup</span></button></nav>
+<div id="toast"></div>
+<script src="../content/aa.js"></script>
+<script src="../app/app.js"></script></body></html>
