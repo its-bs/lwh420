@@ -4,10 +4,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Life with Hope">
-<meta name="theme-color" content="#f7f5ef">
+<meta name="theme-color" content="#121815">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
 <title>Life with Hope Workbook</title>
-<script>try{var t=localStorage.getItem("lwh-theme")||"auto";if(t=="dark"||(t=="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<script>try{var t=localStorage.getItem("lwh-theme")||"dark";if(t=="dark"||(t=="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <style>
 :root{--g:#2f6b4f;--gb:#2f6b4f;--gl:#dcefe3;--y:#fbf0c9;--yb:#d9a521;--s:#eeece4;--t:#1d2521;--m:#66706a;--b:#cfcdc2;--p:#4a4a9c;--pb:#e4e4f6;--bg:#f7f5ef;--card:#fff;--c0:#f0eee7;--pop:#faf9f5;--tr:#e1ded3;--dg:#a32525;--tb:#1d2521;--tt:#fff;--h0:#e1ded3;--h1:#cfe5d6;--h2:#8cc3a2;--h3:#2f6b4f;--h3t:#fff;color-scheme:light}
 :root[data-theme=dark]{--g:#6cbf94;--gb:#2f6b4f;--gl:#1d3a2b;--y:#3a3219;--yb:#8a6a1a;--s:#2a332e;--t:#e6ebe7;--m:#9fa9a3;--b:#3a443f;--p:#c3c3f5;--pb:#2d2d52;--bg:#121815;--card:#1b2320;--c0:#222b27;--pop:#222b27;--tr:#2f3934;--dg:#ff8f8f;--tb:#e6ebe7;--tt:#121815;--h0:#2a332e;--h1:#24402f;--h2:#2f6b4f;--h3:#7cc49e;--h3t:#10201a;color-scheme:dark}
@@ -126,13 +126,13 @@ const D=[['Did I stay sober today?',0],['Did I pray or meditate?',0],['Did I pra
 const db=new Promise((ok,no)=>{const r=indexedDB.open('lwh',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>ok(r.result);r.onerror=no});
 const get=async k=>{const d=await db;return new Promise(ok=>{const q=d.transaction('k').objectStore('k').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok()})};
 const put=async(k,v)=>{const d=await db;return new Promise(ok=>{const t=d.transaction('k','readwrite');t.objectStore('k').put(v,k);t.oncomplete=ok;t.onerror=ok})};
-const def=()=>({done:{},ans:{},tbl:{},daily:{},jft:{},stats:{},cq:{daily:[],jft:[]},hid:{},sober:'',notes:{},last:null,lastBackup:0,nudge:0,pin:null,salt:null,theme:'auto'});
+const def=()=>({done:{},ans:{},tbl:{},daily:{},jft:{},stats:{},cq:{daily:[],jft:[]},hid:{},sober:'',notes:{},last:null,lastBackup:0,nudge:0,pin:null,salt:null,theme:'dark',tv:1});
 let st=def(),A=st.ans,tab='steps',cs=null,from=null,pdf=null,pg=1,loading=0,tried=0,task=null,tm,hiddenAt=0;const sc={};
 const ymd=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');let day=ymd(new Date());
 const flush=()=>{clearTimeout(tm);return put('st',st)};
 const save=()=>{clearTimeout(tm);tm=setTimeout(flush,300)};
 const MQ=matchMedia('(prefers-color-scheme: dark)');
-function applyTheme(){const t=st.theme||'auto',dk=t=='dark'||(t=='auto'&&MQ.matches);document.documentElement.dataset.theme=dk?'dark':'light';
+function applyTheme(){const t=st.theme||'dark',dk=t=='dark'||(t=='auto'&&MQ.matches);document.documentElement.dataset.theme=dk?'dark':'light';
  document.querySelector('meta[name=theme-color]').content=dk?'#121815':'#f7f5ef';try{localStorage.setItem('lwh-theme',t)}catch{}}
 MQ.addEventListener&&MQ.addEventListener('change',applyTheme);
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
@@ -243,9 +243,9 @@ function bookV(){let h=`<div class="row sp"><h1>Life with Hope</h1>${from?`<butt
  return h+`<div class="card" style="margin-top:12px"><h2>Useful readings</h2><p class="m">The Preamble describes who Marijuana Anonymous is for, and the Twelve Questions help you decide whether marijuana is a problem in your life. Both are good places to start.</p>${RD.map(([t,p])=>`<button data-act="read" data-pg="${p}" style="margin:4px 4px 0 0">${t}</button>`).join('')}</div>`}
 function moreV(){const lb=st.lastBackup?new Date(st.lastBackup).toLocaleDateString():'never';
  return `<h1>Backup</h1><div class="card"><h2>Your work is saved automatically</h2><p class="m">Everything you write is kept on this phone as you type. A backup protects you if you delete the app or change phones. It saves one file to Files or iCloud. You can protect it with a password so nobody else can read it. If iOS asks, tap Replace so you keep a single file. Last backup: ${lb}.</p><div class="row"><button class="pri" data-act="backup">Back up now</button><label class="btn">Restore a backup<input type="file" id="rs" accept="application/json,.json" hidden></label><button data-act="share">Share everything as text</button></div></div>
- <div class="card"><h2>Appearance</h2><p class="m">Dark mode is easier on the eyes at night. Automatic follows your phone’s setting.</p><div class="row">${[['auto','Automatic'],['light','Light'],['dark','Dark']].map(([v,t])=>`<button class="${(st.theme||'auto')==v?'pri':''}" data-act="theme" data-v="${v}" aria-pressed="${(st.theme||'auto')==v}">${t}</button>`).join('')}</div></div>
+ <div class="card"><h2>Appearance</h2><p class="m">Dark mode is on by default. Automatic follows your phone’s setting.</p><div class="row">${[['dark','Dark'],['light','Light'],['auto','Automatic']].map(([v,t])=>`<button class="${(st.theme||'dark')==v?'pri':''}" data-act="theme" data-v="${v}" aria-pressed="${(st.theme||'dark')==v}">${t}</button>`).join('')}</div></div>
  <div class="card"><h2>Passcode</h2><p class="m">${st.pin?'A passcode is on. The screen is hidden whenever you leave the app, and it asks for the passcode again after a minute away.':'Add a passcode to keep your writing private if someone picks up your phone. It also hides the screen when you switch apps.'} It stops casual snooping but isn’t encryption, and there is no recovery if you forget it (reinstalling and restoring a backup is the only way back in).</p><div class="row"><button data-act="setpin">${st.pin?'Change passcode':'Set a passcode'}</button>${st.pin?'<button data-act="rmpin">Remove passcode</button>':''}</div></div>
- <div class="card"><h2>About</h2><p class="m">Workbook questions are from the Life with Hope 12 Step Workbook, © 2009 Marijuana Anonymous World Services. Page links point to Life with Hope, 3rd Edition, © Marijuana Anonymous World Services. Your answers never leave this phone unless you share a file. Test version 9.</p><button class="dng" data-act="resetall">Erase all my answers</button></div>`}
+ <div class="card"><h2>About</h2><p class="m">Workbook questions are from the Life with Hope 12 Step Workbook, © 2009 Marijuana Anonymous World Services. Page links point to Life with Hope, 3rd Edition, © Marijuana Anonymous World Services. Your answers never leave this phone unless you share a file. Test version 10.</p><button class="dng" data-act="resetall">Erase all my answers</button></div>`}
 const key=()=>tab=='steps'?'s'+(cs||''):tab;
 function render(keep){const y=scrollY;$('app').innerHTML=tab=='steps'?(cs?stepV(cs):home()):tab=='daily'||tab=='jft'?qv(tab):tab=='hist'?histV():tab=='book'?bookV():moreV();
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab==tab));
@@ -362,6 +362,9 @@ addEventListener('focus',()=>{if(!document.hidden)cover(0)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cover(1);hiddenAt=Date.now();tOff();flush()}else{if(ymd(new Date(hiddenAt))!=ymd(new Date())){day=ymd(new Date());es.daily=sp('daily');es.jft=sp('jft');render(1)}poke();if(st.pin&&Date.now()-hiddenAt>6e4)lock();cover(0)}});
 addEventListener('pagehide',()=>{cover(1);tOff();flush()});
 const _r=render;render=function(k){try{_r(k)}catch(e){$('app').innerHTML='<div class="card"><b>Something went wrong showing this page.</b><div class="m">'+esc(e.message)+'</div><button data-act="reload" style="margin-top:8px">Reload</button></div>'}};
-(async()=>{st=Object.assign(def(),await get('st')||{});A=st.ans;applyTheme();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+(async()=>{const sv=await get('st');st=Object.assign(def(),sv||{});
+ /* one-time switch to the new dark default for people who were on the old Automatic default */
+ if(sv&&!sv.tv){if(!sv.theme||sv.theme=='auto')st.theme='dark';st.tv=1;save()}
+ A=st.ans;applyTheme();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');es.daily=sp('daily');es.jft=sp('jft');lock();render()})();
 </script></body></html>
