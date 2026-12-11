@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="My Workbooks">
+<meta name="theme-color" content="#141218">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<title>My Workbooks</title>
+<script>try{var t=localStorage.getItem("wbmaker-theme")||"dark";if(t=="dark"||(t=="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="stylesheet" href="../app/app.css"><style>:root{--g:#5a4a86;--gb:#5a4a86;--gl:#e7e2f3;--bg:#f6f5f9;--s:#ebe8f1;--c0:#efedf4;--pop:#faf9fc;--tr:#e0dce8;--h0:#e0dce8;--h1:#d6cdea;--h2:#a594cc;--h3:#5a4a86}:root[data-theme=dark]{--g:#b3a2e0;--gb:#5a4a86;--gl:#2a2440;--bg:#141218;--card:#1e1b25;--c0:#25212e;--pop:#25212e;--s:#2c2836;--b:#3d3748;--tr:#322d3d;--h0:#2c2836;--h1:#352c4d;--h2:#5a4a86;--h3:#b9a8e6;--h3t:#171320;--t:#e9e6ef;--m:#a7a1b2}
+body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}select{font:inherit;padding:8px 10px;border:1.5px solid var(--b);border-radius:10px;background:var(--card);color:var(--t);min-height:40px;max-width:100%}
+details.ru>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}details.ru>summary::-webkit-details-marker{display:none}details.ru>summary::before{content:'▸';color:var(--m)}details.ru[open]>summary::before{content:'▾'}
+details.ru.off{opacity:.6}.ub{margin-top:10px}.rs{border-top:2px solid var(--b);margin-top:14px;padding-top:10px}.rs>input{font-weight:700;margin:6px 0}
+.ri{border:1px solid var(--b);border-left:4px solid var(--b);border-radius:10px;padding:8px;margin:8px 0;background:var(--c0)}.ri.kq{border-left-color:var(--g)}.ri.kt{border-left-color:var(--yb)}.ri.kc,.ri.kw{border-left-color:var(--p)}
+.ri textarea{min-height:60px;margin-top:6px}.ri.kn textarea{color:var(--m)}.ri button,.rs button,.ub>.row button{min-height:36px;padding:6px 10px;font-size:.85rem}
+label.ck{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 0}label.ck input{flex:none;width:20px;height:20px;margin-top:2px}
+#pv{max-width:calc(100vw - 16px);padding:10px}#pv canvas{display:block;background:#fff;margin-top:8px}
+</style></head><body>
+<dialog id="dlg"><form method="dialog"><h2 id="dlgt"></h2><p class="m" id="dlgm"></p><div id="dlgx"></div><div class="row" style="margin-top:14px;flex-direction:row-reverse;justify-content:flex-start"><button class="pri" value="ok" id="dlgok">OK</button><button value="no">Cancel</button></div></form></dialog>
+<dialog id="pv"><div class="row sp"><button data-a="pvp">‹ Prev</button><span class="m" id="pvn"></span><button data-a="pvn">Next ›</button><button data-a="pvx">Close</button></div><canvas id="pvc"></canvas></dialog>
+<main id="app"></main>
+<div id="toast"></div>
+<script src="../app/pdf2wb.js"></script>
+<script src="../app/maker.js"></script></body></html>

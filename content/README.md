@@ -51,6 +51,18 @@ Answers are stored by position (`step.section.item`). Adding items at the end of
 
 Common to all: `title`, `tab` (tab label), `stepPages` (one printed page per Step), `readings` (`[[title, page]]`, add a third element `1` when the page is a PDF page rather than a printed page), `readingsNote`, `extra` (`[[title, url]]` web links).
 
+### Optional fields
+
+Used by workbooks made in My Workbooks (`/workbooks/`), and available to any content file:
+
+- `unit`: what a part is called. Default `'Step'`. `''` shows titles only.
+- `plain:1`: show "Chapter 2: Title" headings instead of a principle badge. `P` then holds the part titles.
+- `nums`: printed numbers for the parts when they don't run 1, 2, 3 (for example `[2,3,5]`).
+- `tenth`: show the Step 10 pointer to the daily inventory. Default on for the fellowship apps.
+- `counter:false`: hide the clean time counter. Empty `D` or `JF` hides the Inventory or Today tab.
+- `homeLink:[url, label]`: a link at the top of the dashboard.
+- `book.cal:false`: page numbers are PDF pages, so no "page links landing on the wrong page?" box. `book.addTitle` changes the heading of the "add your copy" card.
+
 ## Adding a fellowship
 
 1. Copy `na/` to a new folder and change the name, colours and `theme-color` in its `index.html`, its `manifest.webmanifest`, the cache name prefix in its `sw.js`, and its icons.
