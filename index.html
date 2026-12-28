@@ -533,7 +533,8 @@ async function pdfLib(){if(window.pdfjsLib)return;await new Promise((ok,no)=>{co
 async function openPdf(ab){await pdfLib();pdf=await pdfjsLib.getDocument({data:ab.slice(0)}).promise}
 async function ensureBook(){if(pdf||loading)return;loading=1;render(1);
  let ab=await get('book'),fresh=0;
- if(!ab&&!tried){tried=1;try{const r=await fetch(URL_PDF);if(r.ok){ab=await r.arrayBuffer();fresh=1}}catch{}}
+ /* book.pdf beside index.html is used if it's there. Add it only with MA's permission. Otherwise try MA's own copy, which works if their site allows it */
+ if(!ab&&!tried){tried=1;for(const u of['book.pdf',URL_PDF]){try{const r=await fetch(u),x=r.ok&&await r.arrayBuffer();if(x&&String.fromCharCode(...new Uint8Array(x,0,4))=='%PDF'){ab=x;fresh=1;break}}catch{}}}
  if(ab){try{await openPdf(ab);if(fresh)await put('book',ab)}catch{pdf=null}}
  loading=0;render(1)}
 async function showPg(n){if(!pdf)return;pg=Math.max(1,Math.min(pdf.numPages,n||1));const cv=$('cv');if(!cv)return;
