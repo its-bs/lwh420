@@ -4,23 +4,26 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Life with Hope">
-<meta name="theme-color" content="#121815">
+<meta name="theme-color" content="#17352a">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
 <title>Life with Hope Workbook</title>
 <script>try{var t=localStorage.getItem("lwh-theme")||"dark";if(t=="dark"||(t=="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <style>
-:root{--g:#2f6b4f;--gb:#2f6b4f;--gl:#dcefe3;--y:#fbf0c9;--yb:#d9a521;--s:#eeece4;--t:#1d2521;--m:#66706a;--b:#cfcdc2;--p:#4a4a9c;--pb:#e4e4f6;--bg:#f7f5ef;--card:#fff;--c0:#f0eee7;--pop:#faf9f5;--tr:#e1ded3;--dg:#a32525;--tb:#1d2521;--tt:#fff;--h0:#e1ded3;--h1:#cfe5d6;--h2:#8cc3a2;--h3:#2f6b4f;--h3t:#fff;color-scheme:light}
-:root[data-theme=dark]{--g:#6cbf94;--gb:#2f6b4f;--gl:#1d3a2b;--y:#3a3219;--yb:#8a6a1a;--s:#2a332e;--t:#e6ebe7;--m:#9fa9a3;--b:#3a443f;--p:#c3c3f5;--pb:#2d2d52;--bg:#121815;--card:#1b2320;--c0:#222b27;--pop:#222b27;--tr:#2f3934;--dg:#ff8f8f;--tb:#e6ebe7;--tt:#121815;--h0:#2a332e;--h1:#24402f;--h2:#2f6b4f;--h3:#7cc49e;--h3t:#10201a;color-scheme:dark}
+@font-face{font-family:Bricolage;src:url(bricolage.woff2) format('woff2');font-weight:400 700;font-display:swap}
+:root{--g:#2c7552;--gb:#17352a;--pt:#fff;--gl:#dcefe3;--y:#fbf0c9;--yb:#d9a521;--s:#e1ece5;--t:#17352a;--m:#41594c;--b:#c4d5ca;--p:#17352a;--pb:#d6e6dc;--bg:#e6f0e9;--card:#fff;--c0:#f4f8f5;--pop:#f4f8f5;--tr:#cbdad0;--dg:#a32525;--tb:#17352a;--tt:#fff;--h0:#d6e3da;--h1:#bbd9c7;--h2:#8cc3a2;--h3:#2c7552;--h3t:#fff;color-scheme:light;--up:#fff;--upt:#2b4538;--dn:#2c7552;--dnt:#fff;--nav:#fff;--on:#17352a;--fb:#cbdad0}
+/* the writing page is light paper in both themes */
+.paper{--g:#2c7552;--gb:#17352a;--pt:#fff;--gl:#dcefe3;--y:#fbf0c9;--yb:#d9a521;--s:#e1ece5;--t:#17352a;--m:#41594c;--b:#c4d5ca;--p:#17352a;--pb:#d6e6dc;--bg:#e6f0e9;--card:#fff;--c0:#f4f8f5;--pop:#f4f8f5;--tr:#cbdad0;--dg:#a32525;--tb:#17352a;--tt:#fff;--h0:#d6e3da;--h1:#bbd9c7;--h2:#8cc3a2;--h3:#2c7552;--h3t:#fff;color-scheme:light;--card:#f4f8f5;--c0:#fff}
+:root[data-theme=dark]{--g:#8fc7a6;--gb:#f2c45a;--pt:#1b2a1f;--gl:#2f6350;--y:#403b1f;--yb:#b38e35;--s:#24503f;--t:#eaf3ec;--m:#c3dacb;--b:#41705c;--p:#eaf3ec;--pb:#2f6350;--bg:#17352a;--card:#1e4335;--c0:#24503f;--pop:#24503f;--tr:#2f6350;--dg:#ffb0a8;--tb:#eaf3ec;--tt:#17352a;--h0:#24503f;--h1:#2f6350;--h2:#3f7a60;--h3:#f2c45a;--h3t:#1b2a1f;--up:#24503f;--upt:#ddebe1;--dn:#8fc7a6;--dnt:#10281f;--nav:#0f261d;--on:#f2c45a;--fb:#0f261d;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0}
-body{font:16px/1.55 -apple-system,system-ui,sans-serif;background:var(--bg);color:var(--t);padding:env(safe-area-inset-top) 0 calc(66px + env(safe-area-inset-bottom))}
+body{font:16px/1.55 Bricolage,-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--t);padding:env(safe-area-inset-top) 0 calc(66px + env(safe-area-inset-bottom))}
 #app{max-width:720px;margin:0 auto;padding:12px}
-h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:700;margin:.25em 0}h1{font-size:1.55rem}h2{font-size:1.15rem}
-.card{background:var(--card);border:1px solid var(--b);border-radius:12px;padding:14px;margin:0 0 12px}
+h1,h2{font-weight:700;line-height:1.2;margin:.25em 0}h1{font-size:1.55rem}h2{font-size:1.15rem}
+.card{background:var(--card);border:1px solid var(--b);border-radius:8px;padding:14px;margin:0 0 12px}
 .c0{background:var(--c0)}.c1{background:var(--y);border-color:var(--yb)}.c2{background:var(--gl);border-color:var(--g)}
 .bar{height:8px;background:var(--tr);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}.big .bar{height:16px}
-button,.btn{font:inherit;font-weight:600;padding:10px 14px;border-radius:10px;border:1px solid var(--b);background:#fff;color:var(--t);min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+button,.btn{font:inherit;font-weight:600;padding:10px 14px;border-radius:6px;border:1px solid var(--b);background:#fff;color:var(--t);min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
 button:not(.pri),.btn:not(.pri){background:var(--card)}
-.pri{background:var(--gb);color:#fff;border-color:var(--gb)}.dng{color:var(--dg)}
+.pri{background:var(--gb);color:var(--pt);border-color:var(--gb)}.dng{color:var(--dg)}
 .badge{background:var(--pb);color:var(--p);border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:600}
 textarea,input[type=text],input[type=date],input[type=number],input[type=password]{width:100%;font:inherit;padding:10px;border:1.5px solid var(--b);border-radius:10px;background:var(--card);color:var(--t)}
 textarea{min-height:84px;resize:vertical}textarea.sm{min-height:56px}
@@ -30,9 +33,9 @@ textarea{min-height:84px;resize:vertical}textarea.sm{min-height:56px}
 .tw{overflow-x:auto;border:1px solid var(--b);border-radius:10px}
 table{border-collapse:collapse;min-width:100%}th{background:var(--s);font-size:.78rem;text-align:left;padding:8px;min-width:150px;vertical-align:top}
 td{border:1px solid var(--b);padding:0}td textarea{border:0;border-radius:0;min-height:52px;min-width:150px}td.n{padding:6px;text-align:center;color:var(--m);min-width:34px}
-#tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-#tabs button{flex:1;border:0;border-radius:0;background:none;font-size:.78rem;color:var(--m);flex-direction:column;justify-content:center;gap:0}#tabs button.on{color:var(--g)}
-#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--tb);color:var(--tt);padding:8px 14px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none;z-index:8}#toast.show{opacity:1}
+#tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--nav);padding-bottom:env(safe-area-inset-bottom);z-index:5}#tabs[hidden],#foot[hidden]{display:none}
+#tabs button{flex:1;border:0;border-radius:0;background:none;font-size:.88rem;font-weight:400;color:var(--m);flex-direction:column;justify-content:center;gap:4px;min-height:66px;padding:8px 4px}#tabs button.on{color:var(--on);font-weight:700}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--tb);color:var(--tt);padding:8px 14px;border-radius:6px;width:max-content;max-width:90vw;opacity:0;transition:.2s;pointer-events:none;z-index:8}#toast.show{opacity:1}
 #lock,#cover{position:fixed;inset:0;background:var(--bg);z-index:9;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:24px}#cover{z-index:10}#lock[hidden],#cover[hidden]{display:none}
 dialog{border:1px solid var(--b);border-radius:12px;width:min(420px,92vw);padding:16px;background:var(--card);color:var(--t)}dialog::backdrop{background:rgba(0,0,0,.35)}
 .yn label{display:inline-flex;gap:6px;margin-right:18px;align-items:center;min-height:44px}
@@ -40,12 +43,40 @@ dialog{border:1px solid var(--b);border-radius:12px;width:min(420px,92vw);paddin
 canvas{max-width:100%;display:block;margin:0 auto;background:#fff;border:1px solid var(--b)}
 /* answer boxes with formatting */
 .ed{min-height:84px;padding:10px;border:1.5px solid var(--b);border-radius:10px;background:var(--card);white-space:pre-wrap;overflow-wrap:anywhere;outline:0;-webkit-user-select:text;user-select:text}.ed:focus{border-color:var(--g);box-shadow:0 0 0 1px var(--g)}.ed.nil::before{content:attr(data-hint);color:var(--m);float:left;height:0;pointer-events:none}.ed ul,.ed ol{margin:4px 0;padding-left:26px;white-space:normal}.ed li{white-space:pre-wrap}
-.fb{display:none;gap:6px;padding:6px 0;position:sticky;top:var(--pinh,env(safe-area-inset-top,0px));background:var(--card);z-index:3}.re.on .fb{display:flex}.fb button{min-width:44px;justify-content:center;padding:8px 10px}.fb button[aria-pressed=true]{background:var(--gb);color:#fff;border-color:var(--gb)}
+.fb{display:none;gap:6px;padding:6px 0;position:sticky;top:var(--pinh,env(safe-area-inset-top,0px));background:var(--card);z-index:3}.re.on .fb{display:flex}.fb button{min-width:44px;justify-content:center;padding:8px 10px}.fb button[aria-pressed=true]{background:var(--gb);color:var(--pt);border-color:var(--gb)}
+/* staircase */
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app.full{padding:0;min-height:calc(100svh - 66px - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;flex-direction:column}
+#app.full>.card{margin:12px 12px 0}
+.st0{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;padding-bottom:3px;--k:min(16px,calc((100vw - 214px)/11))}.st0.all{padding-top:128px}
+.hd{position:absolute;left:20px;top:16px;display:flex;flex-direction:column;align-items:flex-start}.hd h1{font-size:1.25rem;font-weight:600;margin:0;white-space:nowrap}
+.hd button{border:0;background:none;padding:0;text-align:left}.hd p{margin:14px 0 0;width:116px;line-height:1.35;color:var(--m)}.hd .lk{color:var(--on);line-height:1.3}
+.hd .cn{flex-direction:column;align-items:flex-start;margin-top:14px;font-weight:400;color:var(--m);line-height:1.35}.hd .cn b{font-size:4.5rem;font-weight:600;line-height:.9;letter-spacing:-.035em;color:var(--t);margin-bottom:6px}.hd .cn.d3 b{font-size:3.4rem}.hd .cn.d3{line-height:1.25}
+.sr{margin-left:calc(var(--k)*var(--i));border-radius:4px 0 0 0;background:var(--up);color:var(--upt)}
+button.sr:not(.pri){background:var(--up);border:0;font-weight:400;font-size:1.06rem;text-align:left;padding:8px 20px 8px 14px;gap:12px;line-height:1.2}
+.sr>b:first-child{width:22px;font-weight:600;flex:none}.sr small{margin-left:auto;font-size:.92rem;white-space:nowrap}
+.sr.dn,button.sr.dn:not(.pri){background:var(--dn);color:var(--dnt)}
+.sr.lit,button.sr.lit:not(.pri){background:#f2c45a;color:#1b2a1f}div.sr.lit{padding:8px 20px 16px 14px}.lit h2{font-size:1.6rem;line-height:1.1;margin:0}button.sr .ic,.lit .li .ic{width:20px;height:20px}.lit p{margin:2px 0 12px;line-height:1.4}
+.go,button.go:not(.pri){width:100%;justify-content:center;min-height:50px;border:0;background:#17352a;color:#fff;font-size:1.1rem}
+.sec{--k:20px}button.sr.sc:not(.pri){min-height:72px;font-size:1.18rem;font-weight:600;line-height:1.25}.sr.sc small{font-weight:400}
+.top{display:flex;align-items:center;padding:8px 12px 0 8px;font-weight:600}.top span{flex:1;font-size:1.06rem}button.back:not(.pri),button.txt:not(.pri){border:0;background:none}button.back{padding:10px 12px}button.pgb:not(.pri){border:0;background:var(--up);color:var(--upt);font-weight:400;gap:8px}
+.mini{display:flex;align-items:flex-end;gap:3px;width:120px;flex:none}.mini i{flex:1;background:var(--tr)}.mini .dn{background:var(--dn)}.mini .lit{background:#f2c45a}
+.paper{background:var(--card);color:var(--t);padding:20px 20px 24px}.wr .paper{flex:1}.paper .ed{min-height:180px;font-size:1.1rem}
+.wq{font-size:1.75rem;font-weight:600;letter-spacing:-.015em;margin:18px 20px;outline:0;overflow-wrap:anywhere}
+#foot{position:fixed;bottom:0;left:0;right:0;display:flex;gap:3px;padding:3px 0 env(safe-area-inset-bottom);background:var(--fb);z-index:5}#foot button{flex:1;min-height:63px;border:0;border-radius:0;justify-content:center;background:var(--up);color:var(--upt);font-weight:400;font-size:1.06rem}#foot button.pri{flex:2;background:#f2c45a;color:#1b2a1f;font-weight:600}#foot button:disabled{opacity:.5}
+.big3{flex:1;display:flex;align-items:flex-end;gap:3px;min-height:150px}.big3 i{flex:1;background:var(--up)}.big3 .dn{background:var(--dn)}.big3 .lit{background:#f2c45a;color:#1b2a1f;display:flex;justify-content:center;padding-top:14px}
+.li,button.li:not(.pri){width:100%;border:0;border-radius:0;background:none;font-weight:400;font-size:1.06rem;text-align:left;min-height:52px;padding:0}.li span{flex:1}
+.seg{display:flex;gap:3px;margin-bottom:14px}.seg button{flex:1;justify-content:center;font-size:.94rem;padding:10px 6px;white-space:nowrap}.seg button:first-child{flex:1.3}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;accent-color:#2c7552;flex:none}th:first-child{min-width:34px}
+#jot h2{margin-top:0}.chips{border:0;padding:0;margin:12px 0 16px;display:flex;flex-wrap:wrap;gap:8px}.chips legend{padding:0 0 6px}.chips input{position:absolute;opacity:0}.chips span{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--b);border-radius:6px}.chips :checked+span{background:var(--gb);color:var(--pt);border-color:var(--gb)}.chips :focus-visible+span{outline:2px solid var(--t);outline-offset:2px}
+#jotb{position:relative}#jotb em{position:absolute;top:4px;left:calc(50% + 8px);min-width:18px;height:18px;border-radius:9px;padding:0 4px;background:var(--on);color:var(--nav);font:700 12px/18px Bricolage,sans-serif}#jotb em:empty{display:none}
+@media(max-height:800px){.lit p.qt{display:none}.lit h2+p.qt+.go{margin-top:6px}}
+@media(max-width:374px){.hd{position:static;padding:16px 20px 12px}.hd p{width:auto}.st0.all{padding-top:0}}
 #prn{display:none}
 @media print{:root,:root[data-theme]{color-scheme:light}body.prn{padding:0!important;background:#fff}html:has(body.prn){background:#fff}body.prn>*{display:none!important}body.prn>#prn{display:block!important}}
 #pin1{position:fixed;left:0;right:0;top:0;z-index:4;background:var(--card);border-bottom:2px solid var(--g);display:flex;flex-direction:column;padding:env(safe-area-inset-top) 8px 6px}#pin1[hidden]{display:none}#pin1 .im{flex:1;min-height:0;overflow:auto}#pin1 img{display:block;max-width:none}#pin1 .row{padding-top:6px;gap:6px;flex-wrap:nowrap;overflow-x:auto}#pin1 button{white-space:nowrap;flex:none}
 .th{padding:4px;width:88px;height:88px;justify-content:center;overflow:hidden;font-size:.75rem}.th img{width:100%;height:100%;object-fit:cover;border-radius:6px}
-#mg.hide{visibility:hidden}#mg{max-height:92vh;overflow:auto}#mg h2{outline:0}.ver{white-space:pre-wrap;overflow-wrap:anywhere;max-height:26vh;overflow:auto;border:1px solid var(--b);border-radius:10px;padding:10px;margin:4px 0 12px;background:var(--c0)}
+#mg.hide,#jot.hide{visibility:hidden}#mg{max-height:92vh;overflow:auto}#mg h2{outline:0}.ver{white-space:pre-wrap;overflow-wrap:anywhere;max-height:26vh;overflow:auto;border:1px solid var(--b);border-radius:10px;padding:10px;margin:4px 0 12px;background:var(--c0)}
 .dd summary{padding:12px 10px;min-height:52px;min-width:150px;font-size:.92rem;list-style:none}.dd summary::-webkit-details-marker{display:none}
 .dd .pop{padding:6px 10px 10px;border-top:1px solid var(--b);background:var(--pop)}.dd label{display:flex;gap:8px;align-items:center;min-height:40px}.dd input[type=text]{margin-top:6px}
 </style></head><body>
@@ -53,10 +84,12 @@ canvas{max-width:100%;display:block;margin:0 auto;background:#fff;border:1px sol
 <div id="cover" hidden><h1>Life with Hope</h1></div>
 <dialog id="dlg"><form method="dialog"><h2 id="dlgt"></h2><p class="m" id="dlgm"></p><div id="dlgx"></div><div class="row" style="margin-top:14px;flex-direction:row-reverse;justify-content:flex-start"><button class="pri" value="ok" id="dlgok">OK</button><button value="no" id="dlgno">Cancel</button></div></form></dialog>
 <dialog id="mg"></dialog>
+<dialog id="jot" aria-label="Quick note"></dialog>
 <div id="pin1" hidden></div>
 <main id="app"></main>
 <div id="prn"></div>
-<nav id="tabs"><button data-tab="steps">📋<span>Steps</span></button><button data-tab="daily">🗓<span>Inventory</span></button><button data-tab="jft">☀️<span>Today</span></button><button data-tab="book">📖<span>Book</span></button><button data-tab="more">💾<span>Backup</span></button></nav>
+<nav id="tabs" aria-label="Main"><button data-tab="steps"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg><span>Steps</span></button><button data-tab="jft" id="dly"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span>Daily</span></button><button id="jotb" data-act="jot" aria-label="Quick note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Note</span><em id="jotc"></em></button><button data-tab="book"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg><span>Book</span></button><button data-tab="more"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>Settings</span></button></nav>
+<div id="foot" hidden></div>
 <div id="toast"></div>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -117,7 +150,7 @@ const S=[
 ['Writing Our List',36,[['n','Added tool: the workbook gives no worksheet for this list. Write whom you harmed and precisely how, across spiritual, social, mental, physical and financial harm, and include yourself if appropriate. Note what you might do to set things straight and anything that might stop you. Review the list with your sponsor.'],['t','amd']]]]],
 [9,'Made direct amends to such people wherever possible, except when to do so would injure them or others.',[
 ['Getting Started',41,[['w','Justice'],['w','Integrity'],['w','Reparation']]],
-['Preparation and Making Amends',41,[['n','In the workbook, Preparation and Taking Action/Making Amends are reading with no questions. Read them in the book, and prepare your letters and plan with your sponsor. Use the notes box at the bottom of this Step if it helps.']]]]],
+['Preparation and Making Amends',41,[['n','In the workbook, Preparation and Taking Action/Making Amends are reading with no questions. Read them in the book, and prepare your letters and plan with your sponsor. Use My notes in this Step if it helps.']]]]],
 [10,'Continued to take personal inventory and when we were wrong promptly admitted it.',[
 ['Getting Started',47,[['w','Promptly'],['w','Perseverance'],['w','Commitment']]]]],
 [11,'Sought through prayer and meditation to improve our conscious contact with God, as we understood God, praying only for knowledge of God’s will for us and the power to carry that out.',[
@@ -137,8 +170,8 @@ const D=[['Did I stay sober today?',0],['Did I pray or meditate?',0],['Did I pra
 const db=new Promise((ok,no)=>{const r=indexedDB.open('lwh',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>ok(r.result);r.onerror=no});
 const get=async k=>{const d=await db;return new Promise(ok=>{const q=d.transaction('k').objectStore('k').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok()})};
 const put=async(k,v)=>{const d=await db;return new Promise(ok=>{const t=d.transaction('k','readwrite');t.objectStore('k').put(v,k);t.oncomplete=ok;t.onerror=ok})};
-const def=()=>({done:{},ans:{},fmt:{},tbl:{},daily:{},jft:{},stats:{},cq:{daily:[],jft:[]},hid:{},sober:'',notes:{},last:null,lastBackup:0,nudge:0,pin:null,salt:null,theme:'dark',tv:1});
-let st=def(),A=st.ans,tab='steps',cs=null,from=null,pdf=null,pg=1,loading=0,tried=0,task=null,tm,hiddenAt=0;const sc={};
+const def=()=>({done:{},ans:{},fmt:{},tbl:{},daily:{},jft:{},stats:{},cq:{daily:[],jft:[]},hid:{},sober:'',notes:{},last:null,lq:null,noday:false,jot:[],jd:{},lastBackup:0,nudge:0,pin:null,salt:null,theme:'dark',tv:1});
+let st=def(),A=st.ans,tab='steps',cs=null,wr=null,lastD='jft',from=null,pdf=null,pg=1,loading=0,tried=0,task=null,tm,hiddenAt=0;const sc={};
 const ymd=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');let day=ymd(new Date());
 /* date and time in backup names, so a new backup never lands on an old one and the newest is easy to spot */
 const stamp=()=>{const x=new Date(),z=n=>String(n).padStart(2,'0');return ymd(x)+'-'+z(x.getHours())+z(x.getMinutes())+z(x.getSeconds())};
@@ -146,7 +179,7 @@ const flush=()=>{clearTimeout(tm);return put('st',st)};
 const save=()=>{clearTimeout(tm);tm=setTimeout(flush,300)};
 const MQ=matchMedia('(prefers-color-scheme: dark)');
 function applyTheme(){const t=st.theme||'dark',dk=t=='dark'||(t=='auto'&&MQ.matches);document.documentElement.dataset.theme=dk?'dark':'light';
- document.querySelector('meta[name=theme-color]').content=dk?'#121815':'#f7f5ef';try{localStorage.setItem('lwh-theme',t)}catch{}}
+ document.querySelector('meta[name=theme-color]').content=dk?'#17352a':'#e6f0e9';try{localStorage.setItem('lwh-theme',t)}catch{}}
 MQ.addEventListener&&MQ.addEventListener('change',applyTheme);
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
 
@@ -240,6 +273,7 @@ function mix(L,B){const o=structuredClone(L),b=Object.assign(def(),structuredClo
   if(x.n||y.n)y.n=n;y.w=Math.max(y.w||0,x.w||0);y.sec=Math.max(y.sec||0,x.sec||0,Object.values(n).reduce((a,c)=>a+c,0))}
  if(b.sober&&!o.sober){o.sober=b.sober;add++}else if(b.sober&&b.sober!=o.sober){const f=d=>new Date(d+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});conf.push({t:'Time clean',q:'My clean date',a:f(o.sober),b:f(b.sober),set:()=>o.sober=b.sober})}
  if(!o.last)o.last=b.last;
+ for(const x of b.jot)if(!o.jot.some(y=>y.id==x.id)){o.jot.push(x);add++}
  return{o,conf,add}}
 /* bs: [[value, label, class]]. Resolves to the value, or '' if closed */
 function ask(t,h,bs){return new Promise(r=>{const d=$('mg');d.innerHTML=`<form method="dialog"><h2 tabindex="-1" autofocus>${esc(t)}</h2>${h}<div class="row" style="margin-top:12px">${bs.map(([v,l,c])=>`<button value="${v}" class="${c||''}">${esc(l)}</button>`).join('')}</div></form>`;
@@ -282,7 +316,7 @@ async function pin(id){const x=phx.find(y=>y.id==id),buf=x&&await get('ph:'+id);
  const was=pinId;unpin();pinId=id;pinS=+x.s.split('.')[0];pinZ=1;pinU=URL.createObjectURL(new Blob([buf],{type:x.type}));
  $('pin1').innerHTML=`<div class="im"><img alt="Your handwritten page" src="${pinU}" style="width:100%"></div><div class="row"><button class="pri" data-act="phclose">Close</button><button data-act="phz" data-v="-1" aria-label="Zoom out">−</button><button data-act="phz" data-v="1" aria-label="Zoom in">+</button><button data-act="phout">Save a copy</button><button class="dng" data-act="phdel">Delete</button></div>`;
  $('pin1').querySelector('img').onerror=e=>{e.target.parentElement.innerHTML='<p class="m">This device can’t show this kind of photo, but the original is saved. Tap Save a copy to open it in another app.</p>'};
- $('pin1').hidden=false;pinFit();if(!was){const el=$('sec'+x.s.replace('.','-'));if(el)el.scrollIntoView()}}
+ $('pin1').hidden=false;pinFit();if(!was){const el=$('sec');if(el)el.scrollIntoView()}}
 /* photo backup: "LWHPHOTO" + length + list + the photos one after another. With a password, the list and every photo are encrypted */
 const MAG='LWHPHOTO',te=new TextEncoder(),td=new TextDecoder();
 async function phPack(pw){const parts=[],items=[],salt=crypto.getRandomValues(new Uint8Array(16)),key=pw?await kdf(pw,salt):null;
@@ -328,7 +362,7 @@ let es={daily:{i:0,di:0,ph:'q'},jft:{i:0,di:0,ph:'q'}};
 function adv(l){const e=es[l],it=vis(l);if(e.ph=='q'){if(e.i<it.length-1)e.i++;else{e.ph=det(l).length?'d':'e';e.di=0}}else if(e.ph=='d'){if(e.di<det(l).length-1)e.di++;else e.ph='e'}}
 function ring(d,n){const c=251.3,p=n?d/n:0;return `<svg width="84" height="84" viewBox="0 0 100 100" role="img" aria-label="${d} of ${n}"><circle cx="50" cy="50" r="40" fill="none" style="stroke:var(--tr)" stroke-width="11"/><circle cx="50" cy="50" r="40" fill="none" style="stroke:var(${n&&d==n?'--yb':'--g'})" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-size="22" font-weight="700" style="fill:var(--t)">${d}/${n}</text></svg>`}
 function qv(l){const e=es[l],J=l=='jft',it=vis(l),a=st[l][day]||{},ok=x=>a[x.id]&&(J?a[x.id].v=='y':a[x.id].v),dn=it.filter(ok).length,Y=J?'Done':'Yes',N=J?'Not today':'No';
- let h=`<div class="row sp"><h1>${J?'Just for Today':'Daily Check-in'}</h1><button data-act="manage" data-l="${l}">Edit list</button></div><p class="m">${J?'Your daily recovery actions. Do what you can; every one counts.':'Step Ten’s daily inventory. Not part of your Step progress. Progress, not perfection.'}</p><div class="row"><button data-act="dprev" aria-label="Previous day">←</button><input type="date" id="dt" value="${day}" style="flex:1"><button data-act="dnext" aria-label="Next day">→</button></div>`;
+ let h=`<div class="seg"><button data-tab="jft" class="${J?'pri':''}" aria-pressed="${J}">Just for Today</button><button data-tab="daily" class="${J?'':'pri'}" aria-pressed="${!J}">Inventory</button><button data-act="hist">History</button></div><div class="row sp"><h1>${J?'Just for Today':'Daily Check-in'}</h1><button data-act="manage" data-l="${l}">Edit list</button></div><p class="m">${J?'Your daily recovery actions. Do what you can; every one counts.':'Step Ten’s daily inventory. Not part of your Step progress. Progress, not perfection.'}</p><div class="row"><button data-act="dprev" aria-label="Previous day">←</button><input type="date" id="dt" value="${day}" style="flex:1"><button data-act="dnext" aria-label="Next day">→</button></div>`;
  if(e.ph=='m')return h+`<div class="card" style="margin-top:12px"><h2>Show or hide questions</h2>`+[...(J?JF:D.map(([q,m],i)=>({id:String(i),q,m}))),...st.cq[l]].map(x=>`<div class="row sp"><label class="row" style="min-height:44px;flex:1"><input type="checkbox" data-hid="${x.id}" ${st.hid[x.id]?'':'checked'}> ${esc(x.q)}</label>${String(x.id)[0]=='c'?`<button class="dng" data-act="mdel" data-l="${l}" data-id="${x.id}">Delete</button>`:''}</div>`).join('')+`<label class="q" for="cq">Add your own</label><input type="text" id="cq" placeholder="Type a question"><div class="row" style="margin-top:8px"><button data-act="madd" data-l="${l}">Add</button><button class="pri" data-act="mdone" data-l="${l}">Done</button></div></div>`;
  h+=`<div class="row" style="margin:12px 0;gap:14px">${ring(dn,it.length)}<div class="m">${dn} of ${it.length} ${J?'done':'answered'}${J&&it.length&&dn==it.length?'. All done, well done! 🎉':''}</div></div>`;
  if(!it.length)return h+`<div class="card">No questions are showing. Tap Edit list to turn some on.</div>`;
@@ -346,13 +380,13 @@ function histV(){const all=l=>[...(l=='daily'?D.map(([q,m],i)=>({id:String(i),q,
  const s=st.stats[hd]||{sec:0,w:0},sn=Object.entries(s.n||{}).map(([n,t])=>`Step ${n} (${Math.max(1,Math.round(t/60))} min)`).join(', ');
  const rows=l=>all(l).filter(x=>((st[l][hd]||{})[x.id]||{}).v).map(x=>{const a=st[l][hd][x.id];return `<div style="margin:6px 0"><div>${a.v=='y'?'✅':'⬜'} ${esc(x.q)}</div>${a.t?`<div class="m" style="margin-left:26px;white-space:pre-wrap">${esc(a.t)}</div>`:''}</div>`}).join('')||'<div class="m">Nothing recorded.</div>';
  const ans=l=>all(l).filter(x=>((st[l][hd]||{})[x.id]||{}).v).length,jd=all('jft').filter(x=>((st.jft[hd]||{})[x.id]||{}).v=='y').length;
- return `<div class="row sp"><button data-act="home">← Dashboard</button></div><h1>History</h1><div class="card"><div class="m">Last 5 weeks. Darker means more of: Step work, Inventory, Just for Today.</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0">${days.map(d=>`<button data-act="hday" data-d="${d}" aria-label="${d}" style="min-height:44px;padding:0;justify-content:center;background:${col[cnt(d)]};color:${cnt(d)>2?'var(--h3t)':'var(--t)'};border:${d==hd?'3px solid var(--t)':'1px solid var(--b)'}">${+d.slice(8)}</button>`).join('')}</div><div class="m">Last 7 days: ${wm} min of Step work, ${ww} words, ${w.filter(d=>cnt(d)>0).length} active days.</div></div>
+ return `<div class="row sp"><button data-tab="${lastD}">← Daily</button></div><h1>History</h1>${todayCard()}<div class="card"><div class="m">Last 5 weeks. Stronger colour means more of: Step work, Inventory, Just for Today.</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0">${days.map(d=>`<button data-act="hday" data-d="${d}" aria-label="${d}" style="min-height:44px;padding:0;justify-content:center;background:${col[cnt(d)]};color:${cnt(d)>2?'var(--h3t)':'var(--t)'};border:${d==hd?'3px solid var(--t)':'1px solid var(--b)'}">${+d.slice(8)}</button>`).join('')}</div><div class="m">Last 7 days: ${wm} min of Step work, ${ww} words, ${w.filter(d=>cnt(d)>0).length} active days.</div></div>
  <div class="card"><h2>${new Date(hd+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</h2><p><b>Step work:</b> ${Math.round((s.sec||0)/60)} min, ${s.w||0} words${sn?'. '+sn:''}</p><h2>Daily inventory (${ans('daily')} of ${vis('daily').length} answered)</h2>${rows('daily')}<button data-act="hgo" data-l="daily" style="margin-top:6px">Open in Inventory</button><h2 style="margin-top:14px">Just for Today (${jd} done, ${ans('jft')} of ${vis('jft').length} answered)</h2>${rows('jft')}<button data-act="hgo" data-l="jft" style="margin-top:6px">Open in Just for Today</button></div>`}
 /* today, streaks, time clean. A Step-work day needs some writing, or 5 minutes of active time */
 const act={step:d=>{const s=st.stats[d]||{};return s.w>0||s.sec>=300},inv:d=>Object.values(st.daily[d]||{}).some(x=>x.v),jft:d=>Object.values(st.jft[d]||{}).some(x=>x.v=='y')};
 const streak=f=>{const x=new Date();let n=0;if(!f(ymd(x)))x.setDate(x.getDate()-1);while(f(ymd(x))){n++;x.setDate(x.getDate()-1)}return n};
-function todayCard(){const k=ymd(new Date()),s=st.stats[k]||{sec:0,w:0},it=vis('jft'),a=st.jft[k]||{},dn=it.filter(x=>a[x.id]&&a[x.id].v=='y').length,n=st.sober?Math.round((new Date(k+'T00:00')-new Date(st.sober+'T00:00'))/864e5):null;
- return `<div class="card"><h2>Today</h2><div class="row" style="gap:16px">${ring(dn,it.length)}<div><div><b>${Math.round(s.sec/60)} min</b> of Step work</div><div><b>${s.w}</b> words written</div><div class="m">Just for Today: ${dn} of ${it.length}</div></div></div><div class="row" style="margin-top:10px"><span class="badge">🔥 Step work ${streak(act.step)}</span><span class="badge">🔥 Inventory ${streak(act.inv)}</span><span class="badge">🔥 Just for Today ${streak(act.jft)}</span></div><div class="row" style="margin-top:10px"><button data-tab="jft">Open Just for Today</button><button data-act="hist">History</button></div></div><div class="card"><h2>Time clean</h2>${n!=null?`<div style="font-size:2.4rem;font-weight:700;font-family:Georgia,serif">${n} <span style="font-size:1rem">${n==1?'day':'days'}</span></div>`:'<div class="m">Add your clean date to start your counter.</div>'}<label class="q" for="sd">${n!=null?'Clean date':'My clean date'}</label><input type="date" id="sd" value="${st.sober||''}"></div>`}
+function todayCard(){const k=ymd(new Date()),s=st.stats[k]||{sec:0,w:0},it=vis('jft'),a=st.jft[k]||{},dn=it.filter(x=>a[x.id]&&a[x.id].v=='y').length;
+ return `<div class="card"><h2>Today</h2><div class="row" style="gap:16px">${ring(dn,it.length)}<div><div><b>${Math.round(s.sec/60)} min</b> of Step work</div><div><b>${s.w}</b> words written</div><div class="m">Just for Today: ${dn} of ${it.length}</div></div></div><div class="row" style="margin-top:10px"><span class="badge">🔥 Step work ${streak(act.step)}</span><span class="badge">🔥 Inventory ${streak(act.inv)}</span><span class="badge">🔥 Just for Today ${streak(act.jft)}</span></div></div>`}
 /* progress (the daily inventory is never counted) */
 const pr=s=>{const t=s[2].length;return Math.round(s[2].filter((_,i)=>st.done[s[0]+'.'+i]).length/t*100)};
 const cls=p=>p>=100?2:p>0?1:0;
@@ -369,34 +403,98 @@ function item(id,it){
   return `<div class="tw"><table><tr><th>#</th>${d.c.map(c=>`<th>${esc(lb(c))}</th>`).join('')}</tr>${R.map((r,i)=>`<tr><td class="n">${i+1}</td>${r.map((x,j)=>cell(id,i,j,x,d.c[j])).join('')}</tr>`).join('')}</table></div><button data-act="row" data-id="${id}" data-v="${v}" style="margin-top:8px">Add a row</button>`}
  return ''}
 function banner(){let h='';
- if(!(navigator.standalone||matchMedia('(display-mode: standalone)').matches))h+=`<div class="card c1"><b>Install first.</b> ${IOS?'In Safari tap Share, then Add to Home Screen, and open the app from your Home Screen.':'In Chrome tap the three dots (⋮), then Install app or Add to Home screen, and open the app from your home screen.'} The installed app keeps its own saved answers, separate from the browser.${bip?'<div class="row" style="margin-top:8px"><button class="pri" data-act="install">Install now</button></div>':''}<div class="m" style="margin-top:6px">Already written something here? Back it up on the Backup tab, then restore it inside the installed app.</div></div>`;
+ if(!(navigator.standalone||matchMedia('(display-mode: standalone)').matches))h+=`<div class="card c1"><b>Install first.</b> ${IOS?'In Safari tap Share, then Add to Home Screen, and open the app from your Home Screen.':'In Chrome tap the three dots (⋮), then Install app or Add to Home screen, and open the app from your home screen.'} The installed app keeps its own saved answers, separate from the browser.${bip?'<div class="row" style="margin-top:8px"><button class="pri" data-act="install">Install now</button></div>':''}<div class="m" style="margin-top:6px">Already written something here? Back it up in Settings, then restore it inside the installed app.</div></div>`;
  if(st.nudge||(Object.keys(A).length&&Date.now()-st.lastBackup>6048e5))h+=`<div class="card c1">Time for a backup. <button data-act="backup" style="margin-left:6px">Back up now</button></div>`;
  if(phx.some(x=>x.at>phb))h+=`<div class="card c1">You have handwritten pages that aren’t backed up. <button data-act="phback" style="margin-left:6px">Back up photos</button></div>`;return h}
-function home(){const ps=S.map(pr),done=ps.filter(p=>p==100).length,all=Math.round(ps.reduce((a,b)=>a+b,0)/12);
- const cur=S.find((s,i)=>ps[i]>0&&ps[i]<100)||S.find((s,i)=>ps[i]<100);
- let h=banner()+`<h1>Life with Hope</h1><div class="m">12 Step Workbook. Saves automatically on this phone.</div><div class="card" style="margin-top:12px"><div class="row sp"><b>Overall progress</b><span>${all}%, ${done} of 12 Steps complete</span></div><div class="bar" style="height:14px;margin-top:6px"><i style="width:${all}%"></i></div></div>`+todayCard();
- if(st.last){const[n,i]=st.last.split('.');h+=`<button class="pri" style="width:100%;margin:12px 0;justify-content:center" data-act="cont">Continue: Step ${n}, ${esc(S[n-1][2][i][0])}</button>`}
- if(cur){const i=cur[0]-1;h+=`<div class="card big c${cls(ps[i])}" data-act="step" data-n="${cur[0]}"><div class="m">Your current Step</div><h2>Step ${cur[0]}: ${P[i]}</h2><div class="bar"><i style="width:${ps[i]}%"></i></div><div class="m">${ps[i]}% of sections done</div></div>`}
- return h+S.map((s,i)=>`<div class="card c${cls(ps[i])}" data-act="step" data-n="${s[0]}"><div class="row sp"><h2>Step ${s[0]}</h2><span class="badge">${P[i]}</span></div><div class="m" style="margin:4px 0 8px">${esc(s[1])}</div><div class="bar"><i style="width:${ps[i]}%"></i></div><div class="row" style="margin-top:10px"><button data-act="read" data-n="${s[0]}">📖 Read about it</button><button class="pri" data-act="step" data-n="${s[0]}">✏️ Do it</button></div></div>`).join('')}
-function stepV(n){const s=S[n-1],p=pr(s);
- let h=`<div class="row sp"><button data-act="home">← All Steps</button><button data-act="read" data-n="${n}">📖 Read Step ${n}</button></div><h1>Step ${n} <span class="badge">${P[n-1]}</span></h1><p class="m"><i>${esc(s[1])}</i></p><div class="bar"><i style="width:${p}%"></i></div>`;
- if(n==10)h+=`<div class="card" style="margin-top:12px">Your daily inventory is in the <b>Inventory</b> tab. It isn’t counted in your progress, and you can start it any time.<br><button class="pri" data-tab="daily" style="margin-top:8px">Open Daily Check-in</button></div>`;
- h+=s[2].map((c,i)=>`<section class="card" style="margin-top:12px" data-s="${n}.${i}" id="sec${n}-${i}"><div class="row sp"><h2>${esc(c[0])}</h2><button data-act="read" data-n="${n}" data-pg="${c[1]+OFF}">📖 p. ${c[1]}</button></div>${c[2].map((it,j)=>item(n+'.'+i+'.'+j,it)).join('')}${phV(n+'.'+i)}<div class="row sp" style="margin-top:14px"><label class="row" style="min-height:44px"><input type="checkbox" data-sec="${n}.${i}" ${st.done[n+'.'+i]?'checked':''}> Section done</label><button data-act="reset" data-s="${n}.${i}">Reset section</button></div></section>`).join('');
- return h+`<div class="card"><div class="q">My notes for this Step (optional, not part of the workbook, not counted)</div>${edt('n'+n,String(st.notes[n]||''),`id="nt" data-notes="${n}"`,'','My notes for this Step')}</div><div class="row"><label class="row" style="min-height:44px"><input type="checkbox" data-stepdone="${n}" ${p==100?'checked':''}> Mark whole Step done</label><button data-act="share" data-n="${n}">Share or print this Step</button></div>`}
+/* one question per page. A page is {n: notes shown above, j: item numbers, k: kind}. Ticks next to each other share a page.
+   Item numbers are the saved answers' ids, so this only groups them and never renumbers them */
+const QP={};
+function pages(n,i){const id=n+'.'+i;if(QP[id])return QP[id];const L=[];let nt=[];S[n-1][2][i][2].forEach((it,j)=>{const k=typeof it=='string'?'q':it[0],e=L[L.length-1];
+  if(k=='n')nt.push(it[1]);else if(k=='c'&&e&&e.k=='c'&&!nt.length)e.j.push(j);else{L.push({n:nt,j:[j],k});nt=[]}});
+ if(nt.length)L.push({n:nt,j:[],k:'n'});return QP[id]=L}
+const hasA=(n,i,p)=>{const b=n+'.'+i+'.',f=k=>!!String(A[b+k]||'').trim();return p.k=='n'||p.j.some(j=>p.k=='w'?f(j+'d')||f(j+'m'):p.k=='t'?(st.tbl[b+j]||[]).some(rf):p.k=='c'?A[b+j]===true:f(j))};
+const ansN=(n,i)=>pages(n,i).filter(p=>p.k!='n'&&hasA(n,i,p)).length;
+const firstQ=(n,i)=>Math.max(0,pages(n,i).findIndex(p=>!hasA(n,i,p)));
+/* where Continue goes: the last question opened, or for work saved before version 14, the first blank one in the last section */
+const lastQ=()=>{const[n,i]=st.last.split('.').map(Number),m=/^(\d+\.\d+)\.(\d+)$/.exec(st.lq||'');return[n,i,m&&m[1]==st.last?Math.min(+m[2],pages(n,i).length-1):firstQ(n,i)]};
+function goW(n,i,q){st.last=n+'.'+i;st.lq=n+'.'+i+'.'+q;save();sc['s'+n+':'+i+'.'+q]=0;nav(()=>{tab='steps';cs=n;wr=i+'.'+q});const h=$('wq');if(h)h.focus({preventScroll:true})}
+/* days until the first year, then years and days, so long clean time never runs into the stairs */
+function clean(){const a=new Date(st.sober+'T12:00'),b=new Date(ymd(new Date())+'T12:00'),D=(x,y)=>Math.round((y-x)/864e5),n=Math.max(0,D(a,b));let y=b.getFullYear()-a.getFullYear();const an=k=>new Date(a.getFullYear()+k,a.getMonth(),a.getDate(),12);if(y>0&&an(y)>b)y--;
+ if(y<1)return[n,n==1?'day clean':'days clean'];const d=D(an(y),b),u=y==1?'year':'years';return[y,d?`${u} and<br>${d} ${d==1?'day':'days'}<br>clean`:u+' clean']}
+function home(){const ps=S.map(pr),done=ps.every(p=>p==100),ln=st.last?+st.last.split('.')[0]:0,cur=ln&&ps[ln-1]<100?ln:((S.find((s,i)=>ps[i]>0&&ps[i]<100)||S.find((s,i)=>ps[i]<100)||[0])[0]);
+ const any=ps.some(p=>p)||st.last||Object.keys(A).length;let c='';
+ if(st.sober){if(!st.noday){const[n,l]=clean();c=`<button class="cn${String(n).length>2||/<br>/.test(l)?' d3':''}" data-act="clean"><b>${n}</b><span>${l}</span></button>`}}
+ else c=(any?'':'<p>Start on the bottom stair. There is no hurry.</p>')+`<button class="lk" data-act="clean">Add my<br>clean date</button>`;
+ if(done)c+='<p>Steps 10 to 12 stay lit. They’re for every day.</p>';
+ return banner()+`<div class="st0${done?' all':''}"><div class="hd"><h1>Life with Hope</h1>${c}</div>`+S.map((s,i)=>{const n=s[0],T=s[2].length,k=s[2].filter((_,j)=>st.done[n+'.'+j]).length,p=ps[i];
+  if(n==cur){const here=ln==n&&st.last,[,si,q]=here?lastQ():[],many=k?`${k} of ${T} sections`:`${T} sections`,nr=n>8;
+   return `<div class="sr lit" style="--i:${i}"><h2 ${nr?'style="font-size:1.35rem"':''}><button class="li" style="font:inherit;color:inherit;min-height:44px;gap:8px" data-act="step" data-n="${n}"><span>${n} ${P[i]}</span>${nr?'':`<small style="font-weight:400">${many}</small>`}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></h2><p${here||nr?'':' class="qt"'}>${nr?many:here?`You stopped at ${esc(s[2][si][0])}, question ${q+1}.`:esc(s[1])}</p><button class="go" data-act="${here?'cont':'step'}" data-n="${n}">${nr?(here?'Continue':'Open'):(here?'Continue Step ':k||ansS(n)?'Open Step ':'Start Step ')+n}</button></div>`}
+  const lab=p==100?(done&&n>9?'':'Done'):k?`${k} of ${T}`:ansS(n)?'Started':'';
+  return `<button class="sr${done&&n>9?' lit':p==100?' dn':''}" style="--i:${i}" data-act="step" data-n="${n}" aria-label="Step ${n}, ${P[i]}${lab?', '+lab:''}"><b>${n}</b><span>${P[i]}</span>${lab&&n!=11?`<small>${lab}</small>`:''}</button>`}).reverse().join('')+'</div>'}
+const ansS=n=>S[n-1][2].some((_,i)=>ansN(n,i));
+const topV=(act,t,n,pg)=>`<div class="top"><button class="back" data-act="${act}" data-n="${n||''}" aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>${t}</span>${tab=='clean'?'':`<button class="txt" data-act="jot" aria-label="Quick note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>`}${pg?`<button class="pgb" data-act="read" data-n="${n}" data-pg="${pg+OFF}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg>Page ${pg}</button>`:''}</div>`;
+function stepV(n){const s=S[n-1],p=pr(s),L=s[2],li=st.last&&+st.last.split('.')[0]==n?+st.last.split('.')[1]:-1,cur=li>=0&&!st.done[n+'.'+li]?li:L.findIndex((_,i)=>!st.done[n+'.'+i]);
+ return topV('home','All Steps',n,PG[n-1])+`<h1 style="font-size:2.3rem;line-height:1.05;margin:14px 20px 0">${n} ${P[n-1]}</h1><p class="m" style="font-size:1.06rem;margin:10px 20px 0">${esc(s[1])}</p>`+(n==10?`<p style="margin:12px 20px 0">Your daily inventory is in the Daily tab. You can start it any time.</p><div style="padding:8px 20px 0"><button data-tab="daily">Open the inventory</button></div>`:'')+
+ `<div class="st0 sec" style="padding-top:20px;--k:min(20px,calc(90px/${Math.max(1,L.length-1)}))">`+L.map((c,i)=>{const id=n+'.'+i,T=pages(n,i).filter(x=>x.k!='n').length,a=ansN(n,i),tb=pages(n,i).some(x=>x.k=='t'),dn=st.done[id],lab=dn?'Done':T<2?(a?'Started':tb?'Table':''):a?`${a} of ${T}`:`${T} questions`;
+  if(i==cur){const q=li==i?lastQ()[2]:firstQ(n,i);return `<div class="sr lit" style="--i:${i}"><div class="row" style="flex-wrap:nowrap;gap:12px;min-height:40px"><b style="flex:1;width:auto;font-size:1.18rem;line-height:1.25">${esc(c[0])}</b><small>${lab}</small></div><button class="go" style="margin-top:8px" data-act="sec" data-s="${id}" data-q="${q}">${a||li==i?(pages(n,i).length>1?`Continue at question ${q+1}`:'Continue'):'Start'}</button></div>`}
+  return `<button class="sr sc${dn?' dn':''}" style="--i:${i}" data-act="sec" data-s="${id}"${dn?' data-q="0"':''}><span style="flex:1">${esc(c[0])}</span><small>${lab}</small></button>`}).reverse().join('')+
+ `</div><label class="row" style="min-height:48px;padding:0 20px"><input type="checkbox" data-stepdone="${n}" ${p==100?'checked':''}> Mark the whole Step done</label>`}
+function writeV(n){if(wr=='notes')return topV('step',`Step ${n}, ${P[n-1]}`,n)+`<h1 class="wq">My notes for this Step</h1><div class="paper"><p class="m" style="margin-top:0">Optional. Not part of the workbook, and not counted.</p>${edt('n'+n,String(st.notes[n]||''),`id="nt" data-notes="${n}"`,'Write here','My notes for this Step')}</div>`;
+ if(wr[0]=='e')return endV(n,+wr.slice(1));
+ const[i,q]=wr.split('.').map(Number),c=S[n-1][2][i],L=pages(n,i),p=L[q],id=n+'.'+i,x=p.j.length?c[2][p.j[0]]:null,at=id+'.'+p.j[0];
+ const h1=p.k=='q'?x:p.k=='w'?x[1]:p.k=='t'||p.k=='n'?c[0]:'Tick what you’ve done';
+ const body=p.k=='q'?ta(at,'Write here',x):p.k=='w'?`<p class="m" style="margin-top:0">${WH}</p><div class="q">Dictionary definition</div>${ta(at+'d','Write here',x[1]+': dictionary definition')}<div class="q">What it means to me</div>${ta(at+'m','Write here',x[1]+': what it means to me')}`:p.j.map(j=>item(id+'.'+j,c[2][j])).join('');
+ return topV('step',`Step ${n}, ${P[n-1]}`,n,c[1])+`<div class="row" style="padding:14px 20px 0;gap:20px;flex-wrap:nowrap;align-items:flex-end"><div class="m" style="flex:1;font-size:1rem;line-height:1.4">${p.k=='t'||p.k=='n'?'':esc(c[0])+'<br>'}${L.length>1?`Question ${q+1} of ${L.length}`:''}</div>${L.length>1?`<div class="mini" aria-hidden="true">${L.map((y,j)=>`<i class="${j==q?'lit':hasA(n,i,y)?'dn':''}" style="height:${10+28*j/Math.max(1,L.length-1)}px"></i>`).join('')}</div>`:''}</div>
+ <h1 class="wq" id="wq" tabindex="-1">${esc(h1)}</h1><section class="paper" id="sec" data-s="${id}">${parkV(n,i,p)}${p.n.map(t=>`<p style="margin:0 0 14px">${esc(t)}</p>`).join('')}${body}<p class="m" style="margin:10px 0 0">Saves on this phone as you type.</p>${phV(id)}<div class="row sp" style="margin-top:14px;border-top:1px solid var(--b);padding-top:8px"><label class="row" style="min-height:44px"><input type="checkbox" data-sec="${id}" ${st.done[id]?'checked':''}> Section done</label><button class="txt dng" data-act="reset" data-s="${id}">Reset section</button></div></section>`}
+function endV(n,i){const L=S[n-1][2],left=L.map((_,j)=>j).filter(j=>!st.done[n+'.'+j]),bl=pages(n,i).length-pages(n,i).filter(p=>hasA(n,i,p)).length,d=st.lastBackup?Math.floor((Date.now()-st.lastBackup)/864e5):null;
+ return `<div class="big3" aria-hidden="true">${L.map((_,j)=>`<i class="${j==i?'lit':st.done[n+'.'+j]?'dn':''}" style="height:${(9+(L.length>1?17*j/(L.length-1):8)).toFixed(1)}svh">${j==i?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>':''}</i>`).join('')}</div>
+ <div class="paper" style="flex:none"><h1 style="font-size:1.8rem">${left.length?esc(L[i][0])+' is done':`Step ${n} is done`}</h1><p style="font-size:1.1rem">${left.length?`${left.length==1?'One section':left.length+' sections'} left in Step ${n}. ${left.length==1?'It':'They'} will be there when you’re ready.`:'Every section is finished. You can come back and add to it any time.'}${bl?` ${bl==1?'One question is':bl+' questions are'} still blank in this section.`:''}</p>
+ <button class="go" data-act="home">Back to Steps</button>${left.length?`<button style="width:100%;justify-content:center;margin-top:10px;min-height:50px;border:2px solid var(--t)" data-act="sec" data-s="${n}.${left.find(j=>j>i)??left[0]}">${left.length==1?'Go to the last section':'Go to the next section'}</button>`:''}
+ <div style="margin-top:18px;border-top:1px solid var(--b);padding-top:6px"><button class="li" data-act="share" data-n="${n}"><span>Share Step ${n} with your sponsor</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button class="li" data-act="backup"><span>Back up. ${d==null?'You haven’t backed up yet':d<1?'Last backup was today':`Last backup was ${d} ${d==1?'day':'days'} ago`}</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>`}
+function footV(n){if(!wr)return `<button data-act="notes">My notes</button><button data-act="share" data-n="${n}">Share or print</button>`;
+ if(wr=='notes')return `<button class="pri" data-act="step" data-n="${n}">Back to Step ${n}</button>`;if(wr[0]=='e')return '';
+ const[i,q]=wr.split('.').map(Number),e=q==pages(n,i).length-1,id=n+'.'+i;
+ return `<button data-act="sec" data-s="${id}" data-q="${q-1}" ${q?'':'disabled'}>Previous</button><button class="pri" data-act="${e?'wfin':'sec'}" data-s="${id}" data-q="${q+1}">${e?'Finish section':pages(n,i)[q+1].k=='n'?'Next':'Next question'}</button>`}
+function cleanV(){return topV('home','Clean date')+`<div class="big3" aria-hidden="true">${S.map((s,i)=>`<i class="${pr(s)==100?'dn':''}" style="height:${4+2*i}svh"></i>`).join('')}</div><div class="paper" style="flex:none"><h1 style="font-size:1.8rem">${st.sober?'Your Steps stay where they are':'Add your clean date'}</h1><p style="font-size:1.1rem">${st.sober?'Changing your clean date only changes the day count. Everything you’ve written is still here.':'It starts the day count on your home screen. You can change it any time.'}</p><label class="q" for="sd">${st.sober?'New clean date':'Clean date'}</label><input type="date" id="sd" max="${ymd(new Date())}" value="${st.sober||''}"><label class="row" style="min-height:48px;margin-top:8px;flex-wrap:nowrap"><input type="checkbox" id="nd" ${st.noday?'checked':''}> Hide the day count on the home screen</label><button class="go" style="margin-top:10px" data-act="csave">Save clean date</button></div>`}
+/* quick notes: something remembered while out, parked in st.jot until it's wanted. {id, t: text, k: kind, at}
+   A kind with a table fills the next blank row there. Story notes go into whichever history question is open */
+const JK={r:['Resentment','4.0.1'],f:['Fear','4.1.1'],a:['Amends','8.2.1'],s:['My story'],g:['Gratitude'],o:['Not sure yet']};
+const jotN=k=>st.jot.filter(x=>x.k==k);
+let je=null;
+function jotOpen(id){const d=$('jot'),x=id&&st.jot.find(y=>y.id==id);je=x?id:null;const k=x?x.k:st.jd.k||'o',n=st.jot.length;
+ d.innerHTML=`<h2>${x?'Edit note':'Quick note'}</h2><label class="m" for="jt">Get it down now and sort it out later.</label><textarea id="jt" placeholder="What did you remember?" style="margin-top:8px">${esc(x?x.t:st.jd.t||'')}</textarea><fieldset class="chips"><legend class="m">What is it? (optional)</legend>${Object.entries(JK).map(([v,[t]])=>`<label><input type="radio" name="jk" value="${v}" ${v==k?'checked':''}><span>${t}</span></label>`).join('')}</fieldset><button class="pri" style="width:100%;justify-content:center;min-height:50px" data-act="jsave">Save for later</button><div class="row sp" style="margin-top:6px"><button class="txt" data-act="jclose">Close</button>${n&&!x?`<button class="txt" data-act="parked">Saved notes (${n})</button>`:''}</div>`;
+ if(!d.open)d.showModal();const t=$('jt');t.focus();t.setSelectionRange(t.value.length,t.value.length)}
+const jotK=()=>(document.querySelector('[name=jk]:checked')||{}).value||'o';
+/* add text to the end of an answer, keeping any formatting already there */
+function addTo(k,t){const L=[...(String(A[k]||'')?rich(k,A[k]):[]),...t2l(t)];A[k]=l2t(L);if(isF(L))st.fmt[k]=L;else delete st.fmt[k]}
+function jotUse(id,to){const x=st.jot.find(y=>y.id==id);if(!x)return;const tb=JK[x.k][1];
+ if(tb){const m=tb.split('.'),d=T[S[m[0]-1][2][m[1]][2][m[2]][1]],R=st.tbl[tb]||(st.tbl[tb]=Array.from({length:d.r},()=>mk(d))),w=mk(d);w[0]=x.t;const i=R.findIndex(r=>!rf(r));if(i<0)R.push(w);else R[i]=w;toast(`Added to the Step ${m[0]} table`)}
+ else if(x.k=='g'){const k=ymd(new Date()),o=st.jft[k]||(st.jft[k]={}),y=o.jg||(o.jg={});y.t=[y.t,x.t].filter(Boolean).join('\n');y.more=true;toast('Added to today’s gratitude list')}
+ else{addTo(to,x.t);toast('Added to your answer')}
+ st.jot=st.jot.filter(y=>y.id!=id);save();render(1)}
+/* parked notes that belong on the page being written */
+function parkV(n,i,p){const id=n+'.'+i+'.'+p.j[0],k=Object.keys(JK).find(k=>JK[k][1]==id)||(n==1&&i==1&&p.k=='q'?'s':''),L=k?jotN(k):[];
+ return L.length?`<div class="card c1"><b>${L.length==1?'A quick note':L.length+' quick notes'} for here</b>${L.map(x=>`<div style="margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere">${esc(x.t)}</div><button style="margin-top:6px" data-act="juse" data-id="${x.id}" data-to="${id}">${k=='s'?'Add to this answer':'Add to the table'}</button>`).join('')}</div>`:''}
+function parkedV(){const L=[...st.jot].sort((a,b)=>b.at-a.at);
+ return `<h1>Quick notes</h1><p class="m">Things you’ve parked for later. When you use one, it moves to its place and leaves this list.</p><button class="pri" data-act="jot" style="margin-bottom:14px">New quick note</button>`+(L.length?L.map(x=>`<div class="card"><div class="row sp"><span class="badge">${JK[x.k][0]}</span><span class="m">${new Date(x.at).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}</span></div><div style="margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere">${esc(x.t)}</div><div class="row">${x.k=='o'?`<button data-act="jot" data-id="${x.id}">Choose what it is</button>`:x.k=='s'?`<button data-act="sec" data-s="1.1">Open my history in Step 1</button>`:`<button data-act="juse" data-id="${x.id}">${x.k=='g'?'Add to today’s gratitude list':`Add to the Step ${JK[x.k][1][0]} table`}</button>`}${x.k=='o'?'':`<button class="txt" data-act="jot" data-id="${x.id}">Edit</button>`}<button class="txt dng" data-act="jdel" data-id="${x.id}">Delete</button></div></div>`).join(''):'<div class="card">Nothing parked. Tap Quick note when something comes to you.</div>')}
 function bookV(){let h=`<div class="row sp"><h1>Life with Hope</h1>${from?`<button data-act="back">← Back to Step ${from}</button>`:''}</div>`;
  if(pdf)h+=`<div class="row bk"><button data-act="pp">‹ Prev</button><input id="pgn" type="number" inputmode="numeric" style="width:84px" value="${pg}" aria-label="PDF page"><button data-act="pn">Next ›</button><span class="m">of ${pdf.numPages}</span></div><div id="cw"><canvas id="cv"></canvas></div>`;
  else h+=`<div class="card">${loading?'Loading the book…':`<h2>Add the book (one time)</h2><p class="m">Two quick steps. The book is then kept on this phone and works offline.</p><div class="card c0"><b>Step 1: Download the book</b><p class="m">Tap the button. On iPhone, tap the Share button in the viewer, then <b>Save to Files</b>, then <b>Save</b>. On Android, tap the download icon.</p><a class="btn pri" href="${URL_PDF}" target="_blank" rel="noopener" download>Download the book</a></div><div class="card c0"><b>Step 2: Choose the file you saved</b><p class="m">Tap the button and pick the file from the folder where you saved it (usually Downloads).</p><label class="btn pri">Choose the saved file<input type="file" id="pdfin" accept="application/pdf" hidden></label></div>`}</div>`;
  return h+`<div class="card" style="margin-top:12px"><h2>Useful readings</h2><p class="m">The Preamble describes who Marijuana Anonymous is for, and the Twelve Questions help you decide whether marijuana is a problem in your life. Both are good places to start.</p>${RD.map(([t,p])=>`<button data-act="read" data-pg="${p}" style="margin:4px 4px 0 0">${t}</button>`).join('')}</div>`}
 function moreV(){const lb=st.lastBackup?new Date(st.lastBackup).toLocaleDateString():'never';
- return `<h1>Backup</h1>${mnote?`<div class="card c1">${mnote}</div>`:''}<div class="card"><h2>Your work is saved automatically</h2><p class="m">Everything you write is kept on this phone as you type. A backup protects you if you delete the app or change phones. It saves one file to Files or iCloud. You can protect it with a password so nobody else can read it. Each file has the date and time in its name, so pick the newest one when you restore. You can delete older ones once you’ve checked the new one is there. Last backup: ${lb}.</p><div class="row"><button class="pri" data-act="backup">Back up now</button><label class="btn">Restore or merge a backup<input type="file" id="rs" accept="application/json,.json" hidden></label><button data-act="share">Share or print everything</button></div></div>
+ return `<h1>Settings</h1>${mnote?`<div class="card c1">${mnote}</div>`:''}<div class="card"><h2>Your work is saved automatically</h2><p class="m">Everything you write is kept on this phone as you type. A backup protects you if you delete the app or change phones. It saves one file to Files or iCloud. You can protect it with a password so nobody else can read it. Each file has the date and time in its name, so pick the newest one when you restore. You can delete older ones once you’ve checked the new one is there. Last backup: ${lb}.</p><div class="row"><button class="pri" data-act="backup">Back up now</button><label class="btn">Restore or merge a backup<input type="file" id="rs" accept="application/json,.json" hidden></label><button data-act="share">Share or print everything</button></div></div>
  <div class="card"><h2>Handwritten pages</h2><p class="m">${phx.length?`${phx.length} ${phx.length==1?'photo':'photos'} saved here (${mb(phx.reduce((a,x)=>a+x.size,0))}). Last photo backup: ${phb?new Date(phb).toLocaleDateString():'never'}.`:'No photos saved yet. Add them inside any Step.'} Photos are <b>not</b> in the normal backup, because they would make it too big. Back them up here as a separate file. Restoring adds any photos that are missing and never removes any.</p><div class="row">${phx.length?'<button data-act="phback">Back up photos</button>':''}<label class="btn">Restore photos<input type="file" id="phr" hidden></label></div></div>
  <div class="card"><h2>Using two devices</h2><p class="m">Each device keeps its own answers. To bring them together, back up on one, then tap <b>Restore or merge a backup</b> on the other and choose <b>Merge</b>. Anything you deleted on only one device will come back when you merge. The book and passcode aren’t in the backup, so add those on each device. Photos have their own backup, above.</p></div>
+ <div class="card"><h2>Clean date</h2><p class="m">${st.sober?new Date(st.sober+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})+(st.noday?'. The day count is hidden on the home screen.':''):'Not set yet.'}</p><button data-act="clean">${st.sober?'Change clean date':'Add my clean date'}</button></div>
  <div class="card"><h2>Appearance</h2><p class="m">Dark mode is on by default. Automatic follows your phone’s setting.</p><div class="row">${[['dark','Dark'],['light','Light'],['auto','Automatic']].map(([v,t])=>`<button class="${(st.theme||'dark')==v?'pri':''}" data-act="theme" data-v="${v}" aria-pressed="${(st.theme||'dark')==v}">${t}</button>`).join('')}</div></div>
  <div class="card"><h2>Passcode</h2><p class="m">${st.pin?'A passcode is on. The screen is hidden whenever you leave the app, and it asks for the passcode again after a minute away.':'Add a passcode to keep your writing private if someone picks up your phone. It also hides the screen when you switch apps.'} It stops casual snooping but isn’t encryption, and there is no recovery if you forget it (reinstalling and restoring a backup is the only way back in).</p><div class="row"><button data-act="setpin">${st.pin?'Change passcode':'Set a passcode'}</button>${st.pin?'<button data-act="rmpin">Remove passcode</button>':''}</div></div>
- <div class="card"><h2>About</h2><p class="m">Workbook questions are from the Life with Hope 12 Step Workbook, © 2009 Marijuana Anonymous World Services. Page links point to Life with Hope, 3rd Edition, © Marijuana Anonymous World Services. Your answers and photos never leave this phone unless you share a file. Test version 13.</p><button class="dng" data-act="resetall">Erase all my answers</button></div>`}
-const key=()=>tab=='steps'?'s'+(cs||''):tab;
-function render(keep){const y=scrollY;$('app').innerHTML=tab=='steps'?(cs?stepV(cs):home()):tab=='daily'||tab=='jft'?qv(tab):tab=='hist'?histV():tab=='book'?bookV():moreV();
- document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab==tab));
+ <div class="card"><h2>About</h2><p class="m">Workbook questions are from the Life with Hope 12 Step Workbook, © 2009 Marijuana Anonymous World Services. Page links point to Life with Hope, 3rd Edition, © Marijuana Anonymous World Services. Your answers and photos never leave this phone unless you share a file. Test version 14.</p><button class="dng" data-act="resetall">Erase all my answers</button></div>`}
+const key=()=>tab=='steps'?'s'+(cs||'')+(cs&&wr?':'+wr:''):tab;
+function render(keep){const y=scrollY;$('app').innerHTML=tab=='steps'?(cs?wr?writeV(cs):stepV(cs):home()):tab=='clean'?cleanV():tab=='parked'?parkedV():tab=='daily'||tab=='jft'?qv(tab):tab=='hist'?histV():tab=='book'?bookV():moreV();
+ const inS=tab=='steps'&&!!cs,dl=tab=='daily'||tab=='jft'||tab=='hist';if(tab=='daily'||tab=='jft')lastD=tab;$('app').className=tab=='steps'||tab=='clean'?'full'+(inS&&wr?' wr':''):'';$('dly').dataset.tab=lastD;
+ document.querySelectorAll('#tabs button').forEach(b=>{const on=b.id=='dly'?dl:b.dataset.tab==tab||tab=='clean'&&b.dataset.tab=='steps';b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+ $('jotc').textContent=st.jot.length||'';
+ $('foot').innerHTML=inS?footV(cs):'';$('foot').hidden=!inS||!$('foot').innerHTML;$('tabs').hidden=!$('foot').hidden;
  scrollTo(0,keep?y:(sc[key()]||0));if(tab=='book'&&pdf)showPg(pg);if(tab=='steps'&&cs)poke();else tOff()}
 const nav=f=>{sc[key()]=scrollY;f();render()};
 
@@ -448,14 +546,15 @@ async function shareOut(n){const how=await ask(n?`Share or print Step ${n}`:'Sha
  if(how=='doc')return out(f+'.html','text/html',`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${dname(n)}</title><style>body{margin:0;background:#fff}${DC}</style></head><body><main class="doc">${docH(g,n)}</main></body></html>`);
  unprn();ttl=document.title;$('prn').innerHTML=`<style>@page{margin:18mm 16mm}${DC}</style><div class="doc">${docH(g,n)}</div>`;document.body.classList.add('prn');document.title=f;window.print()}
 const hash=async(p,salt)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+p)))].map(x=>x.toString(16).padStart(2,'0')).join('');
-const lock=()=>{if(st.pin){unprn();if($('mg').open){mstop=1;$('mg').close('')}$('lock').hidden=false;$('pin').value=''}};
+const lock=()=>{if(st.pin){unprn();if($('mg').open){mstop=1;$('mg').close('')}$('lock').hidden=false;$('pin').value='';if($('jot').open)$('jot').close()}};
 /* privacy cover: hides the screen the moment the app loses focus, so the app switcher preview shows no answers */
-const cover=on=>{$('cover').hidden=!(on&&st.pin);$('mg').classList.toggle('hide',!!(on&&st.pin))};
+const cover=on=>{$('cover').hidden=!(on&&st.pin);['mg','jot'].forEach(x=>$(x).classList.toggle('hide',!!(on&&st.pin)))};
 const dd=i=>{const o=st.daily[day]||(st.daily[day]={});return o[i]||(o[i]={})};
 const shift=k=>{const x=new Date(day+'T12:00');x.setDate(x.getDate()+k);day=ymd(x);es.daily=sp('daily');es.jft=sp('jft');render(1)};
 
 /* events */
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+ if(t.id=='jt'||t.name=='jk'){if(!je){st.jd={t:$('jt').value,k:jotK()};save()}return}
  if(d.f)return edRead(t);
  if(d.k){const o=String(A[d.k]||'');A[d.k]=t.type=='checkbox'?t.checked:t.value;if(t.type!='checkbox')tk(o,t.value)}
  else if(d.t){const o=st.tbl[d.t][+d.r][+d.c];st.tbl[d.t][+d.r][+d.c]=t.value;tk(o,t.value)}
@@ -469,7 +568,6 @@ document.addEventListener('change',async e=>{const t=e.target,d=t.dataset;
  else if(d.ms!=null){const c=gc(d.ms,+d.r,+d.c),i=c.s.indexOf(d.o);if(i<0)c.s.push(d.o);else c.s.splice(i,1);t.closest('details').querySelector('summary').textContent=fmt(c)||'Select…';save()}
  else if(d.more!=null){sa(d.l,d.more).more=t.checked;save()}
  else if(d.hid!=null){if(t.checked)delete st.hid[d.hid];else st.hid[d.hid]=1;save()}
- else if(t.id=='sd'){st.sober=t.value;save();render(1)}
  else if(t.id=='dt'){if(t.value){day=t.value;es.daily=sp('daily');es.jft=sp('jft');render(1)}}
  else if(d.ph){const fs=[...t.files];t.value='';if(fs.length)await phAdd(d.ph,fs)}
  else if(t.id=='phr'){const f=t.files[0];t.value='';if(!f)return;try{toast('Reading photos…');const n=await phUnpack(f);if(n!=null){render(1);toast(n?`${n} ${n==1?'photo':'photos'} added`:'All those photos are already here')}}catch(x){render(1);toast(x=='pw'?'Wrong password':x=='full'?'Not enough space for all the photos':'That isn’t a valid photo backup')}}
@@ -487,19 +585,27 @@ document.addEventListener('change',async e=>{const t=e.target,d=t.dataset;
  catch(x){toast(x=='pw'?'Wrong password':'That isn’t a valid backup file')}finally{t.value='';$('mg').innerHTML=''}}});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='pin')document.querySelector('[data-act=unlock]').click()});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act],[data-tab]');if(!b)return;const d=b.dataset;
- if(d.tab){if(d.tab==tab&&d.tab!='steps')return;if(d.tab=='book'){sc[key()]=scrollY;from=null;return openBook()}return nav(()=>{tab=d.tab;if(tab=='steps')cs=null;if(tab=='daily'||tab=='jft')es[tab]=sp(tab)})}
+ if(d.tab){if(d.tab==tab&&d.tab!='steps')return;if(d.tab=='book'){sc[key()]=scrollY;from=null;return openBook()}return nav(()=>{tab=d.tab;if(tab=='steps')cs=wr=null;if(tab=='daily'||tab=='jft')es[tab]=sp(tab)})}
  switch(d.act){
- case'home':nav(()=>{tab='steps';cs=null});break;
+ case'home':nav(()=>{tab='steps';cs=wr=null});break;
+ case'jot':jotOpen(d.id);break;case'jclose':$('jot').close();break;case'parked':$('jot').close();nav(()=>{tab='parked'});break;
+ case'jsave':{const t=$('jt').value.trim(),k=jotK();if(!t){toast('Write something first');$('jt').focus();break}const x=je&&st.jot.find(y=>y.id==je);if(x){x.t=t;x.k=k}else{st.jot.push({id:crypto.randomUUID(),t,k,at:Date.now()});st.jd={}}$('jot').close();await flush();render(1);toast('Saved for later');break}
+ case'juse':jotUse(d.id,d.to);break;case'jdel':if(confirm('Delete this quick note?')){st.jot=st.jot.filter(x=>x.id!=d.id);save();render(1)}break;
+ case'clean':nav(()=>{tab='clean'});break;
+ case'csave':{const v=$('sd').value;if(v&&v>ymd(new Date())){toast('That date hasn’t happened yet');break}st.sober=v;st.noday=$('nd').checked;save();nav(()=>{tab='steps';cs=wr=null});toast('Saved');break}
+ case'sec':{const[n,i]=d.s.split('.').map(Number);goW(n,i,d.q!=null?+d.q:firstQ(n,i));break}
+ case'wfin':{const[n,i]=d.s.split('.').map(Number),was=pr(S[n-1]);st.done[d.s]=true;if(was<100&&pr(S[n-1])==100)st.nudge=1;save();sc['s'+n+':e'+i]=0;nav(()=>{wr='e'+i});break}
+ case'notes':nav(()=>{wr='notes'});break;
  case'theme':st.theme=d.v;applyTheme();save();render(1);break;
  case'reload':location.reload();break;
  case'install':if(bip){bip.prompt();bip=null;render(1)}break;
  case'hist':nav(()=>{tab='hist';hd=ymd(new Date())});break;
  case'hday':hd=d.d;render(1);break;
  case'hgo':day=hd;es.daily=sp('daily');es.jft=sp('jft');nav(()=>{tab=d.l});break;
- case'step':nav(()=>{tab='steps';cs=+d.n});break;
+ case'step':nav(()=>{tab='steps';cs=+d.n;wr=null});break;
  case'read':sc[key()]=scrollY;from=(tab=='steps'&&cs)?cs:null;openBook(d.pg?+d.pg:PG[d.n-1]+OFF);break;
  case'back':nav(()=>{tab='steps';cs=from;from=null});break;
- case'cont':{const[n,i]=st.last.split('.');nav(()=>{tab='steps';cs=+n});const el=$('sec'+n+'-'+i);if(el)el.scrollIntoView();break}
+ case'cont':{const[n,i,q]=lastQ();goW(n,i,q);break}
  case'reset':{if(!confirm('Clear everything you wrote in this section?'))break;const pre=d.s+'.';for(const k in A)if(k.startsWith(pre)){delete A[k];delete st.fmt[k]}for(const k in st.tbl)if(k.startsWith(pre))delete st.tbl[k];delete st.done[d.s];save();render(1);break}
  case'row':st.tbl[d.id].push(Array(T[d.v].c.length).fill(''));save();render(1);break;
  case'dprev':shift(-1);break;case'dnext':shift(1);break;
@@ -536,7 +642,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   if(!/^\d{4,6}$/.test(p)){toast('Use 4 to 6 digits');break}if(p2!=p){toast('Passcodes didn’t match');break}st.salt=crypto.randomUUID();st.pin=await hash(p,st.salt);await flush();render(1);toast('Passcode set');break}
  case'rmpin':if(confirm('Remove the passcode?')){st.pin=st.salt=null;cover(0);save();render(1)}break;
  case'unlock':if(await hash($('pin').value,st.salt)==st.pin){$('lock').hidden=true;$('pin').value='';$('lm').textContent=''}else{$('lm').textContent='Incorrect passcode';$('pin').value=''}break;
- case'resetall':if(confirm('Erase ALL answers, tables, progress and photos of handwritten pages? This can’t be undone.')&&confirm('Really erase everything? Back up first if you might want it.')){const keep={pin:st.pin,salt:st.salt,theme:st.theme};st=Object.assign(def(),keep);A=st.ans;await flush();const ids=phx.map(x=>x.id);await phw(o=>{ids.forEach(i=>o.delete('ph:'+i));o.delete('phx');o.delete('phb')});phx=[];phb=0;unpin();cs=null;render();toast('Erased')}break}});
+ case'resetall':if(confirm('Erase ALL answers, tables, progress and photos of handwritten pages? This can’t be undone.')&&confirm('Really erase everything? Back up first if you might want it.')){const keep={pin:st.pin,salt:st.salt,theme:st.theme};st=Object.assign(def(),keep);A=st.ans;await flush();const ids=phx.map(x=>x.id);await phw(o=>{ids.forEach(i=>o.delete('ph:'+i));o.delete('phx');o.delete('phb')});phx=[];phb=0;unpin();cs=wr=null;render();toast('Erased')}break}});
 let tx;document.addEventListener('touchstart',e=>{tx=e.target.closest('#cw')?e.touches[0].clientX:null},{passive:true});
 document.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70)showPg(pg+(dx<0?1:-1))},{passive:true});
 addEventListener('blur',()=>cover(1));
