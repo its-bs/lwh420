@@ -515,7 +515,7 @@ function bookV(){let h=`<div class="row sp"><h1>Life with Hope</h1>${from?`<butt
 function moreV(){const lb=st.lastBackup?new Date(st.lastBackup).toLocaleDateString():'never';
  return `<h1>Settings</h1>${mnote?`<div class="card c1">${mnote}</div>`:''}<div class="card"><h2>Your work is saved automatically</h2><p class="m">Everything you write is kept on this phone as you type. A backup protects you if you delete the app or change phones. It saves one file to Files or iCloud. You can protect it with a password so nobody else can read it. Each file has the date and time in its name, so pick the newest one when you restore. You can delete older ones once you’ve checked the new one is there. Last backup: ${lb}.</p><div class="row"><button class="pri" data-act="backup">Back up now</button><label class="btn">Restore or merge a backup<input type="file" id="rs" accept="application/json,.json" hidden></label><button data-act="share">Share or print everything</button></div></div>
  <div class="card"><h2>Handwritten pages</h2><p class="m">${phx.length?`${phx.length} ${phx.length==1?'photo':'photos'} saved here (${mb(phx.reduce((a,x)=>a+x.size,0))}). Last photo backup: ${phb?new Date(phb).toLocaleDateString():'never'}.`:'No photos saved yet. Add them inside any Step.'} Photos are <b>not</b> in the normal backup, because they would make it too big. Back them up here as a separate file. Restoring adds any photos that are missing and never removes any.</p><div class="row">${phx.length?'<button data-act="phback">Back up photos</button>':''}<label class="btn">Restore photos<input type="file" id="phr" hidden></label></div></div>
- <div class="card"><h2>Using two devices</h2><p class="m">Each device keeps its own answers. To bring them together, back up on one, then tap <b>Restore or merge a backup</b> on the other and choose <b>Merge</b>. Anything you deleted on only one device will come back when you merge. The book and passcode aren’t in the backup, so add those on each device. Photos have their own backup, above.</p></div>
+ <div class="card"><h2>Using two devices</h2><p class="m">Each device keeps its own answers. To bring them together, back up on one, then tap <b>Restore or merge a backup</b> on the other and choose <b>Merge</b>. Anything you deleted on only one device will come back when you merge. The passcode isn’t in the backup, so set it on each device. Photos have their own backup, above.</p></div>
  <div class="card"><h2>Clean date</h2><p class="m">${st.sober?new Date(st.sober+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})+(st.noday?'. The day count is hidden on the home screen.':''):'Not set yet.'}</p><button data-act="clean">${st.sober?'Change clean date':'Add my clean date'}</button></div>
  <div class="card"><h2>Appearance</h2><p class="m">Dark mode is on by default. Automatic follows your phone’s setting.</p><div class="row">${[['dark','Dark'],['light','Light'],['auto','Automatic']].map(([v,t])=>`<button class="${(st.theme||'dark')==v?'pri':''}" data-act="theme" data-v="${v}" aria-pressed="${(st.theme||'dark')==v}">${t}</button>`).join('')}</div></div>
  <div class="card"><h2>Passcode</h2><p class="m">${st.pin?'A passcode is on. The screen is hidden whenever you leave the app, and it asks for the passcode again after a minute away.':'Add a passcode to keep your writing private if someone picks up your phone. It also hides the screen when you switch apps.'} It stops casual snooping but isn’t encryption, and there is no recovery if you forget it (reinstalling and restoring a backup is the only way back in).</p><div class="row"><button data-act="setpin">${st.pin?'Change passcode':'Set a passcode'}</button>${st.pin?'<button data-act="rmpin">Remove passcode</button>':''}</div></div>
@@ -533,10 +533,13 @@ const nav=f=>{sc[key()]=scrollY;f();render()};
 async function pdfLib(){if(window.pdfjsLib)return;await new Promise((ok,no)=>{const s=document.createElement('script');s.src=PJ;s.onload=ok;s.onerror=no;document.head.append(s)});
  const w=await(await fetch(PW)).text();pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([w],{type:'text/javascript'}))}
 async function openPdf(ab){await pdfLib();pdf=await pdfjsLib.getDocument({data:ab.slice(0)}).promise}
+/* book.pdf sits beside index.html, included with MA's permission. MA's own copy is the fallback */
+async function getPdf(u){try{const r=await fetch(u),x=r.ok&&await r.arrayBuffer();return x&&String.fromCharCode(...new Uint8Array(x,0,4))=='%PDF'?x:null}catch{return null}}
+/* fetch the book quietly after the app opens, so it's there offline even if the Book tab was never opened */
+async function preBook(){if(pdf||loading||await get('book'))return;const x=await getPdf('book.pdf');if(x&&!await get('book'))await put('book',x)}
 async function ensureBook(){if(pdf||loading)return;loading=1;render(1);
  let ab=await get('book'),fresh=0;
- /* book.pdf beside index.html is used if it's there. Add it only with MA's permission. Otherwise try MA's own copy, which works if their site allows it */
- if(!ab&&!tried){tried=1;for(const u of['book.pdf',URL_PDF]){try{const r=await fetch(u),x=r.ok&&await r.arrayBuffer();if(x&&String.fromCharCode(...new Uint8Array(x,0,4))=='%PDF'){ab=x;fresh=1;break}}catch{}}}
+ if(!ab&&!tried){tried=1;ab=await getPdf('book.pdf')||await getPdf(URL_PDF);fresh=!!ab}
  if(ab){try{await openPdf(ab);if(fresh)await put('book',ab)}catch{pdf=null}}
  loading=0;render(1)}
 async function showPg(n){if(!pdf)return;pg=Math.max(1,Math.min(pdf.numPages,n||1));const cv=$('cv');if(!cv)return;
@@ -689,5 +692,5 @@ const _r=render;render=function(k){unprn();if(pinId&&!(tab=='steps'&&cs==pinS))u
  /* one-time switch to the new dark default for people who were on the old Automatic default */
  if(sv&&!sv.tv){if(!sv.theme||sv.theme=='auto')st.theme='dark';st.tv=1;save()}
  A=st.ans;applyTheme();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
- if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');es.daily=sp('daily');es.jft=sp('jft');lock();render()})();
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');es.daily=sp('daily');es.jft=sp('jft');lock();render();setTimeout(preBook,3000)})();
 </script></body></html>
