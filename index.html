@@ -38,6 +38,8 @@ dialog{border:1px solid var(--b);border-radius:12px;width:min(420px,92vw);paddin
 .yn label{display:inline-flex;gap:6px;margin-right:18px;align-items:center;min-height:44px}
 .bk{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:2}
 canvas{max-width:100%;display:block;margin:0 auto;background:#fff;border:1px solid var(--b)}
+#pin1{position:fixed;left:0;right:0;top:0;z-index:4;background:var(--card);border-bottom:2px solid var(--g);display:flex;flex-direction:column;padding:env(safe-area-inset-top) 8px 6px}#pin1[hidden]{display:none}#pin1 .im{flex:1;min-height:0;overflow:auto}#pin1 img{display:block;max-width:none}#pin1 .row{padding-top:6px;gap:6px;flex-wrap:nowrap;overflow-x:auto}#pin1 button{white-space:nowrap;flex:none}
+.th{padding:4px;width:88px;height:88px;justify-content:center;overflow:hidden;font-size:.75rem}.th img{width:100%;height:100%;object-fit:cover;border-radius:6px}
 #mg.hide{visibility:hidden}#mg{max-height:92vh;overflow:auto}#mg h2{outline:0}.ver{white-space:pre-wrap;overflow-wrap:anywhere;max-height:26vh;overflow:auto;border:1px solid var(--b);border-radius:10px;padding:10px;margin:4px 0 12px;background:var(--c0)}
 .dd summary{padding:12px 10px;min-height:52px;min-width:150px;font-size:.92rem;list-style:none}.dd summary::-webkit-details-marker{display:none}
 .dd .pop{padding:6px 10px 10px;border-top:1px solid var(--b);background:var(--pop)}.dd label{display:flex;gap:8px;align-items:center;min-height:40px}.dd input[type=text]{margin-top:6px}
@@ -46,6 +48,7 @@ canvas{max-width:100%;display:block;margin:0 auto;background:#fff;border:1px sol
 <div id="cover" hidden><h1>Life with Hope</h1></div>
 <dialog id="dlg"><form method="dialog"><h2 id="dlgt"></h2><p class="m" id="dlgm"></p><div id="dlgx"></div><div class="row" style="margin-top:14px;flex-direction:row-reverse;justify-content:flex-start"><button class="pri" value="ok" id="dlgok">OK</button><button value="no" id="dlgno">Cancel</button></div></form></dialog>
 <dialog id="mg"></dialog>
+<div id="pin1" hidden></div>
 <main id="app"></main>
 <nav id="tabs"><button data-tab="steps">📋<span>Steps</span></button><button data-tab="daily">🗓<span>Inventory</span></button><button data-tab="jft">☀️<span>Today</span></button><button data-tab="book">📖<span>Book</span></button><button data-tab="more">💾<span>Backup</span></button></nav>
 <div id="toast"></div>
@@ -209,6 +212,46 @@ async function mergeIn(data,when){const m=mix(st,data),N=m.conf.length;let all='
  st=m.o;A=st.ans;st.nudge=1;es.daily=sp('daily');es.jft=sp('jft');await flush();render(1);
  await ask('Merged','<p>This device now has the combined version. To match your other device:</p><ol><li>Back up here.</li><li>On the other device, restore that new file and choose <b>Replace</b>.</li></ol><p class="m">Do this before you write anything more on the other device. If you have already written more there, choose Merge instead.</p>',[['ok','OK','pri']])}
 
+/* photos of handwritten pages. The original file is stored untouched under ph:<id>; phx lists them all:
+   {id, s: 'step.section', at, name, type, size, th: small preview}. Kept apart from st so the normal backup stays small */
+let phx=[],phb=0,pinId=null,pinS=null,pinU=null,pinZ=1;
+const phw=f=>db.then(d=>new Promise((ok,no)=>{const t=d.transaction('k','readwrite');t.oncomplete=()=>ok();t.onabort=()=>no(t.error);f(t.objectStore('k'))}));
+const mb=n=>n<1e6?Math.max(1,Math.round(n/1e3))+' KB':(n/1e6).toFixed(1)+' MB';
+const thumb=(buf,type)=>new Promise(r=>{const u=URL.createObjectURL(new Blob([buf],{type})),i=new Image(),end=v=>{URL.revokeObjectURL(u);r(v)};i.onerror=()=>end('');
+ i.onload=()=>{try{const k=Math.min(1,200/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,i.naturalWidth*k);c.height=Math.max(1,i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);end(c.toDataURL('image/jpeg',.7))}catch{end('')}};i.src=u});
+/* returns once the photo and the list are both safely stored, or throws and changes nothing */
+async function phSave(m,buf){const th=await thumb(buf,m.type),n=[...phx,{...m,size:buf.byteLength,th}];await phw(o=>{o.put(buf,'ph:'+m.id);o.put(n,'phx')});phx=n}
+async function phAdd(sec,files){let n=0,bad=0,full=0;for(const f of files){if(!/^image\//.test(f.type)&&!/\.(heic|heif|jpe?g|png|webp)$/i.test(f.name)){bad++;continue}
+  try{await phSave({id:crypto.randomUUID(),s:sec,at:Date.now(),name:f.name||'photo.jpg',type:f.type||(/\.hei[cf]$/i.test(f.name)?'image/heic':'image/jpeg')},await f.arrayBuffer());n++}catch{full++}}
+ render(1);if(full)await ask('Not saved',`<p>${full} ${full==1?'photo':'photos'} couldn’t be saved. This device may be out of space. Keep the original until it is saved here.</p>`,[['ok','OK','pri']]);
+ else toast(bad?'Only photos can be added here':n==1?'Photo saved. Tap it to type it up':n+' photos saved')}
+function phV(sec){const L=phx.filter(x=>x.s==sec);
+ return `<div style="margin-top:16px;border-top:1px solid var(--b);padding-top:10px"><b>Handwritten pages</b>${L.length?`<div class="row" style="margin:8px 0">${L.map((x,i)=>`<button class="th" data-act="phopen" data-id="${esc(x.id)}" aria-label="Open handwritten page ${i+1}">${x.th?`<img src="${esc(x.th)}" alt="">`:'Page '+(i+1)}</button>`).join('')}</div>`:''}
+ <div class="row" style="margin-top:8px"><label class="btn">📷 Add handwritten page<input type="file" data-ph="${sec}" accept="image/*" multiple hidden></label></div>
+ <details style="margin-top:8px"><summary class="m" style="padding:11px 0">How to turn handwriting into typed text</summary><ol class="m" style="padding-left:20px;margin-top:0"><li>Add a photo of the page, so the original is kept here.</li><li>Tap the photo. It stays at the top of the screen while you fill in the answers below it.</li>${IOS?'<li>Tap inside an answer box, tap again, and choose <b>Scan Text</b> (it may be under AutoFill or the arrow). Point the camera at your page, then tap <b>Insert</b>.</li>':/Android/.test(navigator.userAgent)?'<li>Open the page in Google Lens or Google Photos, select the text and copy it. Then press and hold in an answer box here and choose <b>Paste</b>. Lens may send the photo to Google.</li>':'<li>Type the answers while you read the photo. On a phone, the camera can scan the text for you.</li>'}<li>Check it against the photo. Scanning often gets some words wrong.</li></ol></details></div>`}
+function unpin(){if(pinU)URL.revokeObjectURL(pinU);pinU=pinId=pinS=null;$('pin1').hidden=true;$('pin1').innerHTML='';document.body.style.paddingTop='';document.documentElement.style.scrollPaddingTop=''}
+function pinFit(){if(!pinId)return;const v=window.visualViewport,h=Math.round((v?v.height:innerHeight)*.42),p=$('pin1');p.style.height=h+'px';p.style.transform=`translateY(${v?Math.max(0,v.offsetTop):0}px)`;document.body.style.paddingTop=h+'px';document.documentElement.style.scrollPaddingTop=h+12+'px'}
+if(window.visualViewport)['resize','scroll'].forEach(e=>visualViewport.addEventListener(e,pinFit));
+async function pin(id){const x=phx.find(y=>y.id==id),buf=x&&await get('ph:'+id);if(!buf){toast('That photo couldn’t be opened');return}
+ const was=pinId;unpin();pinId=id;pinS=+x.s.split('.')[0];pinZ=1;pinU=URL.createObjectURL(new Blob([buf],{type:x.type}));
+ $('pin1').innerHTML=`<div class="im"><img alt="Your handwritten page" src="${pinU}" style="width:100%"></div><div class="row"><button class="pri" data-act="phclose">Close</button><button data-act="phz" data-v="-1" aria-label="Zoom out">−</button><button data-act="phz" data-v="1" aria-label="Zoom in">+</button><button data-act="phout">Save a copy</button><button class="dng" data-act="phdel">Delete</button></div>`;
+ $('pin1').querySelector('img').onerror=e=>{e.target.parentElement.innerHTML='<p class="m">This device can’t show this kind of photo, but the original is saved. Tap Save a copy to open it in another app.</p>'};
+ $('pin1').hidden=false;pinFit();if(!was){const el=$('sec'+x.s.replace('.','-'));if(el)el.scrollIntoView()}}
+/* photo backup: "LWHPHOTO" + length + list + the photos one after another. With a password, the list and every photo are encrypted */
+const MAG='LWHPHOTO',te=new TextEncoder(),td=new TextDecoder();
+async function phPack(pw){const parts=[],items=[],salt=crypto.getRandomValues(new Uint8Array(16)),key=pw?await kdf(pw,salt):null;
+ const seal=async b=>{if(!key)return b;const iv=crypto.getRandomValues(new Uint8Array(12));return new Blob([iv,await crypto.subtle.encrypt({name:'AES-GCM',iv},key,b)])};
+ for(const x of phx){const buf=await get('ph:'+x.id);if(!buf)throw 'missing';const b=new Blob([await seal(buf)]);parts.push(b);const{th,...m}=x;items.push({...m,len:b.size})}
+ const list=new Blob([await seal(te.encode(JSON.stringify(items)))]),head=te.encode(JSON.stringify({v:1,date:new Date().toISOString(),salt:pw?b64(salt):null,len:list.size})),n=new Uint8Array(4);new DataView(n.buffer).setUint32(0,head.length);
+ return new Blob([MAG,n,head,list,...parts])}
+async function phUnpack(f){const rd=async(a,n)=>{const b=await f.slice(a,a+n).arrayBuffer();if(b.byteLength!=n)throw 0;return b};
+ if(td.decode(await rd(0,8))!=MAG)throw 0;const hl=new DataView(await rd(8,4)).getUint32(0);if(hl>1e5)throw 0;const h=JSON.parse(td.decode(await rd(12,hl)));let key=null;
+ if(h.salt){const v=await dlg('Photo backup password','These photos are protected. Enter the password to open them.',[['Password']],'Open');if(!v)return null;key=await kdf(v[0],ub64(h.salt))}
+ const open=b=>key?crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12)):b;
+ let at=12+hl,items;const raw=await rd(at,h.len);try{items=JSON.parse(td.decode(await open(raw)))}catch{throw key?'pw':0}at+=h.len;let n=0;
+ for(const{len,...m}of items){if(!phx.some(y=>y.id==m.id)&&/^\d+\.\d+$/.test(m.s)){const b=await open(await rd(at,len));try{await phSave(m,b)}catch{throw 'full'}n++}at+=len}
+ return n}
+
 /* backup encryption: PBKDF2 + AES-GCM */
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
 const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -286,7 +329,8 @@ function item(id,it){
  return ''}
 function banner(){let h='';
  if(!(navigator.standalone||matchMedia('(display-mode: standalone)').matches))h+=`<div class="card c1"><b>Install first.</b> ${IOS?'In Safari tap Share, then Add to Home Screen, and open the app from your Home Screen.':'In Chrome tap the three dots (⋮), then Install app or Add to Home screen, and open the app from your home screen.'} The installed app keeps its own saved answers, separate from the browser.${bip?'<div class="row" style="margin-top:8px"><button class="pri" data-act="install">Install now</button></div>':''}<div class="m" style="margin-top:6px">Already written something here? Back it up on the Backup tab, then restore it inside the installed app.</div></div>`;
- if(st.nudge||(Object.keys(A).length&&Date.now()-st.lastBackup>6048e5))h+=`<div class="card c1">Time for a backup. <button data-act="backup" style="margin-left:6px">Back up now</button></div>`;return h}
+ if(st.nudge||(Object.keys(A).length&&Date.now()-st.lastBackup>6048e5))h+=`<div class="card c1">Time for a backup. <button data-act="backup" style="margin-left:6px">Back up now</button></div>`;
+ if(phx.some(x=>x.at>phb))h+=`<div class="card c1">You have handwritten pages that aren’t backed up. <button data-act="phback" style="margin-left:6px">Back up photos</button></div>`;return h}
 function home(){const ps=S.map(pr),done=ps.filter(p=>p==100).length,all=Math.round(ps.reduce((a,b)=>a+b,0)/12);
  const cur=S.find((s,i)=>ps[i]>0&&ps[i]<100)||S.find((s,i)=>ps[i]<100);
  let h=banner()+`<h1>Life with Hope</h1><div class="m">12 Step Workbook. Saves automatically on this phone.</div><div class="card" style="margin-top:12px"><div class="row sp"><b>Overall progress</b><span>${all}%, ${done} of 12 Steps complete</span></div><div class="bar" style="height:14px;margin-top:6px"><i style="width:${all}%"></i></div></div>`+todayCard();
@@ -296,7 +340,7 @@ function home(){const ps=S.map(pr),done=ps.filter(p=>p==100).length,all=Math.rou
 function stepV(n){const s=S[n-1],p=pr(s);
  let h=`<div class="row sp"><button data-act="home">← All Steps</button><button data-act="read" data-n="${n}">📖 Read Step ${n}</button></div><h1>Step ${n} <span class="badge">${P[n-1]}</span></h1><p class="m"><i>${esc(s[1])}</i></p><div class="bar"><i style="width:${p}%"></i></div>`;
  if(n==10)h+=`<div class="card" style="margin-top:12px">Your daily inventory is in the <b>Inventory</b> tab. It isn’t counted in your progress, and you can start it any time.<br><button class="pri" data-tab="daily" style="margin-top:8px">Open Daily Check-in</button></div>`;
- h+=s[2].map((c,i)=>`<section class="card" style="margin-top:12px" data-s="${n}.${i}" id="sec${n}-${i}"><div class="row sp"><h2>${esc(c[0])}</h2><button data-act="read" data-n="${n}" data-pg="${c[1]+OFF}">📖 p. ${c[1]}</button></div>${c[2].map((it,j)=>item(n+'.'+i+'.'+j,it)).join('')}<div class="row sp" style="margin-top:14px"><label class="row" style="min-height:44px"><input type="checkbox" data-sec="${n}.${i}" ${st.done[n+'.'+i]?'checked':''}> Section done</label><button data-act="reset" data-s="${n}.${i}">Reset section</button></div></section>`).join('');
+ h+=s[2].map((c,i)=>`<section class="card" style="margin-top:12px" data-s="${n}.${i}" id="sec${n}-${i}"><div class="row sp"><h2>${esc(c[0])}</h2><button data-act="read" data-n="${n}" data-pg="${c[1]+OFF}">📖 p. ${c[1]}</button></div>${c[2].map((it,j)=>item(n+'.'+i+'.'+j,it)).join('')}${phV(n+'.'+i)}<div class="row sp" style="margin-top:14px"><label class="row" style="min-height:44px"><input type="checkbox" data-sec="${n}.${i}" ${st.done[n+'.'+i]?'checked':''}> Section done</label><button data-act="reset" data-s="${n}.${i}">Reset section</button></div></section>`).join('');
  return h+`<div class="card"><label class="q" for="nt">My notes for this Step (optional, not part of the workbook, not counted)</label><textarea id="nt" data-notes="${n}">${esc(st.notes[n]||'')}</textarea></div><div class="row"><label class="row" style="min-height:44px"><input type="checkbox" data-stepdone="${n}" ${p==100?'checked':''}> Mark whole Step done</label><button data-act="share" data-n="${n}">Share Step as text</button>${hasT(s)?`<button data-act="tables" data-n="${n}">Share tables (.html)</button>`:''}</div>`}
 function bookV(){let h=`<div class="row sp"><h1>Life with Hope</h1>${from?`<button data-act="back">← Back to Step ${from}</button>`:''}</div>`;
  if(pdf)h+=`<div class="row bk"><button data-act="pp">‹ Prev</button><input id="pgn" type="number" inputmode="numeric" style="width:84px" value="${pg}" aria-label="PDF page"><button data-act="pn">Next ›</button><span class="m">of ${pdf.numPages}</span></div><div id="cw"><canvas id="cv"></canvas></div>`;
@@ -304,10 +348,11 @@ function bookV(){let h=`<div class="row sp"><h1>Life with Hope</h1>${from?`<butt
  return h+`<div class="card" style="margin-top:12px"><h2>Useful readings</h2><p class="m">The Preamble describes who Marijuana Anonymous is for, and the Twelve Questions help you decide whether marijuana is a problem in your life. Both are good places to start.</p>${RD.map(([t,p])=>`<button data-act="read" data-pg="${p}" style="margin:4px 4px 0 0">${t}</button>`).join('')}</div>`}
 function moreV(){const lb=st.lastBackup?new Date(st.lastBackup).toLocaleDateString():'never';
  return `<h1>Backup</h1>${mnote?`<div class="card c1">${mnote}</div>`:''}<div class="card"><h2>Your work is saved automatically</h2><p class="m">Everything you write is kept on this phone as you type. A backup protects you if you delete the app or change phones. It saves one file to Files or iCloud. You can protect it with a password so nobody else can read it. If iOS asks, tap Replace so you keep a single file. Last backup: ${lb}.</p><div class="row"><button class="pri" data-act="backup">Back up now</button><label class="btn">Restore or merge a backup<input type="file" id="rs" accept="application/json,.json" hidden></label><button data-act="share">Share everything as text</button></div></div>
- <div class="card"><h2>Using two devices</h2><p class="m">Each device keeps its own answers. To bring them together, back up on one, then tap <b>Restore or merge a backup</b> on the other and choose <b>Merge</b>. Anything you deleted on only one device will come back when you merge. The book and passcode aren’t in the backup, so add those on each device.</p></div>
+ <div class="card"><h2>Handwritten pages</h2><p class="m">${phx.length?`${phx.length} ${phx.length==1?'photo':'photos'} saved here (${mb(phx.reduce((a,x)=>a+x.size,0))}). Last photo backup: ${phb?new Date(phb).toLocaleDateString():'never'}.`:'No photos saved yet. Add them inside any Step.'} Photos are <b>not</b> in the normal backup, because they would make it too big. Back them up here as a separate file. Restoring adds any photos that are missing and never removes any.</p><div class="row">${phx.length?'<button data-act="phback">Back up photos</button>':''}<label class="btn">Restore photos<input type="file" id="phr" hidden></label></div></div>
+ <div class="card"><h2>Using two devices</h2><p class="m">Each device keeps its own answers. To bring them together, back up on one, then tap <b>Restore or merge a backup</b> on the other and choose <b>Merge</b>. Anything you deleted on only one device will come back when you merge. The book and passcode aren’t in the backup, so add those on each device. Photos have their own backup, above.</p></div>
  <div class="card"><h2>Appearance</h2><p class="m">Dark mode is on by default. Automatic follows your phone’s setting.</p><div class="row">${[['dark','Dark'],['light','Light'],['auto','Automatic']].map(([v,t])=>`<button class="${(st.theme||'dark')==v?'pri':''}" data-act="theme" data-v="${v}" aria-pressed="${(st.theme||'dark')==v}">${t}</button>`).join('')}</div></div>
  <div class="card"><h2>Passcode</h2><p class="m">${st.pin?'A passcode is on. The screen is hidden whenever you leave the app, and it asks for the passcode again after a minute away.':'Add a passcode to keep your writing private if someone picks up your phone. It also hides the screen when you switch apps.'} It stops casual snooping but isn’t encryption, and there is no recovery if you forget it (reinstalling and restoring a backup is the only way back in).</p><div class="row"><button data-act="setpin">${st.pin?'Change passcode':'Set a passcode'}</button>${st.pin?'<button data-act="rmpin">Remove passcode</button>':''}</div></div>
- <div class="card"><h2>About</h2><p class="m">Workbook questions are from the Life with Hope 12 Step Workbook, © 2009 Marijuana Anonymous World Services. Page links point to Life with Hope, 3rd Edition, © Marijuana Anonymous World Services. Your answers never leave this phone unless you share a file. Test version 11.</p><button class="dng" data-act="resetall">Erase all my answers</button></div>`}
+ <div class="card"><h2>About</h2><p class="m">Workbook questions are from the Life with Hope 12 Step Workbook, © 2009 Marijuana Anonymous World Services. Page links point to Life with Hope, 3rd Edition, © Marijuana Anonymous World Services. Your answers and photos never leave this phone unless you share a file. Test version 12.</p><button class="dng" data-act="resetall">Erase all my answers</button></div>`}
 const key=()=>tab=='steps'?'s'+(cs||''):tab;
 function render(keep){const y=scrollY;$('app').innerHTML=tab=='steps'?(cs?stepV(cs):home()):tab=='daily'||tab=='jft'?qv(tab):tab=='hist'?histV():tab=='book'?bookV():moreV();
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab==tab));
@@ -366,6 +411,8 @@ document.addEventListener('change',async e=>{const t=e.target,d=t.dataset;
  else if(d.hid!=null){if(t.checked)delete st.hid[d.hid];else st.hid[d.hid]=1;save()}
  else if(t.id=='sd'){st.sober=t.value;save();render(1)}
  else if(t.id=='dt'){if(t.value){day=t.value;es.daily=sp('daily');es.jft=sp('jft');render(1)}}
+ else if(d.ph){const fs=[...t.files];t.value='';if(fs.length)await phAdd(d.ph,fs)}
+ else if(t.id=='phr'){const f=t.files[0];t.value='';if(!f)return;try{toast('Reading photos…');const n=await phUnpack(f);if(n!=null){render(1);toast(n?`${n} ${n==1?'photo':'photos'} added`:'All those photos are already here')}}catch(x){render(1);toast(x=='pw'?'Wrong password':x=='full'?'Not enough space for all the photos':'That isn’t a valid photo backup')}}
  else if(t.id=='pgn')showPg(+t.value);
  else if(t.id=='pdfin'){try{const ab=await t.files[0].arrayBuffer();await openPdf(ab);await put('book',ab);render(1);toast('Book added')}catch{toast('That doesn’t look like a PDF')}}
  else if(t.id=='rs'){try{const o=JSON.parse(await t.files[0].text());if(o.app!='lwh-workbook')throw 0;let data=o.data;
@@ -373,9 +420,9 @@ document.addEventListener('change',async e=>{const t=e.target,d=t.dataset;
    try{data=JSON.parse(await dec(v[0],o.enc))}catch{throw 'pw'}}
   if(!data)throw 0;
   const dt=new Date(o.date),when=o.date&&!isNaN(dt)?dt.toLocaleString(undefined,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';mstop=0;mnote='';
-  const how=await ask('Merge or replace?',`${when?`<p class="m">Backup made ${esc(when)}.</p>`:''}<p><b>Merge</b> adds what’s in the backup to what’s already here. If an answer is different in each, you choose which to keep.</p><p><b>Replace</b> removes everything here and uses only the backup.</p>`,[['merge','Merge','pri'],['replace','Replace','dng'],['','Cancel']]);
+  const how=await ask('Merge or replace?',`${when?`<p class="m">Backup made ${esc(when)}.</p>`:''}<p><b>Merge</b> adds what’s in the backup to what’s already here. If an answer is different in each, you choose which to keep.</p><p><b>Replace</b> removes every answer here and uses only the backup. Your photos of handwritten pages stay.</p>`,[['merge','Merge','pri'],['replace','Replace','dng'],['','Cancel']]);
   if(how=='merge'){await mergeIn(data,when);return}
-  if(how!='replace'||!confirm('Replace everything in the app with this backup?'))return;
+  if(how!='replace'||!confirm('Replace all your answers in the app with this backup?'))return;
   const keep={pin:st.pin,salt:st.salt};st=Object.assign(def(),data,keep);A=st.ans;applyTheme();await flush();render(1);toast('Backup restored')}
  catch(x){toast(x=='pw'?'Wrong password':'That isn’t a valid backup file')}finally{t.value='';$('mg').innerHTML=''}}});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='pin')document.querySelector('[data-act=unlock]').click()});
@@ -416,19 +463,28 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
    if(!await dlg('Backup ready','Your backup is locked with your password. Tap Save to keep it in Files or iCloud.',[],'Save'))break}
   else{o.v=1;o.data=data}
   if(await out('LWH-Workbook-Backup.json','application/json',JSON.stringify(o))){st.lastBackup=Date.now();st.nudge=0;save();render(1);toast('Backed up')}break}
+ case'phopen':await pin(d.id);break;
+ case'phclose':unpin();break;
+ case'phz':{const im=$('pin1').querySelector('img');pinZ=Math.max(1,Math.min(5,pinZ+(+d.v)*.5));if(im)im.style.width=pinZ*100+'%';break}
+ case'phout':{const x=phx.find(y=>y.id==pinId);if(x)await out(x.name,x.type,await(await fetch(pinU)).blob());break}
+ case'phdel':{if(!confirm('Delete this photo? The answers you typed stay. This can’t be undone.'))break;const id=pinId,n=phx.filter(x=>x.id!=id);await phw(o=>{o.delete('ph:'+id);o.put(n,'phx')});phx=n;unpin();render(1);toast('Photo deleted');break}
+ case'phback':{const v=await dlg('Back up photos','Add a password so nobody else can see these pages. Leave both boxes blank for no password. If you forget it, the photos in this file can’t be opened.',[['Photo password (optional)'],['Enter it again']],'Next');if(!v)break;if(v[0]!=v[1]){toast('Passwords didn’t match');break}
+  toast('Getting your photos ready…');let f,made=Date.now();try{f=await phPack(v[0])}catch{toast('The photo backup couldn’t be made');break}
+  if(!await dlg('Photo backup ready',`${phx.length} ${phx.length==1?'photo':'photos'}, ${mb(f.size)}. Tap Save to keep the file in Files or iCloud.`,[],'Save'))break;
+  if(await out('LWH-Workbook-Photos.lwhphotos','application/octet-stream',f)){phb=made;await put('phb',phb);render(1);toast('Photos backed up')}break}
  case'setpin':{const v=await dlg(st.pin?'Change passcode':'Set a passcode','Choose 4 to 6 digits. It can’t be recovered, so keep a backup.',[['Passcode',1],['Enter it again',1]],'Save');if(!v)break;const[p,p2]=v;
   if(!/^\d{4,6}$/.test(p)){toast('Use 4 to 6 digits');break}if(p2!=p){toast('Passcodes didn’t match');break}st.salt=crypto.randomUUID();st.pin=await hash(p,st.salt);await flush();render(1);toast('Passcode set');break}
  case'rmpin':if(confirm('Remove the passcode?')){st.pin=st.salt=null;cover(0);save();render(1)}break;
  case'unlock':if(await hash($('pin').value,st.salt)==st.pin){$('lock').hidden=true;$('pin').value='';$('lm').textContent=''}else{$('lm').textContent='Incorrect passcode';$('pin').value=''}break;
- case'resetall':if(confirm('Erase ALL answers, tables and progress? This can’t be undone.')&&confirm('Really erase everything? Back up first if you might want it.')){const keep={pin:st.pin,salt:st.salt,theme:st.theme};st=Object.assign(def(),keep);A=st.ans;await flush();cs=null;render();toast('Erased')}break}});
+ case'resetall':if(confirm('Erase ALL answers, tables, progress and photos of handwritten pages? This can’t be undone.')&&confirm('Really erase everything? Back up first if you might want it.')){const keep={pin:st.pin,salt:st.salt,theme:st.theme};st=Object.assign(def(),keep);A=st.ans;await flush();const ids=phx.map(x=>x.id);await phw(o=>{ids.forEach(i=>o.delete('ph:'+i));o.delete('phx');o.delete('phb')});phx=[];phb=0;unpin();cs=null;render();toast('Erased')}break}});
 let tx;document.addEventListener('touchstart',e=>{tx=e.target.closest('#cw')?e.touches[0].clientX:null},{passive:true});
 document.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70)showPg(pg+(dx<0?1:-1))},{passive:true});
 addEventListener('blur',()=>cover(1));
 addEventListener('focus',()=>{if(!document.hidden)cover(0)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cover(1);hiddenAt=Date.now();tOff();flush()}else{if(ymd(new Date(hiddenAt))!=ymd(new Date())){day=ymd(new Date());es.daily=sp('daily');es.jft=sp('jft');render(1)}poke();if(st.pin&&Date.now()-hiddenAt>6e4)lock();cover(0)}});
 addEventListener('pagehide',()=>{cover(1);tOff();flush()});
-const _r=render;render=function(k){try{_r(k)}catch(e){$('app').innerHTML='<div class="card"><b>Something went wrong showing this page.</b><div class="m">'+esc(e.message)+'</div><button data-act="reload" style="margin-top:8px">Reload</button></div>'}};
-(async()=>{const sv=await get('st');st=Object.assign(def(),sv||{});
+const _r=render;render=function(k){if(pinId&&!(tab=='steps'&&cs==pinS))unpin();try{_r(k)}catch(e){$('app').innerHTML='<div class="card"><b>Something went wrong showing this page.</b><div class="m">'+esc(e.message)+'</div><button data-act="reload" style="margin-top:8px">Reload</button></div>'}};
+(async()=>{phx=await get('phx')||[];phb=await get('phb')||0;const sv=await get('st');st=Object.assign(def(),sv||{});
  /* one-time switch to the new dark default for people who were on the old Automatic default */
  if(sv&&!sv.tv){if(!sv.theme||sv.theme=='auto')st.theme='dark';st.tv=1;save()}
  A=st.ans;applyTheme();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
