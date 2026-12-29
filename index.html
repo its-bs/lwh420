@@ -45,6 +45,7 @@ canvas{max-width:100%;display:block;margin:0 auto;background:#fff;border:1px sol
 .wt{--n:30px;--fc:clamp(96px,30vw,180px);scroll-padding-left:calc(var(--n) + var(--fc))}.wt table{border-collapse:separate;border-spacing:0}.wt th,.wt td{border:0;border-right:1px solid var(--b);border-bottom:1px solid var(--b);width:auto;min-width:clamp(138px,calc(100vw - 44px - var(--n) - var(--fc)),230px)}
 .wt th:first-child,.wt td:first-child{position:sticky;left:0;z-index:2;width:var(--n);min-width:var(--n);max-width:var(--n);padding:6px 2px;text-align:center;background:var(--s)}.wt th:nth-child(2),.wt td:nth-child(2){position:sticky;left:var(--n);z-index:2;width:var(--fc);min-width:var(--fc);max-width:var(--fc);background:var(--card);box-shadow:3px 0 5px -3px rgba(0,0,0,.4)}.wt th:nth-child(2){background:var(--s);overflow-wrap:anywhere}
 .wt td{vertical-align:top}.wt td textarea,.wt .dd summary{width:100%;min-width:0;display:block}.wt td:nth-child(2) textarea{padding:10px 8px}
+.wt th,.wt .dd summary,.wt .dd label{overflow-wrap:anywhere}.wt .dd label{min-height:44px}.dd .pop textarea{margin-top:6px;border:1.5px solid var(--b);border-radius:10px;min-height:56px}.ep input[type=text]{min-height:44px}.ep .row input[type=text]{flex:1 1 140px;width:auto;min-width:0}
 /* answer boxes with formatting */
 .ed{min-height:84px;padding:10px;border:1.5px solid var(--b);border-radius:10px;background:var(--card);white-space:pre-wrap;overflow-wrap:anywhere;outline:0;-webkit-user-select:text;user-select:text}.ed:focus{border-color:var(--g);box-shadow:0 0 0 1px var(--g)}.ed.nil::before{content:attr(data-hint);color:var(--m);float:left;height:0;pointer-events:none}.ed ul,.ed ol{margin:4px 0;padding-left:26px;white-space:normal}.ed li{white-space:pre-wrap}
 .fb{display:none;gap:6px;padding:6px 0;position:sticky;top:var(--pinh,env(safe-area-inset-top,0px));background:var(--card);z-index:3}.re.on .fb{display:flex}.fb button{min-width:44px;justify-content:center;padding:8px 10px}.fb button[aria-pressed=true]{background:var(--gb);color:var(--pt);border-color:var(--gb)}
@@ -188,7 +189,7 @@ const D=[['Did I stay sober today?',0],['Did I pray or meditate?',0],['Did I pra
 const db=new Promise((ok,no)=>{const r=indexedDB.open('lwh',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>ok(r.result);r.onerror=no});
 const get=async k=>{const d=await db;return new Promise(ok=>{const q=d.transaction('k').objectStore('k').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok()})};
 const put=async(k,v)=>{const d=await db;return new Promise(ok=>{const t=d.transaction('k','readwrite');t.objectStore('k').put(v,k);t.oncomplete=ok;t.onerror=ok})};
-const def=()=>({done:{},ans:{},fmt:{},tbl:{},daily:{},jft:{},stats:{},cq:{daily:[],jft:[]},hid:{},sober:'',notes:{},last:null,lq:null,noday:false,nodet:false,ppl:[],jot:[],jd:{},lastBackup:0,nudge:0,pin:null,salt:null,theme:'dark',tv:1});
+const def=()=>({done:{},ans:{},fmt:{},tbl:{},cols:{},daily:{},jft:{},stats:{},cq:{daily:[],jft:[]},hid:{},sober:'',notes:{},last:null,lq:null,noday:false,nodet:false,ppl:[],jot:[],jd:{},lastBackup:0,nudge:0,pin:null,salt:null,theme:'dark',tv:1});
 let st=def(),A=st.ans,tab='steps',cs=null,wr=null,lastD='jft',from=null,pdf=null,pg=1,loading=0,tried=0,task=null,tm,hiddenAt=0;const sc={};
 const ymd=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');let day=ymd(new Date());
 /* date and time in backup names, so a new backup never lands on an old one and the newest is easy to spot */
@@ -261,11 +262,12 @@ function mt(a,b){a=String(a??'');b=String(b??'');const x=a.trim(),y=b.trim(),px=
  if(!y||x==y)return a;if(!x)return b;if(py.every(q=>px.includes(q)))return a;if(px.every(q=>py.includes(q)))return b;return ext(x,y)?a:ext(y,x)?b:null}
 const both=(a,b)=>{const h=parts(a);return [a.trimEnd(),...parts(b).filter(q=>!h.includes(q))].join(JN)};
 function mc(x,y){if(typeof x!='object'&&typeof y!='object')return mt(x,y);if(!fmt(y).trim())return x;if(!fmt(x).trim())return y;
+ if(fmt(x).trim()==fmt(y).trim())return x;
  const n=c=>c&&typeof c=='object'?c:{s:[],o:c||''},a=n(x),b=n(y),o=mt(a.o,b.o),s=b.s.every(q=>a.s.includes(q))?a.s:a.s.every(q=>b.s.includes(q))?b.s:null;return o==null||!s?null:{s,o}}
 const rk=r=>fmt(r[0]).trim().toLowerCase(),rf=r=>r.some(c=>fmt(c).trim()),rj=r=>JSON.stringify(r.map(c=>fmt(c).trim()));
 const mr=(r,q)=>{const o=r.map((c,j)=>j?mc(c,q[j]??''):c);return o.includes(null)?null:o};
-function where(id){const m=/^(\d+)\.(\d+)\.(\d+)([dm]?)$/.exec(id),c=m&&S[m[1]-1]&&S[m[1]-1][2][m[2]],it=c&&c[2][m[3]];if(!it)return{t:'Saved answer '+id};
- return{t:`Step ${m[1]}, ${c[0]}`,q:typeof it=='string'?it:it[0]=='w'?`${it[1]}: ${m[4]=='d'?'dictionary definition':'what it means to me'}`:'',d:it[0]=='t'?T[it[1]]:null}}
+function where(id,s){const m=/^(\d+)\.(\d+)\.(\d+)([dm]?)$/.exec(id),c=m&&S[m[1]-1]&&S[m[1]-1][2][m[2]],it=c&&c[2][m[3]];if(!it)return{t:'Saved answer '+id};
+ return{t:`Step ${m[1]}, ${c[0]}`,q:typeof it=='string'?it:it[0]=='w'?`${it[1]}: ${m[4]=='d'?'dictionary definition':'what it means to me'}`:'',...(Array.isArray(it)&&it[0]=='t'?{k:it[1],d:tc(it[1],s)}:{})}}
 function mix(L,B){const o=structuredClone(L),b=Object.assign(def(),structuredClone(B)),conf=[];let add=0;
  /* fk: key of the formatting that goes with this text, if any. Formatting alone is never a conflict */
  const text=(obj,k,v,t,q,fk)=>{const a=obj[k],r=mt(a,v),fa=fk&&fm(o,fk,a),fb=fk&&fm(b,fk,v),use=(x,f)=>{obj[k]=x;if(fk){if(f)o.fmt[fk]=f;else delete o.fmt[fk]}};
@@ -275,8 +277,20 @@ function mix(L,B){const o=structuredClone(L),b=Object.assign(def(),structuredClo
  for(const k in b.ans){const v=b.ans[k];if(typeof v=='boolean'||typeof o.ans[k]=='boolean'){if(v&&!o.ans[k]){o.ans[k]=true;add++}}else{const w=where(k);text(o.ans,k,v,w.t,w.q,k)}}
  for(const n in b.notes)text(o.notes,n,b.notes[n],`Step ${n}`,'My notes for this Step','n'+n);
  for(const k in b.done)if(b.done[k]&&!o.done[k]){o.done[k]=true;add++}
- for(const id in b.tbl){const inc=b.tbl[id].filter(rf);if(!inc.length)continue;
-  const w=where(id),R=o.tbl[id]||(o.tbl[id]=w.d?Array.from({length:w.d.r},()=>mk(w.d)):[]),n0=R.length,used=new Set(),
+ /* columns first, so both devices' rows line up. cm: where each of the backup's cells belongs */
+ const cm={},low=s=>String(s).trim().toLowerCase(),opts=c=>Array.isArray(c)?c[1]:[];
+ for(const k in T){const y=b.cols[k]||{},n=T[k].c.length,m=cm[k]=T[k].c.map((_,j)=>j);
+  for(const j in y.names||{})if(!((o.cols[k]||{}).names||{})[j]){cx(o,k).names[j]=y.names[j];add++}
+  for(const j in y.opts||{}){const have=opts(tc(k,o).c[j]),more=y.opts[j].filter(v=>!have.includes(v));if(more.length){(cx(o,k).opts[j]||=[]).push(...more);add++}}
+  const mine=(o.cols[k]||{}).add||[],used=new Set(),ya=y.add||[],byId=ya.map(x=>{const h=mine.findIndex(z=>z.id==x.id);if(h>=0)used.add(h);return h});
+  ya.forEach((x,i)=>{let h=byId[i];if(h<0)h=mine.findIndex((z,q)=>!used.has(q)&&low(z.q)==low(x.q));
+   if(h<0){h=cx(o,k).add.push(structuredClone(x))-1;add++}else{const z=cx(o,k).add[h],more=(x.o||[]).filter(v=>!(z.o||[]).includes(v));if(more.length){z.o=[...(z.o||[]),...more];add++}}
+   used.add(h);m[n+i]=n+h})}
+ for(const id in o.tbl){const w=where(id,o);if(w.d)pad(o.tbl[id],w.d.c.length)}
+ for(const id in b.tbl){const w=where(id,o),m=cm[w.k];let inc=b.tbl[id];
+  if(m)inc=inc.map(r=>{const q=Array(w.d.c.length).fill('');r.forEach((c,j)=>{if(m[j]!=null)q[m[j]]=c??'';else if(fmt(c).trim())q.push(c)});return q});
+  inc=inc.filter(rf);if(!inc.length)continue;
+  const R=o.tbl[id]||(o.tbl[id]=w.d?Array.from({length:w.d.r},()=>mk(w.d)):[]),n0=R.length,used=new Set(),
    show=r=>r.map((c,j)=>fmt(c).trim()&&(w.d&&w.d.c[j]?lb(w.d.c[j])+': ':'')+fmt(c).trim()).filter(Boolean).join('\n'),
    put1=r=>{let i=R.length;while(i&&!rf(R[i-1]))i--;R[i]=r;used.add(i)},
    pass=(q,f)=>{for(let i=0;i<n0;i++)if(!used.has(i)&&rf(R[i])&&f(R[i],q,i)){used.add(i);return true}return false};
@@ -379,9 +393,32 @@ const wc=s=>(bare(s).match(/\S+/g)||[]).length;
 const tk=(o,n)=>{const k=ymd(new Date()),s=st.stats[k]||(st.stats[k]={sec:0,w:0});s.w+=Math.max(0,wc(n)-wc(o))};
 const lb=c=>Array.isArray(c)?c[0]:c,mk=d=>d.c.map(c=>Array.isArray(c)?{s:[],o:''}:''),fmt=x=>x&&typeof x=='object'?[...x.s,x.o].filter(Boolean).join(', '):(x||'');
 const gc=(id,r,c)=>{let x=st.tbl[id][r][c];if(typeof x!='object')x=st.tbl[id][r][c]={s:[],o:x||''};return x};
-function cell(id,i,j,x,c){if(!Array.isArray(c))return `<td><textarea data-t="${id}" data-r="${i}" data-c="${j}" aria-label="Row ${i+1}, ${esc(c)}">${esc(x)}</textarea></td>`;
+/* a table with this person's column settings: {r, c}, shaped like T's entries */
+const tc=(k,s=st)=>{const x=(s.cols||{})[k]||{},col=(q,o)=>o.length?[q,o]:q;
+ return{r:T[k].r,c:[...T[k].c.map((c,j)=>col((x.names||{})[j]||lb(c),[...new Set([...(Array.isArray(c)?c[1]:[]),...((x.opts||{})[j]||[])])])),...(x.add||[]).map(a=>col(a.q,a.o||[]))]}};
+const cx=(s,k)=>{const x=s.cols[k]||(s.cols[k]={});x.names||={};x.opts||={};x.add||=[];return x};
+const pad=(R,n)=>{for(const r of R)for(let j=0;j<n;j++)if(r[j]==null)r[j]='';return R};
+const tids=k=>Object.keys(st.tbl).filter(id=>where(id).k==k);
+let ec=null;const cd={};
+function colsV(id,k){const x=st.cols[k]||{},n=T[k].c.length,draft=(key,label,ph,act,btn,at)=>`<div class="row" style="margin-top:6px"><input type="text" data-cd="${key}" value="${esc(cd[key])}" aria-label="${label}" placeholder="${ph}"><button data-act="${act}" ${at}>${btn}</button></div>`;
+ return `<div class="card ep" role="group" aria-label="Edit columns" style="margin-top:8px"><h2>Edit columns</h2>${tc(k).c.map((c,j)=>{const a=j<n?null:x.add[j-n],name=lb(c),mine=(a?a.o:(x.opts||{})[j])||[],at=`data-id="${id}" data-tk="${k}" data-j="${j}"`;
+  return `<div style="border-bottom:1px solid var(--b);padding-bottom:12px"><label class="q" for="cn${j}">Column ${j+1} name</label><input type="text" id="cn${j}" data-cn="1" ${at} data-was="${esc(name)}" value="${esc(name)}">${Array.isArray(c)?'<div class="m" style="margin-top:6px">Choices (“Other” is always there too)</div>'+c[1].map(o=>`<div class="row sp" style="flex-wrap:nowrap;min-height:44px"><span style="min-width:0;overflow-wrap:anywhere">${esc(o)}</span>${mine.includes(o)?`<button class="dng" data-act="crm" ${at} data-o="${esc(o)}" aria-label="Remove the choice ${esc(o)}">Remove</button>`:'<span class="m">Built in</span>'}</div>`).join(''):'<div class="m" style="margin-top:6px">A text box. Add a choice to make it a drop-down.</div>'}${draft(k+'.'+(a?a.id:j),'New choice for '+esc(name),'New choice','copt','Add choice',at)}${a?`<button class="dng" data-act="cdel" ${at} style="margin-top:6px" aria-label="Delete the column ${esc(name)}">Delete column</button>`:''}</div>`}).join('')}<div class="q">Add a column</div>${draft(k,'New column name','Column name','cadd','Add column',`data-id="${id}" data-tk="${k}"`)}<button class="pri" data-act="cols" data-id="${id}" style="margin-top:12px">Done</button></div>`}
+function colName(t){const{tk:k,j,was}=t.dataset,n=T[k].c.length,x=cx(st,k),v=t.value.trim();
+ if(+j<n){if(v&&v!=lb(T[k].c[j]))x.names[j]=v;else delete x.names[j]}else x.add[j-n].q=v||was;
+ const h=document.querySelector(`[data-tw="${t.dataset.id}"]`).querySelectorAll('th')[+j+1];h.textContent=lb(tc(k).c[j])}
+function colAct(act,d){const k=d.tk,n=T[k].c.length,x=cx(st,k),j=+d.j,a=j>=n?x.add[j-n]:null,key=d.j==null?k:k+'.'+(a?a.id:j),v=(cd[key]||'').trim(),low=s=>s.toLowerCase();
+ if(act=='cadd'){if(!v)return toast('Give the column a name first');x.add.push({id:'c'+Date.now()+Math.random().toString(36).slice(2,6),q:v,o:[]});tids(k).forEach(id=>pad(st.tbl[id],n+x.add.length));delete cd[key]}
+ else if(act=='copt'){if(!v)return toast('Type the choice first');const c=tc(k).c[j];if(Array.isArray(c)&&c[1].some(o=>low(o)==low(v)))return toast('That choice is already there');(a?(a.o||=[]):(x.opts[j]||=[])).push(v);delete cd[key]}
+ else if(act=='crm'){const L=a?a.o:x.opts[j];L.splice(L.indexOf(d.o),1);if(!a&&!L.length)delete x.opts[j]}
+ else{if(tids(k).some(id=>st.tbl[id].some(r=>fmt(r[j]).trim())))return toast('Can’t delete this column because it has writing or ticks in it. Clear those boxes first.');
+  if(!confirm('Delete this empty column?'))return;x.add.splice(j-n,1);tids(k).forEach(id=>st.tbl[id].forEach(r=>r.splice(j,1)))}
+ save();render(1);const f=document.querySelector(`[data-cd="${act=='cdel'?k:key}"]`);if(f)f.focus({preventScroll:true})}
+document.addEventListener('toggle',e=>{const t=e.target;if(t.open&&t.matches('.dd'))grow(t.querySelector('textarea'))},true);
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.dataset.cd!=null){e.preventDefault();e.target.nextElementSibling.click()}});
+/* ticks stay ticks, even if the column's last choice has been removed */
+function cell(id,i,j,x,c){if(!Array.isArray(c)&&x&&x.s&&x.s.length)c=[c,[]];if(!Array.isArray(c))return `<td><textarea data-t="${id}" data-r="${i}" data-c="${j}" aria-label="Row ${i+1}, ${esc(c)}">\n${esc(fmt(x))}</textarea></td>`;
  const v=typeof x=='object'?x:{s:[],o:x||''},at=`data-r="${i}" data-c="${j}"`;
- return `<td><details class="dd"><summary>${esc(fmt(v))||'Select…'}</summary><div class="pop">${c[1].map(o=>`<label><input type="checkbox" data-ms="${id}" ${at} data-o="${esc(o)}" ${v.s.includes(o)?'checked':''}> ${esc(o)}</label>`).join('')}<input type="text" placeholder="Other (type your own)" data-mo="${id}" ${at} value="${esc(v.o)}"></div></details></td>`}
+ return `<td><details class="dd"><summary>${esc(fmt(v))||'Select…'}</summary><div class="pop">${[...new Set([...c[1],...v.s])].map(o=>`<label><input type="checkbox" data-ms="${id}" ${at} data-o="${esc(o)}" ${v.s.includes(o)?'checked':''}> ${esc(o)}</label>`).join('')}<textarea class="sm" placeholder="Other (type your own)" aria-label="Row ${i+1}, ${esc(c[0])}: other" data-mo="${id}" ${at}>\n${esc(v.o)}</textarea></div></details></td>`}
 /* tall enough for what's written, so long entries can be read in a narrow column */
 const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
 /* daily lists: the inventory goes one question at a time, Just for Today is one list to tick through the day */
@@ -437,8 +474,8 @@ function item(id,it){
  if(k=='w')return `<div class="q">Dictionary: ${v}</div><div class="m">${WH}</div>`+ta(id+'d','Dictionary definition',v+': dictionary definition')+'<div style="height:8px"></div>'+ta(id+'m','What “'+v+'” means to me',v+': what it means to me');
  if(k=='c')return `<label class="row" style="min-height:44px"><input type="checkbox" data-k="${id}" ${A[id]?'checked':''}> ${esc(v)}</label>`;
  if(k=='n')return `<p class="m">${esc(v)}</p>`;
- if(k=='t'){const d=T[v],R=st.tbl[id]||(st.tbl[id]=Array.from({length:d.r},()=>mk(d)));
-  return `<div class="tw wt"><table><tr><th>#</th>${d.c.map(c=>`<th>${esc(lb(c))}</th>`).join('')}</tr>${R.map((r,i)=>`<tr><td class="n">${i+1}</td>${r.map((x,j)=>cell(id,i,j,x,d.c[j])).join('')}</tr>`).join('')}</table></div><button data-act="row" data-id="${id}" data-v="${v}" style="margin-top:8px">Add a row</button>`}
+ if(k=='t'){const d=tc(v),R=pad(st.tbl[id]||(st.tbl[id]=Array.from({length:d.r},()=>mk(d))),d.c.length);
+  return `<div class="tw wt" data-tw="${id}"><table><tr><th>#</th>${d.c.map(c=>`<th>${esc(lb(c))}</th>`).join('')}</tr>${R.map((r,i)=>`<tr><td class="n">${i+1}</td>${d.c.map((c,j)=>cell(id,i,j,r[j],c)).join('')}</tr>`).join('')}</table></div><div class="row" style="margin-top:8px"><button data-act="row" data-id="${id}" data-v="${v}">Add a row</button><button data-act="cols" data-id="${id}" aria-expanded="${ec==id}">Edit columns</button></div>${ec==id?colsV(id,v):''}`}
  return ''}
 function banner(){let h='';
  if(!(navigator.standalone||matchMedia('(display-mode: standalone)').matches))h+=`<div class="card c1"><b>Install first.</b> ${INS} ${DESK?'':'The installed app keeps its own saved answers, separate from the browser.'}${bip?'<div class="row" style="margin-top:8px"><button class="pri" data-act="install">Install now</button></div>':''}<div class="m" style="margin-top:6px">Already written something here? Back it up in Settings, then restore it inside the installed app.</div></div>`;
@@ -536,7 +573,7 @@ const jotK=()=>(document.querySelector('[name=jk]:checked')||{}).value||'o';
 /* add text to the end of an answer, keeping any formatting already there */
 function addTo(k,t){const L=[...(String(A[k]||'')?rich(k,A[k]):[]),...t2l(t)];A[k]=l2t(L);if(isF(L))st.fmt[k]=L;else delete st.fmt[k]}
 function jotUse(id,to){const x=st.jot.find(y=>y.id==id);if(!x)return;const tb=JK[x.k][1];
- if(tb){const m=tb.split('.'),d=T[S[m[0]-1][2][m[1]][2][m[2]][1]],R=st.tbl[tb]||(st.tbl[tb]=Array.from({length:d.r},()=>mk(d))),w=mk(d);w[0]=x.t;const i=R.findIndex(r=>!rf(r));if(i<0)R.push(w);else R[i]=w;toast(`Added to the Step ${m[0]} table`)}
+ if(tb){const m=tb.split('.'),d=tc(S[m[0]-1][2][m[1]][2][m[2]][1]),R=pad(st.tbl[tb]||(st.tbl[tb]=Array.from({length:d.r},()=>mk(d))),d.c.length),w=mk(d);w[0]=x.t;const i=R.findIndex(r=>!rf(r));if(i<0)R.push(w);else R[i]=w;toast(`Added to the Step ${m[0]} table`)}
  else if(x.k=='g'){const k=ymd(new Date()),o=st.jft[k]||(st.jft[k]={}),y=o.jg||(o.jg={});y.t=[y.t,x.t].filter(Boolean).join('\n');y.more=true;toast('Added to today’s gratitude list')}
  else{addTo(to,x.t);toast('Added to your answer')}
  st.jot=st.jot.filter(y=>y.id!=id);save();render(1)}
@@ -596,7 +633,7 @@ function gather(n,blanks){return S.filter(s=>!n||s[0]==n).map(s=>{const secs=s[2
    if(typeof x=='string')return(has(id)||blanks)&&{q:x,a:[['',id]]};
    if(x[0]=='w')return(has(id+'d')||has(id+'m')||blanks)&&{q:x[1],w:1,a:[['Definition',id+'d'],['What it means to me',id+'m']].filter(y=>has(y[1])||blanks)};
    if(x[0]=='c')return(A[id]||blanks)&&{c:x[1],on:!!A[id]};
-   if(x[0]=='t'){const rows=(st.tbl[id]||[]).filter(rf);return(rows.length||blanks)&&{t:T[x[1]],rows}}}).filter(Boolean);return{h:c[0],it}}).filter(c=>c.it.length);
+   if(x[0]=='t'){const rows=(st.tbl[id]||[]).filter(rf);return(rows.length||blanks)&&{t:tc(x[1]),rows}}}).filter(Boolean);return{h:c[0],it}}).filter(c=>c.it.length);
   return{n:s[0],q:s[1],secs,note:String(st.notes[s[0]]||'').trim()?st.notes[s[0]]:''}}).filter(s=>s.secs.length||s.note)}
 const DC=`.doc{font:12pt/1.55 Georgia,'Times New Roman',serif;color:#1d2521;background:#fff;max-width:760px;margin:0 auto;padding:24px;overflow-wrap:anywhere}.doc *{box-sizing:border-box}.doc header{border-bottom:3px solid #2f6b4f;padding-bottom:10px;margin-bottom:22px}.doc header b{font-size:20pt;line-height:1.2;display:block;color:#2f6b4f}.doc header span,.doc footer{font:9.5pt/1.5 system-ui,sans-serif;color:#5c665f}.doc .st+.st{margin-top:40px}.doc h1{font-size:17pt;line-height:1.25;margin:0 0 4px;color:#1d2521}.doc .qt{font-style:italic;color:#4c564f;margin:0 0 18px;padding-left:12px;border-left:3px solid #cfe5d6}.doc h2{font-size:13pt;margin:26px 0 10px;padding-bottom:4px;border-bottom:1px solid #cfcdc2;color:#2f6b4f;break-after:avoid}.doc h3{font:600 10.5pt/1.45 system-ui,sans-serif;margin:16px 0 4px;color:#3d4741;break-after:avoid}.doc .a{margin:0 0 4px;white-space:pre-wrap}.doc .a ul,.doc .a ol{margin:4px 0;padding-left:24px;white-space:normal}.doc .lb{font:9pt system-ui,sans-serif;color:#5c665f;margin-top:6px}.doc .no{color:#767f79;font-style:italic}.doc .ck{margin:6px 0}.doc table{border-collapse:collapse;width:100%;font:9.5pt/1.4 system-ui,sans-serif;margin:8px 0 18px}.doc th{background:#e6f0ea;text-align:left}.doc th,.doc td{border:1px solid #c3cbc5;padding:6px 8px;vertical-align:top;white-space:pre-wrap}.doc tr{break-inside:avoid}.doc th:first-child{width:30px}.doc thead{display:table-header-group}.doc footer{border-top:1px solid #cfcdc2;margin-top:36px;padding-top:8px}
 @media print{.doc{max-width:none;padding:0}.doc .st+.st{break-before:page;margin-top:0}.doc th,.doc header,.doc .qt{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
@@ -628,14 +665,17 @@ const shift=k=>{const x=new Date(day+'T12:00');x.setDate(x.getDate()+k);day=ymd(
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
  if(t.id=='jt'||t.name=='jk'){if(!je){st.jd={t:$('jt').value,k:jotK()};save()}return}
  if(d.f)return edRead(t);
+ if(d.cd!=null){cd[d.cd]=t.value;return}
+ if(d.cn){colName(t);save();return}
  if(d.k){const o=String(A[d.k]||'');A[d.k]=t.type=='checkbox'?t.checked:t.value;if(t.type!='checkbox')tk(o,t.value)}
- else if(d.t){const o=st.tbl[d.t][+d.r][+d.c];st.tbl[d.t][+d.r][+d.c]=t.value;tk(o,t.value);grow(t)}
- else if(d.mo!=null){const c=gc(d.mo,+d.r,+d.c),o=c.o;c.o=t.value;tk(o,t.value);t.closest('details').querySelector('summary').textContent=fmt(c)||'Select…'}
+ else if(d.t){const o=fmt(st.tbl[d.t][+d.r][+d.c]);st.tbl[d.t][+d.r][+d.c]=t.value;tk(o,t.value);grow(t)}
+ else if(d.mo!=null){const c=gc(d.mo,+d.r,+d.c),o=c.o;c.o=t.value;tk(o,t.value);grow(t);t.closest('details').querySelector('summary').textContent=fmt(c)||'Select…'}
  else if(d.dt!=null)sa(d.l,d.dt).t=t.value;
  else return;save()});
 document.addEventListener('focusin',e=>{const s=e.target.closest&&e.target.closest('section[data-s]');if(s&&st.last!=s.dataset.s){st.last=s.dataset.s;save()}});
 document.addEventListener('change',async e=>{const t=e.target,d=t.dataset;
- if(d.sec){st.done[d.sec]=t.checked;const n=+d.sec.split('.')[0];if(pr(S[n-1])==100)st.nudge=1;save();render(1)}
+ if(d.cn){if(!t.value.trim()){t.value=lb(tc(d.tk).c[d.j]);if(+d.j>=T[d.tk].c.length)toast('A column needs a name')}}
+ else if(d.sec){st.done[d.sec]=t.checked;const n=+d.sec.split('.')[0];if(pr(S[n-1])==100)st.nudge=1;save();render(1)}
  else if(d.stepdone){const n=+d.stepdone;S[n-1][2].forEach((_,i)=>st.done[n+'.'+i]=t.checked);if(t.checked)st.nudge=1;save();render(1)}
  else if(d.ms!=null){const c=gc(d.ms,+d.r,+d.c),i=c.s.indexOf(d.o);if(i<0)c.s.push(d.o);else c.s.splice(i,1);t.closest('details').querySelector('summary').textContent=fmt(c)||'Select…';save()}
  else if(d.jd!=null){const x=sa('jft',d.jd);if(t.checked)x.v='y';else delete x.v;save();const[n,of]=jftN();$('jc').textContent=`${n} of ${of} done`;$('jc').className=n==of?'gd':'';if(t.checked&&n==of)toast('All done, well done!')}
@@ -687,7 +727,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'back':nav(()=>{tab='steps';cs=from;from=null});break;
  case'cont':{const[n,i,q]=lastQ();goW(n,i,q);break}
  case'reset':{if(!confirm('Clear everything you wrote in this section?'))break;const pre=d.s+'.';for(const k in A)if(k.startsWith(pre)){delete A[k];delete st.fmt[k]}for(const k in st.tbl)if(k.startsWith(pre))delete st.tbl[k];delete st.done[d.s];save();render(1);break}
- case'row':st.tbl[d.id].push(Array(T[d.v].c.length).fill(''));save();render(1);break;
+ case'row':st.tbl[d.id].push(Array(tc(d.v).c.length).fill(''));save();render(1);break;
+ case'cols':{ec=ec==d.id?null:d.id;render(1);const f=document.querySelector(`[data-act="cols"][data-id="${d.id}"]`);if(f)f.focus({preventScroll:true});break}
+ case'cadd':case'copt':case'crm':case'cdel':colAct(d.act,d);break;
  case'dprev':shift(-1);break;case'dnext':shift(1);break;
  case'qa':{const e=es[d.l],q=vis(d.l)[e.i],x=sa(d.l,q.id);x.v=d.v;if(q.m==2)delete x.s;else if(d.v=='y'&&d.l=='daily'&&q.m&&x.more==null)x.more=true;adv(d.l);save();render(1);break}
  case'qs':adv(d.l);render(1);break;
