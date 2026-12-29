@@ -207,7 +207,7 @@ const MAC=!IOS&&/Macintosh/.test(navigator.userAgent),WIN=/Windows/.test(navigat
  CHR='click the install icon at the right of the address bar. If you don’t see it, open the ⋮ menu, then <b>Cast, save, and share</b>, then <b>Install page as app</b>.',
  INS=IOS?'In Safari tap Share, then Add to Home Screen, and open the app from your Home Screen.':
   MAC?'<b>On a Mac:</b> in Safari, click <b>File</b> in the menu bar, then <b>Add to Dock</b> (macOS Sonoma or later). In Chrome, '+CHR+' If you use Safari, the installed app keeps its own saved answers, separate from the browser.':
-  WIN?'<b>On a Windows PC:</b> in Chrome, '+CHR+' In Edge, click the install icon in the address bar, or open the ⋯ menu, then <b>Apps</b>.':
+  WIN?'<b>On a Windows PC:</b> in Chrome, '+CHR+' In Edge, click the install icon in the address bar, or open the ⋯ menu, then <b>More tools</b>, <b>Apps</b>, <b>Install this site as an app</b>.':
   DESK?'In Chrome, '+CHR:'In Chrome tap the three dots (⋮), then Install app or Add to Home screen, and open the app from your home screen.';
 let bip=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;if(tab=='steps'&&!cs)render(1)});
