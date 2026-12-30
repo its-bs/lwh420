@@ -206,7 +206,7 @@ function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');set
 const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
 const MAC=!IOS&&/Macintosh/.test(navigator.userAgent),WIN=/Windows/.test(navigator.userAgent),DESK=MAC||WIN||(/Linux|CrOS/.test(navigator.userAgent)&&!/Android/.test(navigator.userAgent)),
  CHR='click the install icon at the right of the address bar. If you don’t see it, open the ⋮ menu, then <b>Cast, save, and share</b>, then <b>Install page as app</b>.',
- INS=IOS?'In Safari tap Share, then Add to Home Screen, and open the app from your Home Screen.':
+ INS=IOS?'In Safari tap <b>Share</b>. If you can’t see it, tap the button with three lines or three dots by the address bar first. Then tap <b>Add to Home Screen</b> (you may need to scroll down or tap <b>View More</b>). Leave <b>Open as Web App</b> on if you see it, tap <b>Add</b>, and open the app from your Home Screen.':
   MAC?'<b>On a Mac:</b> in Safari, click <b>File</b> in the menu bar, then <b>Add to Dock</b> (macOS Sonoma or later). In Chrome, '+CHR+' If you use Safari, the installed app keeps its own saved answers, separate from the browser.':
   WIN?'<b>On a Windows PC:</b> in Chrome, '+CHR+' In Edge, click the install icon in the address bar, or open the ⋯ menu, then <b>More tools</b>, <b>Apps</b>, <b>Install this site as an app</b>.':
   DESK?'In Chrome, '+CHR:'In Chrome tap the three dots (⋮), then Install app or Add to Home screen, and open the app from your home screen.';
