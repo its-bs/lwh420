@@ -33,9 +33,10 @@ textarea{min-height:84px;resize:vertical}textarea.sm{min-height:56px}
 .tw{overflow-x:auto;border:1px solid var(--b);border-radius:10px}
 table{border-collapse:collapse;min-width:100%}th{background:var(--s);font-size:.78rem;text-align:left;padding:8px;min-width:150px;vertical-align:top}
 td{border:1px solid var(--b);padding:0}td textarea{border:0;border-radius:0;min-height:52px;min-width:150px}td.n{padding:6px;text-align:center;color:var(--m);min-width:34px}
-#tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--nav);padding-bottom:env(safe-area-inset-bottom);z-index:5}#tabs[hidden],#foot[hidden]{display:none}
+#tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--nav);padding-bottom:env(safe-area-inset-bottom);z-index:5}
 #tabs button{flex:1;border:0;border-radius:0;background:none;font-size:.88rem;font-weight:400;color:var(--m);flex-direction:column;justify-content:center;gap:4px;min-height:66px;padding:8px 4px}#tabs button.on{color:var(--on);font-weight:700;box-shadow:inset 0 3px var(--dn)}
 #toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--tb);color:var(--tt);padding:8px 14px;border-radius:6px;width:max-content;max-width:90vw;opacity:0;transition:.2s;pointer-events:none;z-index:8}#toast.show{opacity:1}
+#sv{position:fixed;left:50%;top:calc(var(--svt,0px) + env(safe-area-inset-top,0px) + 12px);transform:translateX(-50%);background:var(--tb);color:var(--tt);padding:5px 14px;border-radius:99px;font-size:.88rem;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none;z-index:8}#sv.show{opacity:1}
 #lock,#cover{position:fixed;inset:0;background:var(--bg);z-index:9;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:24px}#cover{z-index:10}#lock[hidden],#cover[hidden]{display:none}
 dialog{border:1px solid var(--b);border-radius:12px;width:min(420px,92vw);padding:16px;background:var(--card);color:var(--t)}dialog::backdrop{background:rgba(0,0,0,.35)}
 .yn label{display:inline-flex;gap:6px;margin-right:18px;align-items:center;min-height:44px}
@@ -71,8 +72,9 @@ div.sr.lit{padding:4px 20px 12px 14px}.sr.lit .go:not(.pri){background:#fff;colo
 .fbk{position:absolute;right:8px;top:4px;min-height:44px;padding:0 12px;display:flex;align-items:center;color:var(--t);text-underline-offset:3px;z-index:1}
 .mini{display:flex;align-items:flex-end;gap:3px;width:120px;flex:none}.mini i{flex:1;height:14px;border-radius:2px;background:var(--tr)}.mini .dn{background:var(--dn)}.mini .sg{background:var(--sg)}.mini .lit{outline:2px solid var(--t);outline-offset:1px}
 .paper{background:var(--card);color:var(--t);padding:20px 20px 24px}.wr .paper{flex:1}.paper .ed{min-height:180px;font-size:1.1rem}
+@media(max-width:374px){.shdr button:not(#x){padding:10px 7px}}.shdr span{line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.shdr button{white-space:nowrap;flex:none}.shdr{position:sticky;top:var(--pinh,env(safe-area-inset-top,0px));z-index:3;min-height:60px;padding-bottom:8px;background:var(--bg);box-shadow:0 calc(-1*env(safe-area-inset-top,0px)) 0 var(--bg)}.shdr~* .fb{top:calc(var(--pinh,env(safe-area-inset-top,0px)) + 60px);z-index:2}html:has(.shdr){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
 .wq{font-size:1.75rem;font-weight:600;letter-spacing:-.015em;margin:18px 20px;outline:0;overflow-wrap:anywhere}
-#foot{position:fixed;bottom:0;left:0;right:0;display:flex;gap:3px;padding:3px 0 env(safe-area-inset-bottom);background:var(--fb);z-index:5}#foot button{flex:1;min-height:63px;border:0;border-radius:0;justify-content:center;background:var(--up);color:var(--upt);font-weight:400;font-size:1.06rem}#foot button.pri{flex:2;background:var(--gb);color:var(--pt);font-weight:600}#foot button:disabled{opacity:.5}
+.foot{display:flex;gap:3px;padding:3px 0;background:var(--fb)}.foot button{flex:1;min-height:63px;border:0;border-radius:0;justify-content:center;background:var(--up);color:var(--upt);font-weight:400;font-size:1.06rem}.foot button.pri{flex:2;background:var(--gb);color:var(--pt);font-weight:600}.foot button:disabled{opacity:.5}
 .big3{flex:1;display:flex;align-items:flex-end;gap:3px;min-height:150px}.big3 i{flex:1;background:var(--s0)}.big3 .dn{background:var(--dn)}.secs{flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:16px 12px}.secs div{display:flex;align-items:center;gap:8px;min-height:38px;padding:5px 14px;border-radius:4px;background:var(--s0);color:var(--s0t);line-height:1.2}.secs span{flex:1}.secs .dn{background:var(--dn);color:var(--dnt)}.secs .ic{width:20px;height:20px}
 .li,button.li:not(.pri){width:100%;border:0;border-radius:0;background:none;font-weight:400;font-size:1.06rem;text-align:left;min-height:52px;padding:0}.li span{flex:1}
 .dx{border-bottom:1px solid var(--b)}.dx summary{display:flex;align-items:center;min-height:62px;padding:8px 0;list-style:none;cursor:pointer}.dx summary::-webkit-details-marker{display:none}.dx summary span{flex:1}.dx b{display:block;font-size:1.1rem;font-weight:600;line-height:1.3}.dx small{display:block;font-size:.96rem;color:var(--m);line-height:1.35}.dx p{margin:0 0 14px}.dx[open] .ic{transform:rotate(90deg)}.dx.one{padding:12px 0}
@@ -110,8 +112,8 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;accent-color:#2c75
 <main id="app"></main>
 <div id="prn"></div>
 <nav id="tabs" aria-label="Main"><button data-tab="steps"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg><span>Steps</span></button><button data-tab="jft" id="dly"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span>Daily</span></button><button id="jotb" data-act="jot" aria-label="Quick note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Note</span><em id="jotc"></em></button><button data-tab="book"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg><span>Book</span></button><button data-tab="more"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>Settings</span></button></nav>
-<div id="foot" hidden></div>
 <div id="toast"></div>
+<div id="sv" aria-hidden="true">Saving automatically</div>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const OFF=31; /* PDF page = printed page + OFF. If links land a page off, change this one number. */
@@ -174,7 +176,7 @@ const S=[
 ['Writing Our List',36,[['n','Added tool: the workbook gives no worksheet for this list. Write whom you harmed and precisely how, across spiritual, social, mental, physical and financial harm, and include yourself if appropriate. Note what you might do to set things straight and anything that might stop you. Review the list with your sponsor.'],['t','amd']]]]],
 [9,'Made direct amends to such people wherever possible, except when to do so would injure them or others.',[
 ['Getting Started',41,[['w','Justice'],['w','Integrity'],['w','Reparation']]],
-['Preparation and Making Amends',41,[['n','In the workbook, Preparation and Taking Action/Making Amends are reading with no questions. Read them in the book, and prepare your letters and plan with your sponsor. Use My notes in this Step if it helps.']]]]],
+['Preparation and Making Amends',41,[['n','In the workbook, Preparation and Taking Action/Making Amends are reading with no questions. Read them in the book, and prepare your letters and plan with your sponsor. Use My Step 9 extra notes if it helps.']]]]],
 [10,'Continued to take personal inventory and when we were wrong promptly admitted it.',[
 ['Getting Started',47,[['w','Promptly'],['w','Perseverance'],['w','Commitment']]]]],
 [11,'Sought through prayer and meditation to improve our conscious contact with God, as we understood God, praying only for knowledge of God’s will for us and the power to carry that out.',[
@@ -193,13 +195,17 @@ const D=[['Did I stay sober today?',0],['Did I pray or meditate?',0],['Did I pra
 /* storage */
 const db=new Promise((ok,no)=>{const r=indexedDB.open('lwh',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>ok(r.result);r.onerror=no});
 const get=async k=>{const d=await db;return new Promise(ok=>{const q=d.transaction('k').objectStore('k').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok()})};
-const put=async(k,v)=>{const d=await db;return new Promise(ok=>{const t=d.transaction('k','readwrite');t.objectStore('k').put(v,k);t.oncomplete=ok;t.onerror=ok})};
+const put=async(k,v)=>{const d=await db;return new Promise(ok=>{const t=d.transaction('k','readwrite');t.objectStore('k').put(v,k);t.oncomplete=()=>ok(true);t.onerror=t.onabort=()=>ok(false)})};
 const def=()=>({done:{},ans:{},fmt:{},tbl:{},cols:{},daily:{},jft:{},stats:{},cq:{daily:[],jft:[]},hid:{},sober:'',notes:{},last:null,lq:null,noday:false,nodet:false,ppl:[],jot:[],jd:{},lastBackup:0,nudge:0,pin:null,salt:null,theme:'dark',tv:1});
 let st=def(),A=st.ans,tab='steps',cs=null,wr=null,lastD='jft',from=null,pdf=null,pg=1,loading=0,tried=0,task=null,tm,hiddenAt=0;const sc={};
 const ymd=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');let day=ymd(new Date());
 /* date and time in backup names, so a new backup never lands on an old one and the newest is easy to spot */
 const stamp=()=>{const x=new Date(),z=n=>String(n).padStart(2,'0');return ymd(x)+'-'+z(x.getHours())+z(x.getMinutes())+z(x.getSeconds())};
-const flush=()=>{clearTimeout(tm);return put('st',st)};
+/* "Saving automatically" shows after a save that worked: the first time someone writes, then at most every 3 minutes while they write.
+   It sits at the top of what's visible, so the keyboard doesn't hide it, and taps go through it */
+let typed=0,svAt=0;
+function svShow(){if(document.hidden||!$('lock').hidden||Date.now()-svAt<18e4)return;svAt=Date.now();const e=$('sv'),v=window.visualViewport;e.style.setProperty('--svt',(v?Math.max(0,v.offsetTop):0)+'px');e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2400)}
+const flush=async()=>{clearTimeout(tm);const w=typed;typed=0;const ok=await put('st',st);if(w)ok?svShow():typed=1;return ok};
 const save=()=>{clearTimeout(tm);tm=setTimeout(flush,300)};
 const MQ=matchMedia('(prefers-color-scheme: dark)');
 function applyTheme(){const t=st.theme||'dark',dk=t=='dark'||(t=='auto'&&MQ.matches);document.documentElement.dataset.theme=dk?'dark':'light';
@@ -280,7 +286,7 @@ function mix(L,B){const o=structuredClone(L),b=Object.assign(def(),structuredClo
   if(r==null)conf.push({t,q,a,b:v,both:1,set:w=>{if(w=='b')return use(v,fb);const j=both(String(a),String(v)),L=[...(fa||t2l(a))];while(L.length&&!L[L.length-1][1].length)L.pop();const J=[...L,['',[]],['',[[SEP,0]]],...(fb||t2l(v))];use(j,(fa||fb)&&l2t(J)==j?J:null)}});
   else if(r!==String(a??'')){use(r,fb);add++}};
  for(const k in b.ans){const v=b.ans[k];if(typeof v=='boolean'||typeof o.ans[k]=='boolean'){if(v&&!o.ans[k]){o.ans[k]=true;add++}}else{const w=where(k);text(o.ans,k,v,w.t,w.q,k)}}
- for(const n in b.notes)text(o.notes,n,b.notes[n],`Step ${n}`,'My notes for this Step','n'+n);
+ for(const n in b.notes)text(o.notes,n,b.notes[n],`Step ${n}`,nn(n),'n'+n);
  for(const k in b.done)if(b.done[k]&&!o.done[k]){o.done[k]=true;add++}
  /* columns first, so both devices' rows line up. cm: where each of the backup's cells belongs */
  const cm={},low=s=>String(s).trim().toLowerCase(),opts=c=>Array.isArray(c)?c[1]:[];
@@ -355,7 +361,7 @@ function phV(sec){const L=phx.filter(x=>x.s==sec);
  <div class="row" style="margin-top:8px"><label class="btn">📷 Add handwritten page<input type="file" data-ph="${sec}" accept="image/*" multiple hidden></label></div>
  <details style="margin-top:8px"><summary class="m" style="padding:11px 0">How to turn handwriting into typed text</summary><ol class="m" style="padding-left:20px;margin-top:0"><li>Add a photo of the page, so the original is kept here.</li><li>Tap the photo. It stays at the top of the screen while you fill in the answers below it.</li>${IOS?'<li>Tap inside an answer box, tap again, and choose <b>Scan Text</b> (it may be under AutoFill or the arrow). Point the camera at your page, then tap <b>Insert</b>.</li>':/Android/.test(navigator.userAgent)?'<li>Open the page in Google Lens or Google Photos, select the text and copy it. Then press and hold in an answer box here and choose <b>Paste</b>. Lens may send the photo to Google.</li>':'<li>Type the answers while you read the photo. On a phone, the camera can scan the text for you.</li>'}<li>Check it against the photo. Scanning often gets some words wrong.</li></ol></details></div>`}
 function unpin(){if(pinU)URL.revokeObjectURL(pinU);pinU=pinId=pinS=null;$('pin1').hidden=true;$('pin1').innerHTML='';document.body.style.paddingTop='';document.documentElement.style.scrollPaddingTop='';document.documentElement.style.removeProperty('--pinh')}
-function pinFit(){if(!pinId)return;const v=window.visualViewport,h=Math.round((v?v.height:innerHeight)*.42),p=$('pin1');p.style.height=h+'px';p.style.transform=`translateY(${v?Math.max(0,v.offsetTop):0}px)`;document.body.style.paddingTop=h+'px';document.documentElement.style.scrollPaddingTop=h+12+'px';document.documentElement.style.setProperty('--pinh',h+'px')}
+function pinFit(){if(!pinId)return;const v=window.visualViewport,h=Math.round((v?v.height:innerHeight)*.42),p=$('pin1');p.style.height=h+'px';p.style.transform=`translateY(${v?Math.max(0,v.offsetTop):0}px)`;document.body.style.paddingTop=h+'px';document.documentElement.style.scrollPaddingTop=h+(document.querySelector('.shdr')?72:12)+'px';document.documentElement.style.setProperty('--pinh',h+'px')}
 if(window.visualViewport)['resize','scroll'].forEach(e=>visualViewport.addEventListener(e,pinFit));
 async function pin(id){const x=phx.find(y=>y.id==id),buf=x&&await get('ph:'+id);if(!buf){toast('That photo couldn’t be opened');return}
  const was=pinId;unpin();pinId=id;pinS=+x.s.split('.')[0];pinZ=1;pinU=URL.createObjectURL(new Blob([buf],{type:x.type}));
@@ -514,7 +520,9 @@ function home(){const ps=S.map(pr),done=ps.every(p=>p==100),ln=st.last?+st.last.
 function todayN(){if(!Object.values(st.stats).some(x=>x.sec>=30||x.w))return '';const s=st.stats[ymd(new Date())]||{sec:0,w:0},m=Math.round(s.sec/60),[dn,of]=jftN(ymd(new Date()));
  return `<button class="tdy" data-act="hist" aria-label="Today: ${m} minutes on your recovery, ${s.w} words, ${dn} of ${of} Just for Today. Open History"><span>Today</span><span><b${m?' class="n"':''}>${m}</b> min</span><span><b${s.w?' class="n"':''}>${s.w}</b> ${s.w==1?'word':'words'}</span>${of?`<span class="${dn==of?'gd':''}"><b${dn?' class="n"':''}>${dn}</b> of ${of} done</span>`:''}</button>`}
 const ansS=n=>S[n-1][2].some((_,i)=>ansN(n,i));
-const topV=(act,t,n,pg)=>`<div class="top"><button class="back" data-act="${act}" data-n="${n||''}" aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>${t}</span>${['clean','detox','talk','crisis'].includes(tab)?'':`<button class="txt" data-act="jot" aria-label="Quick note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>`}${pg?`<button class="pgb" data-act="read" data-n="${n}" data-pg="${pg+OFF}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg>Page ${pg}</button>`:''}</div>`;
+const SHI='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg>';
+/* inside a Step (n is set) the header stays in view and holds Share or print. Elsewhere it has the quick note button */
+const topV=(act,t,n,pg)=>`<div class="top${n?' shdr':''}"><button class="back" data-act="${act}" data-n="${n||''}" aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>${t}</span>${n?`<button class="txt" data-act="share" data-n="${n}"${wr?` aria-label="Share or print Step ${n}">${SHI}`:'>Share/print'}</button>`:['clean','detox','talk','crisis'].includes(tab)?'':`<button class="txt" data-act="jot" aria-label="Quick note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>`}${pg?`<button class="pgb" data-act="read" data-n="${n}" data-pg="${pg+OFF}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg>Page ${pg}</button>`:''}</div>`;
 /* how far a section fills with gold. Short of full until it's marked done */
 const fillS=(n,i)=>{const T=pages(n,i).filter(x=>x.k!='n').length;return T?Math.min(90,Math.round(100*ansN(n,i)/T)):0};
 function stepV(n){const s=S[n-1],p=pr(s),L=s[2],li=st.last&&+st.last.split('.')[0]==n?+st.last.split('.')[1]:-1,cur=li>=0&&!st.done[n+'.'+li]?li:L.findIndex((_,i)=>!st.done[n+'.'+i]);
@@ -523,7 +531,7 @@ function stepV(n){const s=S[n-1],p=pr(s),L=s[2],li=st.last&&+st.last.split('.')[
   if(i==cur){const q=li==i?lastQ()[2]:firstQ(n,i);return `<div class="sr lit${dn?' dn':a?' sg':''}" style="--f:${fl}%"><div class="row" style="flex-wrap:nowrap;gap:12px;min-height:40px"><b style="flex:1;width:auto;font-size:1.18rem;line-height:1.25">${esc(c[0])}</b><small>${lab}</small></div><button class="go" style="margin-top:8px" data-act="sec" data-s="${id}" data-q="${q}">${a||li==i?(pages(n,i).length>1?`Continue at question ${q+1}`:'Continue'):'Start'}</button></div>`}
   return `<button class="sr sc${dn?' dn':a?' sg':''}" style="--f:${fl}%" data-act="sec" data-s="${id}"${dn?' data-q="0"':''}><span style="flex:1">${esc(c[0])}</span><small>${lab}</small></button>`}).join('')+
  `</div><label class="row" style="min-height:48px;padding:0 20px"><input type="checkbox" data-stepdone="${n}" ${p==100?'checked':''}> Mark the whole Step done</label><p class="m" style="margin:0;padding:0 20px 14px"><b>Coming soon:</b> guided meditations to help with your Step work.</p>`}
-function writeV(n){if(wr=='notes')return topV('step',`Step ${n}, ${P[n-1]}`,n)+`<h1 class="wq">My notes for this Step</h1><div class="paper"><p class="m" style="margin-top:0">Optional. Not part of the workbook, and not counted.</p>${edt('n'+n,String(st.notes[n]||''),`id="nt" data-notes="${n}"`,'Write here','My notes for this Step')}</div>`;
+function writeV(n){if(wr=='notes')return topV('step',`Step ${n}, ${P[n-1]}`,n)+`<h1 class="wq">${nn(n)}</h1><div class="paper"><p class="m" style="margin-top:0">Optional. Not part of the workbook, and not counted.</p>${edt('n'+n,String(st.notes[n]||''),`id="nt" data-notes="${n}"`,'Write here',nn(n))}</div>`;
  if(wr[0]=='e')return endV(n,+wr.slice(1));
  const[i,q]=wr.split('.').map(Number),c=S[n-1][2][i],L=pages(n,i),p=L[q],id=n+'.'+i,x=p.j.length?c[2][p.j[0]]:null,at=id+'.'+p.j[0];
  const h1=p.k=='q'?x:p.k=='w'?x[1]:p.k=='t'||p.k=='n'?c[0]:'Tick what you’ve done';
@@ -561,7 +569,9 @@ function crisisV(){return topV('talk','Talk to someone')+`<h1 style="font-size:2
 const dxOn=()=>st.sober&&!st.noday&&!st.nodet&&(Date.now()-new Date(st.sober+'T00:00'))/864e5<91;
 function detoxV(){const ul=L=>`<ul style="padding-left:20px;margin:6px 0 0">${L.map(x=>`<li style="margin-bottom:8px">${x}</li>`).join('')}</ul>`;
  return topV('home','Back')+`<h1 style="font-size:2.3rem;line-height:1.05;margin:14px 20px 0">About detox</h1><p style="margin:12px 20px 20px;font-size:1.1rem;line-height:1.4">Every body is different, and nobody can predict how long detox will take. THC is stored in fat cells, so it can stay in the body for several months.</p><div class="paper" style="flex:1"><h2 style="margin-top:0">What members notice</h2><p class="m" style="margin:0">Nobody can predict which of these you’ll have.</p>${DX.map(([g,L])=>`<h3 style="margin:18px 0 2px;font-size:1rem">${g}</h3>${L.map(([t,w,b])=>b?`<details class="dx"><summary><span><b>${t}</b><small>${w}</small></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>${b}</p></details>`:`<div class="dx one"><b>${t}</b><small>${w}</small></div>`).join('')}`).join('')}<h2 style="margin-top:28px">What can help</h2>${ul(DH)}<h2 style="margin-top:24px">See a medical professional if</h2>${ul(DM)}<button class="go" data-act="talk" data-from="detox" style="margin-top:20px">Talk to someone</button><p class="m" style="border-top:1px solid var(--b);padding-top:14px;margin-top:20px">From Marijuana Anonymous’s pamphlet “About Marijuana Detox” (May 2025), in our own words. Members wrote it from their own experience. They aren’t medical professionals, and it isn’t medical advice. <a href="https://marijuana-anonymous.org/pamphlets" target="_blank" rel="noopener" style="color:var(--g);font-weight:600">Read MA’s pamphlets</a></p>${dxOn()?'<button class="txt" style="padding:0;color:var(--g)" data-act="dxhide">Hide this from my home screen</button>':''}</div>`}
-function footV(n){if(!wr)return `<button data-act="notes">My notes</button><button data-act="share" data-n="${n}">Share or print</button>`;
+/* the buttons at the end of a Step page. The bottom tabs stay in view everywhere, so these scroll with the page */
+const nn=n=>`My Step ${n} extra notes`;
+function footV(n){if(!wr)return `<button data-act="notes">${nn(n)}</button>`;
  if(wr=='notes')return `<button class="pri" data-act="step" data-n="${n}">Back to Step ${n}</button>`;if(wr[0]=='e')return '';
  const[i,q]=wr.split('.').map(Number),e=q==pages(n,i).length-1,id=n+'.'+i;
  return `<button data-act="sec" data-s="${id}" data-q="${q-1}" ${q?'':'disabled'}>Previous</button><button class="pri" data-act="${e?'wfin':'sec'}" data-s="${id}" data-q="${q+1}">${e?'Finish section':pages(n,i)[q+1].k=='n'?'Next':'Next question'}</button>`}
@@ -605,7 +615,7 @@ function render(keep){if(tOn()!=tsn)tOff();const y=scrollY;$('app').innerHTML=ta
  const inS=tab=='steps'&&!!cs,dl=tab=='daily'||tab=='jft'||tab=='hist';if(tab=='daily'||tab=='jft')lastD=tab;if(tab!='steps'||cs)dhid=0;$('app').className=tab=='steps'||tab=='clean'||tab=='detox'||tab=='talk'||tab=='crisis'?'full'+(inS&&wr?' wr':''):'';$('dly').dataset.tab=lastD;
  document.querySelectorAll('#tabs button').forEach(b=>{const on=b.id=='dly'?dl:b.dataset.tab==tab||(tab=='clean'||tab=='detox')&&b.dataset.tab=='steps';b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
  $('jotc').textContent=st.jot.length||'';
- $('foot').innerHTML=inS?footV(cs):'';$('foot').hidden=!inS||!$('foot').innerHTML;$('tabs').hidden=!$('foot').hidden;
+ const ft=inS?footV(cs):'';if(ft)$('app').insertAdjacentHTML('beforeend',`<div class="foot">${ft}</div>`);
  scrollTo(0,keep?y:(sc[key()]||0));if(tab=='book'&&pdf)showPg(pg);document.querySelectorAll('.wt textarea').forEach(grow);if(tOn())poke();else tOff()}
 const nav=f=>{sc[key()]=scrollY;f();render()};
 
@@ -650,12 +660,12 @@ const dname=n=>n?`Step ${n}: ${P[n-1]}`:'My 12 Step Workbook';
 function docH(g,n){const no='<div class="no">Not answered yet</div>',an=(k,t)=>String(t||'').trim()?`<div class="a">${l2h(rich(k,t))}</div>`:no;
  return `<header><b>${n?'Life with Hope Workbook':dname(0)}</b><span>${n?'':'Life with Hope. '}${new Date().toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}. Private and personal.</span></header>`+g.map(s=>`<div class="st"><h1>${dname(s.n)}</h1><p class="qt">${esc(s.q)}</p>${s.secs.map(c=>`<h2>${esc(c.h)}</h2>${c.it.map(x=>x.c?`<div class="ck">${x.on?'☑':'☐'} ${esc(x.c)}</div>`:
   x.t?(x.rows.length?`<table><thead><tr><th>#</th>${x.t.c.map(y=>`<th>${esc(lb(y))}</th>`).join('')}</tr></thead><tbody>${x.rows.map((r,i)=>`<tr><td data-l="Entry">${i+1}</td>${x.t.c.map((y,j)=>`<td data-l="${esc(lb(y))}">${esc(fmt(r[j]).trim())}</td>`).join('')}</tr>`).join('')}</tbody></table>`:no):
-  `<h3>${esc(x.q)}</h3>${x.a.map(([l,k])=>(l?`<div class="lb">${l}</div>`:'')+an(k,A[k])).join('')}`).join('')}`).join('')}${s.note?`<h2>My notes</h2>${an('n'+s.n,s.note)}`:''}</div>`).join('')+'<footer>Questions are from the Life with Hope 12 Step Workbook, © 2009 Marijuana Anonymous World Services.</footer>'}
+  `<h3>${esc(x.q)}</h3>${x.a.map(([l,k])=>(l?`<div class="lb">${l}</div>`:'')+an(k,A[k])).join('')}`).join('')}`).join('')}${s.note?`<h2>${nn(s.n)}</h2>${an('n'+s.n,s.note)}`:''}</div>`).join('')+'<footer>Questions are from the Life with Hope 12 Step Workbook, © 2009 Marijuana Anonymous World Services.</footer>'}
 function docT(g,n){const o=[n?'LIFE WITH HOPE WORKBOOK':'MY 12 STEP WORKBOOK',new Date().toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})],v=t=>String(t||'').trim()||'(not answered yet)';
  for(const s of g){o.push('\n'+'='.repeat(40),dname(s.n).toUpperCase(),s.q,'='.repeat(40));for(const c of s.secs){o.push('\n'+c.h,'-'.repeat(c.h.length));for(const x of c.it){
    if(x.c)o.push(`[${x.on?'x':' '}] ${x.c}`);else if(x.t){if(!x.rows.length)o.push('(nothing here yet)');x.rows.forEach((r,i)=>o.push(`\nEntry ${i+1}`,...x.t.c.map((y,j)=>fmt(r[j]).trim()&&`  ${lb(y)}: ${fmt(r[j]).trim().replace(/\n/g,'\n    ')}`).filter(Boolean)))}
    else o.push('\n'+x.q,...x.a.map(([l,k])=>(l?l+': ':'')+v(A[k])))}}
-  if(s.note)o.push('\nMy notes','--------',s.note)}return o.join('\n')+'\n'}
+  if(s.note)o.push('\n'+nn(s.n),'-'.repeat(nn(s.n).length),s.note)}return o.join('\n')+'\n'}
 let ttl='';const unprn=()=>{if(!document.body.classList.contains('prn'))return;document.body.classList.remove('prn');$('prn').innerHTML='';document.title=ttl};
 async function shareOut(n){const how=await ask(n?`Share or print Step ${n}`:'Share or print everything',`<p><b>Print or PDF</b> opens your device’s print screen, where you can also save a PDF.</p><p><b>Document</b> is one file that opens in any web browser, with your formatting and tables.</p><p><b>Plain text</b> is best for pasting into a message.</p><label class="row" style="min-height:44px;flex-wrap:nowrap"><input type="checkbox" id="mgbl"> Include questions I haven’t answered</label><p class="m">These aren’t password protected. Photos of handwritten pages aren’t included.</p>`,[['print','Print or PDF','pri'],['doc','Document'],['txt','Plain text'],['','Cancel']]);
  const bl=$('mgbl')&&$('mgbl').checked;$('mg').innerHTML='';if(!how)return;const g=gather(n,bl),f=n?`Step-${n}-Workbook`:'LWH-Workbook';if(!g.length){toast('Nothing written here yet');return}
@@ -670,7 +680,7 @@ const dd=i=>{const o=st.daily[day]||(st.daily[day]={});return o[i]||(o[i]={})};
 const shift=k=>{const x=new Date(day+'T12:00');x.setDate(x.getDate()+k);day=ymd(x);es.daily=sp('daily');es.jft=sp('jft');render(1)};
 
 /* events */
-document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.f||d.cn||d.k||d.t||d.mo!=null||d.dt!=null)typed=1;
  if(t.id=='jt'||t.name=='jk'){if(!je){st.jd={t:$('jt').value,k:jotK()};save()}return}
  if(d.f)return edRead(t);
  if(d.cd!=null){cd[d.cd]=t.value;return}
